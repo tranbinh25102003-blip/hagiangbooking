@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hà Giang Booking (RC2) — Hai Màn Hình Mobile VI/EN (360–390px)</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <script src="./shared/hgb-rc2-store.js"></script>
+  <script src="./shared/hgb-live-api-bridge.js"></script>
+</head>
+<body>
+  <a href="#phone-stage" id="skip-link" class="skip-link">Chuyển đến màn hình chính</a>
+
+  <div class="mobile-page-wrap stack-md">
+    <!-- Reviewer Sandbox Control Panel (Collapsible & Zero-Overflow at 360px) -->
+    <header class="surface-card stack-sm" aria-label="Sandbox review controls">
+      <div class="row-between" style="border-bottom:1px solid var(--color-border);padding-bottom:8px;">
+        <div style="min-width:0;">
+          <div id="harness-kicker" class="text-xs font-bold muted"></div>
+          <h1 id="harness-title" class="text-base font-bold"></h1>
+        </div>
+        <div class="row-wrap">
+          <a id="back-to-landing" href="./landing_page_ha_giang_booking.html" class="btn btn-secondary text-xs">← Landing Page</a>
+          <a id="open-host-portal" href="./host_demo_portal.html" target="_blank" rel="noopener" class="btn btn-outline text-xs">Cổng Chủ nhà ↗</a>
+        </div>
+      </div>
+
+      <!-- Language, Viewport & Theme Controls (All >= 44x44px) -->
+      <div class="row-between">
+        <div role="group" aria-label="Language" class="seg-group">
+          <button id="btn-lang-vi" type="button" class="seg-btn" aria-pressed="true" onclick="setLang('vi')">Tiếng Việt</button>
+          <button id="btn-lang-en" type="button" class="seg-btn" aria-pressed="false" onclick="setLang('en')">English</button>
+        </div>
+
+        <div role="group" aria-label="Simulated frame width" class="seg-group">
+          <button id="btn-vp-360" type="button" class="seg-btn mono" aria-pressed="false" onclick="setFrameWidth(360)">360px</button>
+          <button id="btn-vp-390" type="button" class="seg-btn mono" aria-pressed="true" onclick="setFrameWidth(390)">390px</button>
+        </div>
+
+        <button id="btn-theme" type="button" class="btn btn-secondary text-xs" onclick="toggleTheme()"></button>
+      </div>
+
+      <!-- Sandbox Scenario & Clock Controls (Collapsed by default on mobile so core screen sits above the fold) -->
+      <details id="sandbox-drawer" class="surface-muted">
+        <summary id="sandbox-summary" class="text-xs font-bold" style="cursor:pointer;min-height:30px;"></summary>
+        <div class="stack-sm" style="margin-top:10px;">
+          <div class="grid-dates">
+            <div>
+              <label for="sim-clock" id="lbl-sim-clock" class="field-label"></label>
+              <select id="sim-clock" class="field-select mono text-xs" onchange="onSimControlChange()"></select>
+            </div>
+            <div>
+              <label for="sim-scenario" id="lbl-sim-scenario" class="field-label"></label>
+              <select id="sim-scenario" class="field-select text-xs" onchange="onScenarioChange(this.value)"></select>
+            </div>
+          </div>
+
+          <div class="grid-dates">
+            <label class="check-row" for="chk-shift-active">
+              <input id="chk-shift-active" type="checkbox" checked onchange="onSimControlChange()" />
+              <span id="lbl-shift-active"></span>
+            </label>
+            <label class="check-row" for="chk-ui-offline">
+              <input id="chk-ui-offline" type="checkbox" onchange="onSimControlChange()" />
+              <span id="lbl-ui-offline"></span>
+            </label>
+          </div>
+        </div>
+      </details>
+    </header>
+
+    <!-- Centered Mobile Frame -->
+    <main id="phone-stage">
+      <div id="phone-frame" class="phone-frame" style="max-width:390px;">
+
+        <!-- Device Status Strip -->
+        <div class="row-between mono text-xs" style="padding:8px 14px;background:var(--color-muted);border-bottom:1px solid var(--color-border);">
+          <span id="device-clock" class="font-bold">18/12 14:45 ICT</span>
+          <span id="device-net-pill" class="badge badge-info" style="padding:2px 8px;"></span>
+        </div>
+
+        <!-- App Top Bar + Screen Tabs -->
+        <div style="padding:10px 14px;border-bottom:1px solid var(--color-border);background:var(--color-card);" class="stack-sm">
+          <div class="row-between">
+            <div class="row-wrap" style="min-width:0;">
+              <span style="width:32px;height:32px;border-radius:8px;background:var(--color-primary);color:var(--color-on-primary);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:0.75rem;">HG</span>
+              <div style="min-width:0;">
+                <div class="font-bold text-sm">Hà Giang Booking</div>
+                <div id="app-sub" class="text-xs muted"></div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary mono text-xs" onclick="setLang(state.lang === 'vi' ? 'en' : 'vi')" aria-label="Switch language VI/EN">
+              <span id="quick-lang-pill">VI · VND</span>
+            </button>
+          </div>
+
+          <!-- Accessible Tablist between Screen 1 and Screen 2 -->
+          <div role="tablist" aria-label="Mobile screens" class="grid-dates" style="gap:6px;">
+            <button id="tab-1" role="tab" type="button" aria-selected="true" aria-controls="panel-mount"
+              class="btn btn-primary text-xs" onclick="switchScreen(1)" onkeydown="onTabKey(event, 1)">
+              <span id="tab-1-label"></span>
+            </button>
+            <button id="tab-2" role="tab" type="button" aria-selected="false" aria-controls="panel-mount"
+              class="btn btn-secondary text-xs" onclick="switchScreen(2)" onkeydown="onTabKey(event, 2)">
+              <span id="tab-2-label"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Screen Content Panel -->
+        <div id="panel-mount" role="tabpanel" aria-labelledby="tab-1" style="padding:14px;" class="stack-md"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    var swReady = false;
+    if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+      navigator.serviceWorker.register('./sw.js').then(function () {
+        return navigator.serviceWorker.ready;
+      }).then(function () {
+        swReady = true;
+        renderAll();
+      }).catch(function () {});
+    }
+
+    window.addEventListener('online', function () { renderAll(); });
+    window.addEventListener('offline', function () { renderAll(); });
+
+    var state = window.HGBStore.loadState();
+    var uiState = {
+      screen: 1,
+      frameWidth: 390,
+      simOfflineBanner: false,
+      staleRevisionSimulated: false,
+      bannerAlert: null // { kind: 'danger'|'warning'|'success', code: string, msg_vi: string, msg_en: string, actionHtml?: string }
+    };
+
+    try {
+      var initParams = new URLSearchParams(location.search);
+      if (initParams.get('screen') === '2') uiState.screen = 2;
+    } catch (_) {}
+
+    if (window.HGBLiveApi && window.HGBLiveApi.readyPromise) {
+      window.HGBLiveApi.readyPromise.then(function (isLive) {
+        if (isLive) {
+          window.HGBLiveApi.refreshLiveCatalog(state, function () {
+            renderAll();
+          });
+          var lookupParam = new URLSearchParams(location.search).get('lookup');
+          if (lookupParam) {
+            window.HGBLiveApi.lookupTransactionByCodeLive(lookupParam, '', state, uiState, renderAll);
+          }
+        }
+      });
+    }
+
+    var M_COPY = {
+      vi: {
+        skip: 'Chuyển đến màn hình chính',
+        harnessKicker: 'HÀ GIANG BOOKING v3.0 · BẢN DUYỆT RC2 (DỮ LIỆU DÙNG CHUNG)',
+        harnessTitle: 'Hai Màn Hình Mobile Chuẩn (360–390px · VI/EN)',
+        backLanding: '← Về Landing Page',
+        themeDark: 'Chế độ Tối',
+        themeLight: 'Chế độ Sáng',
+        sandboxSummary: '[BẢNG ĐIỀU KHIỂN MÔ PHỎNG SANDBOX] Đổi giờ hệ thống, tranh căn cuối & báo giá v2',
+        lblSimClock: 'Giờ hệ thống giả lập (Asia/Ho_Chi_Minh)',
+        clockOpts: [
+          { v: '2026-12-18T14:45', t: '18/12 14:45 ICT (Trong ca trực 07:00–22:00)' },
+          { v: '2026-12-18T06:59', t: '18/12 06:59 ICT (Trước mở ca -> Hẹn 08:30 hôm nay)' },
+          { v: '2026-12-18T07:00', t: '18/12 07:00 ICT (Đúng giờ mở ca sáng)' },
+          { v: '2026-12-18T21:14', t: '18/12 21:14 ICT (1 phút trước mốc cắt cùng đêm)' },
+          { v: '2026-12-18T21:15', t: '18/12 21:15 ICT (Đúng mốc cắt -> Khóa đêm 18/12)' },
+          { v: '2026-12-18T22:20', t: '18/12 22:20 ICT (Ngoài ca tối -> Khóa đêm 18/12)' }
+        ],
+        lblSimScenario: 'Tình huống nghiệp vụ diễn tập',
+        scenarioOpts: [
+          { v: 'normal', t: 'Mặc định: Còn 1 căn phân bổ cuối đêm 18/12' },
+          { v: 'race_409', t: 'Tranh căn cuối: Khách A vừa chốt gói BB (409)' },
+          { v: 'quote_v2', t: 'Đơn đổi giá: Chủ nhà phát hành Quote v2 (2.050.000 ₫)' }
+        ],
+        lblShiftActive: '[Mô phỏng] Đang có nhân sự trực ca',
+        lblUiOffline: '[Mô phỏng giao diện] Bật băng cảnh báo mất sóng',
+        appSub: 'Hà Giang · Đồng Văn (Tuyên Quang)',
+        tab1: '1. So sánh & Đặt',
+        tab2: '2. Trạng thái / Phiếu',
+
+        searchBoxTitle: 'Tham số chuyến đi (Đồng bộ trực tiếp)',
+        lblCheckin: 'Ngày nhận',
+        lblCheckout: 'Ngày trả',
+        lblParty: 'Đoàn khách & Độ tuổi trẻ em',
+        lblCluster: 'Cụm điểm ngủ',
+        clusterOpts: [
+          { v: 'all', t: 'Cả 2 cụm (Hà Giang & Đồng Văn)' },
+          { v: 'ha-giang', t: 'Cụm 1: Đô thị Hà Giang' },
+          { v: 'dong-van', t: 'Cụm 2: Đồng Văn' },
+          { v: 'alias-pavi', t: 'Ngoài Pilot: Pả Vi / Mèo Vạc' }
+        ],
+
+        btnInstantConfirm: 'Xác nhận đặt phòng ngay',
+        btnSoldOut: 'Hết phòng đêm 18/12',
+        btnSwitchDates1921: 'Đổi sang kỳ còn phòng 19/12 → 21/12/2026 (Tính lại giá)',
+        btnRequestHold: 'Gửi yêu cầu đặt phòng (Chưa thu tiền)',
+        btnLockedCutoff: 'Đã khóa gửi yêu cầu cho đêm 18/12 (Quá 21:15)',
+
+        // Quote v2 box
+        q2Badge: 'CHỦ NHÀ ĐÃ PHÁT HÀNH BÁO GIÁ MỚI (QUOTE v2)',
+        q2Explain: 'Yêu cầu REQ-261218-DV04 ban đầu (2 người lớn = 1.800.000 ₫, Quote v1) đã được cập nhật hợp lệ trong sức chứa 2+1: thêm 1 trẻ 7 tuổi (+100.000 ₫ nệm phụ) và nhận phòng sớm lúc 11:00 (+150.000 ₫) trên căn vật lý DV02-FAM-01 (giữ đến 16:30 Giờ VN).',
+        btnTryStaleV1: 'Thử bấm link email cũ Quote v1 (1.800.000 ₫)',
+        btnAcceptV2: 'Đồng ý Báo giá Quote v2 · 2.050.000 ₫',
+
+        // Screen 2
+        noTxTitle: 'Chưa có yêu cầu hoặc đơn xác nhận nào',
+        noTxDesc: 'Hãy chọn một gói giá ở Màn hình 1 (“1. So sánh & Đặt”) để tạo mã xác nhận HGB-* hoặc mã yêu cầu REQ-* và kiểm tra dữ liệu đi xuyên suốt tới đây.',
+        goScreen1: '← Quay lại Màn hình 1 để chọn phòng',
+        pendingBadge: 'ĐÃ GỬI YÊU CẦU — CHƯA GIỮ PHÒNG (AWAITING_HOST)',
+        pendingWarn: 'Đây chỉ là biên nhận yêu cầu hỏi phòng, KHÔNG phải phiếu nhận phòng. Hệ thống ẩn thông tin nhận phòng chi tiết và chưa thu tiền cho tới khi chủ nhà khoanh sổ phát hành Báo giá và bạn bấm Đồng ý.',
+        simIssueQ2Btn: '[Mô phỏng vai trò Chủ nhà] Phát hành Báo giá Quote v2 (2.050.000 ₫)',
+        confirmedBadge: 'ĐÃ XÁC NHẬN GIỮ PHÒNG · BOOKING CONFIRMED',
+        downloadPassBtn: 'Tải tệp Phiếu độc lập (.html) về điện thoại',
+        simAmendRevBtn: '[Mô phỏng] Đổi đơn lên Rev 1 (Thử nhận biết phiếu cũ)',
+        clearPassBtn: 'Xóa phiếu đã lưu trên thiết bị này'
+      },
+      en: {
+        skip: 'Skip to main screen',
+        harnessKicker: 'HA GIANG BOOKING v3.0 · RC2 REVIEW (SHARED TRANSACTION STORE)',
+        harnessTitle: 'Two Standard Mobile Screens (360–390px · VI/EN)',
+        backLanding: '← Landing Page',
+        themeDark: 'Dark Mode',
+        themeLight: 'Light Mode',
+        sandboxSummary: '[SANDBOX SIMULATION CONTROLS] System clock, last-room race & Quote v2',
+        lblSimClock: 'Simulated system clock (Asia/Ho_Chi_Minh)',
+        clockOpts: [
+          { v: '2026-12-18T14:45', t: '18 Dec 14:45 ICT (Within 07:00–22:00 shift)' },
+          { v: '2026-12-18T06:59', t: '18 Dec 06:59 ICT (Before open -> Reply 08:30 today)' },
+          { v: '2026-12-18T07:00', t: '18 Dec 07:00 ICT (Shift opening boundary)' },
+          { v: '2026-12-18T21:14', t: '18 Dec 21:14 ICT (1 min before same-night cutoff)' },
+          { v: '2026-12-18T21:15', t: '18 Dec 21:15 ICT (Cutoff -> Locks tonight 18 Dec)' },
+          { v: '2026-12-18T22:20', t: '18 Dec 22:20 ICT (After hours -> Locks tonight 18 Dec)' }
+        ],
+        lblSimScenario: 'Rehearsal business scenario',
+        scenarioOpts: [
+          { v: 'normal', t: 'Default: 1 last allocated room on 18 Dec' },
+          { v: 'race_409', t: 'Last-room race: Guest A just took BB plan (409)' },
+          { v: 'quote_v2', t: 'Price update: Host issued Quote v2 (2,050,000 ₫)' }
+        ],
+        lblShiftActive: '[Sim] Desk operator signed in',
+        lblUiOffline: '[UI Sim] Preview no-signal banner',
+        appSub: 'Ha Giang · Dong Van (Tuyen Quang)',
+        tab1: '1. Compare & Book',
+        tab2: '2. Status / Pass',
+
+        searchBoxTitle: 'Trip Criteria (Synced Live)',
+        lblCheckin: 'Check-in',
+        lblCheckout: 'Check-out',
+        lblParty: 'Guest party & Child ages',
+        lblCluster: 'Stay cluster',
+        clusterOpts: [
+          { v: 'all', t: 'Both Pilot Clusters (Ha Giang & Dong Van)' },
+          { v: 'ha-giang', t: 'Cluster 1: Ha Giang Urban' },
+          { v: 'dong-van', t: 'Cluster 2: Dong Van' },
+          { v: 'alias-pavi', t: 'Outside Pilot: Pa Vi / Meo Vac' }
+        ],
+
+        btnInstantConfirm: 'Confirm booking immediately',
+        btnSoldOut: 'Sold out on 18 Dec',
+        btnSwitchDates1921: 'Switch to available dates 19 Dec → 21 Dec 2026 (Recalculate)',
+        btnRequestHold: 'Request to book (No payment now)',
+        btnLockedCutoff: 'Closed for tonight 18 Dec (Past 21:15 cutoff)',
+
+        q2Badge: 'NEW HOST QUOTE ISSUED (QUOTE v2)',
+        q2Explain: 'Initial request REQ-261218-DV04 (2 adults = 1,800,000 ₫, Quote v1) was updated within valid 2+1 room capacity: added 1 child age 7 (+100,000 ₫ extra bedding) and agreed 11:00 early check-in (+150,000 ₫) on physical unit DV02-FAM-01 (held until 16:30 ICT).',
+        btnTryStaleV1: 'Test clicking stale Quote v1 email (1,800,000 ₫)',
+        btnAcceptV2: 'Accept Quote v2 · 2,050,000 ₫',
+
+        noTxTitle: 'No active request or confirmed booking yet',
+        noTxDesc: 'Select a room option on Screen 1 (“1. Compare & Book”) to issue an HGB-* confirmation or REQ-* request and verify end-to-end transaction continuity here.',
+        goScreen1: '← Back to Screen 1 to select a room',
+        pendingBadge: 'REQUEST RECEIVED — ROOM NOT HELD YET (AWAITING_HOST)',
+        pendingWarn: 'This is an inquiry receipt ONLY, NOT an Arrival Pass. Payment balance, gate access details, and night-arrival contacts remain hidden until the host issues a room-hold Quote and you accept it.',
+        simIssueQ2Btn: '[Simulate Host Action] Issue Quote v2 (2,050,000 ₫)',
+        confirmedBadge: 'BOOKING CONFIRMED · ĐÃ XÁC NHẬN GIỮ PHÒNG',
+        downloadPassBtn: 'Download standalone Offline Pass (.html)',
+        simAmendRevBtn: '[Simulate] Bump booking to Rev 1 (Test stale-pass alert)',
+        clearPassBtn: 'Remove saved pass from this device'
+      }
+    };
+
+    function setLang(lang) {
+      state.lang = lang;
+      window.HGBStore.saveState(state);
+      renderAll();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      window.HGBStore.saveState(state);
+      renderAll();
+    }
+
+    function setFrameWidth(px) {
+      uiState.frameWidth = px;
+      document.getElementById('phone-frame').style.maxWidth = px + 'px';
+      document.getElementById('btn-vp-360').setAttribute('aria-pressed', String(px === 360));
+      document.getElementById('btn-vp-390').setAttribute('aria-pressed', String(px === 390));
+    }
+
+    function switchScreen(num) {
+      uiState.screen = num;
+      renderAll();
+    }
+
+    function onTabKey(ev, currentTab) {
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+        ev.preventDefault();
+        var next = currentTab === 1 ? 2 : 1;
+        switchScreen(next);
+        document.getElementById('tab-' + next).focus();
+      }
+    }
+
+    function onSimControlChange() {
+      state.simClock = document.getElementById('sim-clock').value;
+      state.shiftActive = document.getElementById('chk-shift-active').checked;
+      uiState.simOfflineBanner = document.getElementById('chk-ui-offline').checked;
+      window.HGBStore.saveState(state);
+      if (window.HGBLiveApi && window.HGBLiveApi.isActive()) {
+        window.HGBLiveApi.refreshLiveCatalog(state, function () { renderAll(); });
+      }
+      renderAll();
+    }
+
+    function onScenarioChange(val) {
+      uiState.bannerAlert = null;
+      if (val === 'race_409') {
+        state.hg18SoldOut = true;
+        state.dvQuoteStage = 'none';
+        uiState.bannerAlert = {
+          kind: 'danger',
+          code: '409 INVENTORY_UNAVAILABLE',
+          msg_vi: 'Khách A vừa hoàn tất đặt căn phòng phân bổ cuối cùng của đêm 18/12 (qua gói Gồm ăn sáng BB). Cả gói Chỉ phòng (RO) và Gồm ăn sáng (BB) đêm 18/12 đều đã hết chỗ. Bạn chưa bị thu khoản tiền nào.',
+          msg_en: 'Guest A just booked the last allocated room for 18 Dec (via the Breakfast BB plan). Both Room-Only (RO) and Breakfast (BB) plans are now sold out for 18 Dec. You have not been charged.',
+          showDateSwitch: true
+        };
+      } else if (val === 'quote_v2') {
+        state.hg18SoldOut = false;
+        state.dvQuoteStage = 'v2_issued';
+        state.checkIn = '2026-12-18';
+        state.checkOut = '2026-12-20';
+        state.partyKey = '2a1c7';
+      } else {
+        state.hg18SoldOut = false;
+        state.dvQuoteStage = 'none';
+      }
+      window.HGBStore.saveState(state);
+      renderAll();
+      if (val === 'race_409') {
+        var al = document.getElementById('live-alert-banner');
+        if (al) al.focus();
+      }
+    }
+
+    function onTripInputChange() {
+      state.cluster = document.getElementById('m-cluster').value;
+      state.checkIn = document.getElementById('m-checkin').value;
+      state.checkOut = document.getElementById('m-checkout').value;
+      state.partyKey = document.getElementById('m-party').value;
+      uiState.bannerAlert = null;
+      window.HGBStore.saveState(state);
+      if (window.HGBLiveApi && window.HGBLiveApi.isActive()) {
+        window.HGBLiveApi.refreshLiveCatalog(state, function () { renderAll(); });
+      }
+      renderAll();
+    }
+
+    function switchToAvailableDates1921() {
+      state.checkIn = '2026-12-19';
+      state.checkOut = '2026-12-21';
+      uiState.bannerAlert = {
+        kind: 'success',
+        code: 'DATES_UPDATED_19_21_DEC',
+        msg_vi: 'Đã chuyển kỳ lưu trú sang 19/12 → 21/12/2026 (Thứ Bảy + Chủ nhật, còn 2 phòng phân bổ) và tính lại tổng giá mới bên dưới.',
+        msg_en: 'Updated stay dates to 19 Dec → 21 Dec 2026 (Sat + Sun, 2 allocated rooms available) and recalculated exact totals below.'
+      };
+      window.HGBStore.saveState(state);
+      if (window.HGBLiveApi && window.HGBLiveApi.isActive()) {
+        window.HGBLiveApi.refreshLiveCatalog(state, function () { renderAll(); });
+      }
+      renderAll();
+    }
+
+    function submitOrderLookupForm(ev) {
+      if (ev) ev.preventDefault();
+      var codeEl = document.getElementById('lookup-order-code');
+      var verEl = document.getElementById('lookup-order-verifier');
+      if (!codeEl || !window.HGBLiveApi || !window.HGBLiveApi.isActive()) return;
+      window.HGBLiveApi.lookupTransactionByCodeLive(
+        codeEl.value,
+        verEl ? verEl.value : '',
+        state,
+        uiState,
+        renderAll
+      );
+    }
+
+    function chooseHgRate(code) {
+      state.selectedHgRate = code;
+      window.HGBStore.saveState(state);
+      renderAll();
+    }
+
+    function confirmInstantHotel() {
+      if (window.HGBLiveApi && window.HGBLiveApi.isActive()) {
+        return window.HGBLiveApi.bookInstantHotelLive(state, uiState, renderAll);
+      }
+      var evalRes = window.HGBStore.evaluateAllStays(state);
+      var hgCard = (evalRes.cards || []).find(function (c) { return c.property.code === 'MOCK-HG-01'; });
+      if (!evalRes.searchOk || !hgCard || !hgCard.bookable) {
+        uiState.bannerAlert = {
+          kind: 'danger',
+          code: hgCard && hgCard.blockCode ? hgCard.blockCode : 'BOOKING_BLOCKED',
+          msg_vi: 'Không thể xác nhận ngay do kỳ ngày hoặc số khách chưa hợp lệ / đã hết phòng.',
+          msg_en: 'Instant confirmation blocked because dates, capacity, or room allocation are unavailable.',
+          showDateSwitch: hgCard && hgCard.blockCode === 'INVENTORY_UNAVAILABLE'
+        };
+        renderAll();
+        return;
+      }
+
+      var planCode = state.selectedHgRate === 'BB' ? 'BB' : 'RO';
+      var planObj = hgCard.rates[planCode];
+      var ymdCompact = state.checkIn.slice(2).replace(/-/g, '');
+      var bCode = 'HGB-' + ymdCompact + '-HG01';
+      var rCode = 'REQ-' + ymdCompact + '-HG01';
+
+      state.activeTransaction = {
+        txType: 'BOOKING',
+        status: 'CONFIRMED',
+        bookingCode: bCode,
+        requestCode: rCode,
+        propertyCode: 'MOCK-HG-01',
+        ratePlanCode: planCode,
+        quoteVersion: 1,
+        amendmentRevision: 0,
+        checkIn: state.checkIn,
+        checkOut: state.checkOut,
+        nights: hgCard.nights,
+        partyKey: state.partyKey,
+        childFeeVnd: hgCard.childFeeVnd,
+        mandatoryTotalVnd: planObj.mandatoryTotalVnd,
+        freeCancelDateDmy: hgCard.freeCancelDateDmy,
+        savedAtIct: state.simClock.replace('T', ' ') + ' ICT',
+        validUntilIct: window.HGBStore.formatDmy(window.HGBStore.addDaysYmd(state.checkOut, 2)) + ' 23:59 ICT',
+        idempotencyKey: window.HGBStore.makeUuidV4()
+      };
+      uiState.staleRevisionSimulated = false;
+      uiState.bannerAlert = null;
+      window.HGBStore.saveState(state);
+      uiState.screen = 2;
+      renderAll();
+    }
+
+    function submitManualHomestayRequest() {
+      if (window.HGBLiveApi && window.HGBLiveApi.isActive()) {
+        return window.HGBLiveApi.submitManualRequestLive(state, uiState, renderAll);
+      }
+      // Handler-level enforcement of clock & cutoff (U03 — never rely on disabled UI attribute alone!)
+      var sla = window.HGBStore.evaluateManualDeskSla(state.simClock, state.shiftActive, state.checkIn);
+      if (!sla.allowed) {
+        uiState.bannerAlert = {
+          kind: 'danger',
+          code: '422 ' + (sla.errorCode || 'OUTSIDE_OPERATING_HOURS'),
+          msg_vi: sla.reason_vi,
+          msg_en: sla.reason_en
+        };
+        renderAll();
+        var al = document.getElementById('live-alert-banner');
+        if (al) al.focus();
+        return;
+      }
+
+      var evalRes = window.HGBStore.evaluateAllStays(state);
+      var dvCard = (evalRes.cards || []).find(function (c) { return c.property.code === 'MOCK-DV-02'; });
+      if (!evalRes.searchOk || !dvCard || !dvCard.bookable) {
+        uiState.bannerAlert = {
+          kind: 'danger',
+          code: dvCard && dvCard.blockCode ? dvCard.blockCode : 'REQUEST_BLOCKED',
+          msg_vi: 'Chưa thể gửi yêu cầu do thông tin ngày hoặc sức chứa chưa hợp lệ.',
+          msg_en: 'Cannot submit request until date range and guest capacity are valid.'
+        };
+        renderAll();
+        return;
+      }
+
+      var ymdCompact = state.checkIn.slice(2).replace(/-/g, '');
+      state.activeTransaction = {
+        txType: 'REQUEST',
+        status: 'AWAITING_HOST',
+        bookingCode: null,
+        requestCode: 'REQ-' + ymdCompact + '-DV04',
+        propertyCode: 'MOCK-DV-02',
+        ratePlanCode: 'STD',
+        quoteVersion: null,
+        amendmentRevision: 0,
+        checkIn: state.checkIn,
+        checkOut: state.checkOut,
+        nights: dvCard.nights,
+        partyKey: state.partyKey,
+        estimatedMandatoryVnd: dvCard.rates.STD.mandatoryTotalVnd,
+        slaDeadline_vi: sla.deadline_vi,
+        slaDeadline_en: sla.deadline_en,
+        createdAtIct: state.simClock.replace('T', ' ') + ' ICT',
+        idempotencyKey: window.HGBStore.makeUuidV4()
+      };
+      uiState.bannerAlert = null;
+      window.HGBStore.saveState(state);
+      uiState.screen = 2;
+      renderAll();
+    }
+
+    function triggerStaleV1Click() {
+      if (window.HGBLiveApi && window.HGBLiveApi.isActive()) {
+        return window.HGBLiveApi.clickQuoteVersionLive(1, state, uiState, renderAll);
+      }
+      uiState.bannerAlert = {
+        kind: 'danger',
+        code: '409 QUOTE_SUPERSEDED',
+        msg_vi: 'QUOTE_SUPERSEDED: Báo giá cũ Quote v1 (1.800.000 ₫ · 2 người lớn) trong email trước đã bị thay thế bởi Quote v2 (2.050.000 ₫). Vui lòng xem chi tiết thay đổi và bấm đồng ý trực tiếp trên Quote v2.',
+        msg_en: 'QUOTE_SUPERSEDED: Earlier Quote v1 (1,800,000 ₫ · 2 adults) has been superseded by Quote v2 (2,050,000 ₫). Please review the itemized update and accept Quote v2.'
+      };
+      renderAll();
+      var al = document.getElementById('live-alert-banner');
+      if (al) al.focus();
+    }
+
+    function acceptQuoteV2() {
+      if (window.HGBLiveApi && window.HGBLiveApi.isActive()) {
+        return window.HGBLiveApi.clickQuoteVersionLive(2, state, uiState, renderAll);
+      }
+      state.checkIn = '2026-12-18';
+      state.checkOut = '2026-12-20';
+      state.partyKey = '2a1c7';
+      state.dvQuoteStage = 'none';
+      state.activeTransaction = {
+        txType: 'BOOKING',
+        status: 'CONFIRMED',
+        bookingCode: 'HGB-261218-DV12',
+        requestCode: 'REQ-261218-DV04',
+        propertyCode: 'MOCK-DV-02',
+        ratePlanCode: 'QUOTE_V2',
+        quoteVersion: 2,
+        amendmentRevision: 0,
+        checkIn: '2026-12-18',
+        checkOut: '2026-12-20',
+        nights: 2,
+        partyKey: '2a1c7',
+        childFeeVnd: 100000,
+        earlyCheckinFeeVnd: 150000,
+        mandatoryTotalVnd: 2050000,
+        freeCancelDateDmy: '16/12/2026',
+        savedAtIct: state.simClock.replace('T', ' ') + ' ICT',
+        validUntilIct: '22/12/2026 23:59 ICT',
+        idempotencyKey: window.HGBStore.makeUuidV4()
+      };
+      uiState.staleRevisionSimulated = false;
+      uiState.bannerAlert = null;
+      document.getElementById('sim-scenario').value = 'normal';
+      window.HGBStore.saveState(state);
+      uiState.screen = 2;
+      renderAll();
+    }
+
+    function simulateHostIssuesQ2FromPending() {
+      if (window.HGBLiveApi && window.HGBLiveApi.isActive()) {
+        return window.HGBLiveApi.syncQuotesForActiveRequest(state, uiState, renderAll, { notifyIfEmpty: true });
+      }
+      state.dvQuoteStage = 'v2_issued';
+      document.getElementById('sim-scenario').value = 'quote_v2';
+      window.HGBStore.saveState(state);
+      uiState.screen = 1;
+      renderAll();
+    }
+
+    function downloadStandalonePass() {
+      var tx = state.activeTransaction;
+      if (!tx || tx.status !== 'CONFIRMED') return;
+      var html = window.HGBStore.buildStandalonePassHtml(tx, state.lang);
+      var blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = tx.bookingCode + '-offline-pass.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    }
+
+    function removeDeviceSavedPass() {
+      if (window.HGBLiveApi) {
+        window.HGBLiveApi.clearLiveSessionPass();
+      }
+      window.HGBStore.clearSavedPass(state);
+      uiState.staleRevisionSimulated = false;
+      renderAll();
+    }
+
+    function renderAccessSvg(propCode, isVi) {
+      if (propCode === 'MOCK-HG-01') {
+        return (
+          '<svg viewBox="0 0 310 112" style="width:100%;height:auto;display:block;" role="img" aria-label="' + (isVi ? 'Sơ đồ sảnh Khách sạn Sông Lô Gate số 18 Nguyễn Trãi' : 'Lobby access diagram for Song Lo Gate Hotel at 18 Nguyen Trai') + '">' +
+            '<rect x="3" y="3" width="304" height="106" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.22"/>' +
+            '<path d="M 20 76 L 245 76" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="5"/>' +
+            '<circle cx="52" cy="76" r="10" fill="currentColor"/>' +
+            '<text x="52" y="80" text-anchor="middle" fill="var(--color-card)" font-size="12" font-weight="bold">B</text>' +
+            '<text x="16" y="48" fill="currentColor" font-size="12" font-weight="bold">' + (isVi ? 'Bến xe HG (1,8 km)' : 'Bus Stn (1.8 km)') + '</text>' +
+            '<rect x="220" y="58" width="36" height="34" rx="6" fill="currentColor"/>' +
+            '<text x="238" y="79" text-anchor="middle" fill="var(--color-card)" font-size="12" font-weight="bold">P/G</text>' +
+            '<text x="150" y="32" fill="currentColor" font-size="12" font-weight="bold">' + (isVi ? 'Số 18 Nguyễn Trãi (Sảnh 24/7)' : '18 Nguyen Trai (24/7 Lobby)') + '</text>' +
+            '<text x="150" y="102" fill="currentColor" font-size="12">22.8235, 104.9839 (0m walk)</text>' +
+          '</svg>'
+        );
+      }
+      return (
+        '<svg viewBox="0 0 310 120" style="width:100%;height:auto;display:block;" role="img" aria-label="' + (isVi ? 'Sơ đồ từ Bãi đỗ Đầu Dốc đi bộ 85m đến Cổng gỗ Nhà Đá Bản Cổ' : 'Diagram from Dau Doc lot 85m walk to Ban Co Stone House gate') + '">' +
+          '<rect x="3" y="3" width="304" height="114" rx="8" fill="none" stroke="currentColor" stroke-opacity="0.22"/>' +
+          '<path d="M 32 86 L 156 86 L 256 42" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="4" stroke-dasharray="6 4"/>' +
+          '<circle cx="40" cy="86" r="10" fill="currentColor"/>' +
+          '<text x="40" y="90" text-anchor="middle" fill="var(--color-card)" font-size="12" font-weight="bold">P</text>' +
+          '<text x="14" y="64" fill="currentColor" font-size="12" font-weight="bold">' + (isVi ? '1. Bãi đỗ ô tô 16c' : '1. 16-seat Van Lot') + '</text>' +
+          '<text x="14" y="108" fill="currentColor" font-size="12">23.2798, 105.3592</text>' +
+          '<text x="148" y="72" text-anchor="middle" fill="currentColor" font-size="12" font-weight="bold">' + (isVi ? '85m + 6 bậc' : '85m + 6 steps') + '</text>' +
+          '<rect x="244" y="26" width="24" height="24" rx="5" fill="currentColor"/>' +
+          '<text x="256" y="42" text-anchor="middle" fill="var(--color-card)" font-size="12" font-weight="bold">G</text>' +
+          '<text x="164" y="20" fill="currentColor" font-size="12" font-weight="bold">' + (isVi ? '2. Cổng Nhà Đá Bản Cổ' : '2. Ban Co Gate') + '</text>' +
+          '<text x="176" y="66" fill="currentColor" font-size="12">23.2804, 105.3598</text>' +
+        '</svg>'
+      );
+    }
+
+    function renderScreen1(t, isVi) {
+      var fmt = function (n) { return window.HGBStore.formatVnd(n, state.lang); };
+      var evalRes = window.HGBStore.evaluateAllStays(state);
+      var html = '';
+
+      // Editable Trip Context inside Mobile Screen 1
+      html +=
+        '<section class="surface-muted stack-sm" aria-label="Trip parameters">' +
+          '<div class="font-bold text-xs">' + t.searchBoxTitle + '</div>' +
+          '<div>' +
+            '<label for="m-cluster" class="field-label text-xs">' + t.lblCluster + '</label>' +
+            '<select id="m-cluster" class="field-select text-sm" onchange="onTripInputChange()">' +
+              t.clusterOpts.map(function (o) {
+                return '<option value="' + o.v + '"' + (state.cluster === o.v ? ' selected' : '') + '>' + o.t + '</option>';
+              }).join('') +
+            '</select>' +
+          '</div>' +
+          '<div class="grid-dates">' +
+            '<div>' +
+              '<label for="m-checkin" class="field-label text-xs">' + t.lblCheckin + '</label>' +
+              '<input id="m-checkin" type="date" class="field-input mono text-sm" value="' + state.checkIn + '" onchange="onTripInputChange()" />' +
+            '</div>' +
+            '<div>' +
+              '<label for="m-checkout" class="field-label text-xs">' + t.lblCheckout + '</label>' +
+              '<input id="m-checkout" type="date" class="field-input mono text-sm" value="' + state.checkOut + '" onchange="onTripInputChange()" />' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<label for="m-party" class="field-label text-xs">' + t.lblParty + '</label>' +
+            '<select id="m-party" class="field-select text-sm" onchange="onTripInputChange()">' +
+              Object.keys(window.HGBStore.PARTY_PRESETS).map(function (k) {
+                var pr = window.HGBStore.PARTY_PRESETS[k];
+                return '<option value="' + k + '"' + (state.partyKey === k ? ' selected' : '') + '>' + (isVi ? pr.label_vi : pr.label_en) + '</option>';
+              }).join('') +
+            '</select>' +
+          '</div>' +
+        '</section>';
+
+      // Live Alert Banner (409 / 422 / Date Switched / Retry Same Idempotency-Key)
+      if (uiState.bannerAlert) {
+        var b = uiState.bannerAlert;
+        html +=
+          '<div id="live-alert-banner" tabindex="-1" role="alert" class="alert-box alert-' + b.kind + ' stack-sm">' +
+            '<div class="mono font-bold text-xs">' + b.code + '</div>' +
+            '<p>' + (isVi ? b.msg_vi : b.msg_en) + '</p>' +
+            (b.showDateSwitch
+              ? '<button type="button" class="btn btn-secondary btn-full text-xs" onclick="switchToAvailableDates1921()">' + t.btnSwitchDates1921 + '</button>'
+              : '') +
+            (b.showRetrySameKey
+              ? '<button type="button" id="btn-retry-same-key" class="btn btn-primary btn-full mono text-xs" onclick="confirmInstantHotel()">' +
+                  (isVi ? 'Gửi lại an toàn cùng khóa chống lặp (Idempotency Replay)' : 'Retry safely with same Idempotency-Key') +
+                '</button>'
+              : '') +
+          '</div>';
+      }
+
+      // Live API Lookup & Status Strip (Active when connected to PostgreSQL 16 HTTP/HTTPS backend)
+      var isLiveApi = Boolean(window.HGBLiveApi && window.HGBLiveApi.isActive());
+      if (isLiveApi) {
+        html +=
+          '<details class="surface-card" style="padding:10px 12px;">' +
+            '<summary class="text-xs font-bold" style="cursor:pointer;min-height:28px;">' +
+              (isVi ? 'Tra cứu / Mở lại mã đơn vừa nhận (HGB-* hoặc REQ-*)' : 'Reopen booking or inquiry by API code (HGB-* / REQ-*)') +
+            '</summary>' +
+            '<form onsubmit="submitOrderLookupForm(event)" class="stack-xs" style="margin-top:8px;">' +
+              '<div>' +
+                '<label for="lookup-order-code" class="field-label text-xs">' + (isVi ? 'Mã đơn / Yêu cầu do API trả về' : 'Booking or Request Code') + '</label>' +
+                '<input id="lookup-order-code" type="text" class="field-input mono text-xs" placeholder="HGB-261218-... / REQ-261218-..." required />' +
+              '</div>' +
+              '<div>' +
+                '<label for="lookup-order-verifier" class="field-label text-xs">' + (isVi ? 'Email khách thử (để xác thực mở lại)' : 'Demo guest email verifier') + '</label>' +
+                '<input id="lookup-order-verifier" type="email" class="field-input mono text-xs" value="ui.hg.guest@sandbox.local" />' +
+              '</div>' +
+              '<button id="btn-lookup-order" type="submit" class="btn btn-secondary btn-full text-xs">' +
+                (isVi ? 'Tải đơn từ PostgreSQL 16 →' : 'Load from PostgreSQL 16 →') +
+              '</button>' +
+            '</form>' +
+          '</details>';
+      }
+
+      // Quote v1 Live Card (When Host issued Quote v1 in Host Portal and has not superseded it with v2 yet)
+      var liveReqCtx = isLiveApi && window.HGBLiveApi.getLiveReqCtx ? window.HGBLiveApi.getLiveReqCtx() : null;
+      if (isLiveApi && state.dvQuoteStage === 'v1_issued' && liveReqCtx) {
+        var v1Total = liveReqCtx.quoteV1Total || 1800000;
+        html +=
+          '<section id="quote-v1-live-card" class="alert-box alert-info stack-sm" aria-label="Quote v1 active">' +
+            '<div class="font-bold mono text-xs">' + (isVi ? 'CHỦ NHÀ ĐÃ PHÁT HÀNH QUOTE v1 · ' + (liveReqCtx.requestCode || '') : 'HOST ISSUED QUOTE v1 · ' + (liveReqCtx.requestCode || '')) + '</div>' +
+            '<p class="text-xs">' + (isVi
+              ? 'Chủ nhà Đồng Văn vừa khoanh giữ căn DV02-FAM-01 và phát hành Quote v1 (' + fmt(v1Total) + '). Để thử kịch bản đổi lên Quote v2 (2.050.000 ₫), hãy phát hành lại Quote v2 trên Cổng Chủ nhà rồi bấm nút Đồng bộ bên dưới.'
+              : 'Dong Van Host locked physical unit DV02-FAM-01 and issued Quote v1 (' + fmt(v1Total) + '). Issue Quote v2 in the Host Portal and tap Sync below to test v1→v2 superseding.') + '</p>' +
+            '<button type="button" id="btn-sync-q2-from-v1" class="btn btn-primary btn-full text-xs" onclick="simulateHostIssuesQ2FromPending()">' +
+              (isVi ? 'Đồng bộ báo giá mới nhất từ Chủ nhà (Kiểm tra Quote v2)' : 'Sync latest quote from Host (Check for Quote v2)') +
+            '</button>' +
+            '<button type="button" id="btn-accept-v1-direct" class="btn btn-secondary btn-full mono text-xs" onclick="triggerStaleV1Click()">' +
+              (isVi ? 'Hoặc đồng ý ngay Quote v1 · ' + fmt(v1Total) : 'Or accept Quote v1 now · ' + fmt(v1Total)) +
+            '</button>' +
+          '</section>';
+      }
+
+      // Quote v2 Action Card (B05 + Section 6 Check #2)
+      if (state.dvQuoteStage === 'v2_issued') {
+        var q2ExplainTxt = (isLiveApi && liveReqCtx && liveReqCtx.requestCode)
+          ? (isVi
+              ? 'Yêu cầu ' + liveReqCtx.requestCode + ' ban đầu (Quote v1 = 1.800.000 ₫, đã SUPERSEDED) vừa được Chủ nhà phát hành lại thành Quote v2 (2.050.000 ₫: thêm 1 trẻ 7 tuổi +100.000 ₫ và nhận phòng sớm 11:00 +150.000 ₫) trên căn vật lý DV02-FAM-01.'
+              : 'Request ' + liveReqCtx.requestCode + ' (earlier Quote v1 = 1,800,000 ₫, now SUPERSEDED) has been re-issued by the Host as Quote v2 (2,050,000 ₫: +1 child age 7 +11:00 early check-in) on unit DV02-FAM-01.')
+          : t.q2Explain;
+        html +=
+          '<section class="alert-box alert-warning stack-sm" aria-label="Quote v2 update">' +
+            '<div class="font-bold mono text-xs">' + t.q2Badge + '</div>' +
+            '<p>' + q2ExplainTxt + '</p>' +
+            '<div class="surface-card stack-xs text-xs mono" style="padding:10px;">' +
+              '<div class="row-between muted" style="text-decoration:line-through;"><span>Quote v1 (SUPERSEDED · 2 NL):</span><span>' + fmt(1800000) + '</span></div>' +
+              '<div class="row-between"><span>Đêm 18/12 + 19/12:</span><span>' + fmt(1800000) + '</span></div>' +
+              '<div class="row-between"><span>+ Chăn/nệm phụ trẻ 7 tuổi:</span><span>+' + fmt(100000) + '</span></div>' +
+              '<div class="row-between"><span>+ Nhận phòng sớm 11:00:</span><span>+' + fmt(150000) + '</span></div>' +
+              '<div class="row-between font-bold divider-top" style="font-size:0.875rem;"><span>Quote v2 (ISSUED):</span><span class="primary-text">' + fmt(2050000) + '</span></div>' +
+            '</div>' +
+            '<button type="button" id="btn-try-stale-v1" class="btn btn-secondary btn-full text-xs" onclick="triggerStaleV1Click()">' + t.btnTryStaleV1 + '</button>' +
+            '<button type="button" id="btn-accept-quote-v2" class="btn btn-primary btn-full mono text-xs" onclick="acceptQuoteV2()">' + t.btnAcceptV2 + '</button>' +
+          '</section>';
+      }
+
+      // Check top-level search errors
+      if (!evalRes.searchOk) {
+        if (evalRes.searchErrorCode === 'OUTSIDE_PILOT_CLUSTER') {
+          html +=
+            '<div role="alert" class="alert-box alert-warning stack-sm">' +
+              '<div class="mono font-bold text-xs">OUTSIDE_PILOT_CLUSTER</div>' +
+              '<p>' + (isVi
+                ? '“Pả Vi / Mèo Vạc” nay thuộc Xã Mèo Vạc, Tỉnh Tuyên Quang — nằm ngoài 2 cụm Pilot đầu tiên. Hệ thống không trộn kết quả Đồng Văn khi bạn chưa chọn chuyển cụm.'
+                : '“Pa Vi / Meo Vac” belongs to Meo Vac Commune, Tuyen Quang Province — outside the initial 2 Pilot clusters.') + '</p>' +
+              '<button type="button" class="btn btn-primary btn-full text-xs" onclick="state.cluster=\'dong-van\';window.HGBStore.saveState(state);renderAll();">' +
+                (isVi ? 'Chuyển sang xem Cụm Đồng Văn' : 'Switch to Dong Van Cluster') +
+              '</button>' +
+            '</div>';
+          return html;
+        }
+
+        html +=
+          '<div role="alert" class="alert-box alert-danger stack-sm">' +
+            '<div class="mono font-bold text-xs">422 ' + evalRes.searchErrorCode + '</div>' +
+            '<p>' + (isVi
+              ? 'Ngày nhận/trả chưa hợp lệ (ngày trả phải sau ngày nhận ít nhất 1 đêm và không thuộc ngày đã qua).'
+              : 'Invalid stay dates (check-out must be at least 1 night after check-in and not in the past).') + '</p>' +
+            '<button type="button" class="btn btn-secondary btn-full text-xs" onclick="state.checkIn=\'2026-12-18\';state.checkOut=\'2026-12-20\';window.HGBStore.saveState(state);renderAll();">' +
+              (isVi ? 'Đặt lại kỳ hợp lệ 18/12 → 20/12/2026' : 'Reset to 18 Dec → 20 Dec 2026') +
+            '</button>' +
+          '</div>';
+        return html;
+      }
+
+      // Render matching cards
+      evalRes.cards.forEach(function (c) {
+        var p = c.property;
+        var title = isVi ? p.name_vi : p.name_en;
+        var roomTitle = isVi ? p.room_vi : p.room_en;
+
+        if (c.blockCode === 'CAPACITY_EXCEEDED') {
+          html +=
+            '<article class="surface-card stack-sm">' +
+              '<span class="badge badge-danger">422 CAPACITY_EXCEEDED</span>' +
+              '<h2 class="text-base font-bold">' + title + '</h2>' +
+              '<p class="text-xs">' + (isVi
+                ? 'Vượt sức chứa hạng phòng (Tối đa 2 người lớn + 1 trẻ dưới 12 tuổi). Đã khóa đặt phòng.'
+                : 'Exceeds verified room capacity (Max 2 adults + 1 child under 12). Booking blocked.') + '</p>' +
+            '</article>';
+          return;
+        }
+
+        if (c.blockCode === 'PRICE_MISSING') {
+          var miss = c.missingDates.map(window.HGBStore.formatDmy).join(', ');
+          html +=
+            '<article class="surface-card stack-sm">' +
+              '<span class="badge badge-danger">422 PRICE_MISSING (' + miss + ')</span>' +
+              '<h2 class="text-base font-bold">' + title + '</h2>' +
+              '<p class="text-xs">' + (isVi
+                ? 'Thiếu giá niêm yết đêm ' + miss + ' nên chặn xuất báo giá thiếu đêm.'
+                : 'Nightly price missing for ' + miss + '; incomplete stay quote blocked.') + '</p>' +
+            '</article>';
+          return;
+        }
+
+        if (p.code === 'MOCK-HG-01') {
+          var sel = state.selectedHgRate === 'BB' ? 'BB' : 'RO';
+          var ro = c.rates.RO;
+          var bb = c.rates.BB;
+          var chosen = sel === 'BB' ? bb : ro;
+          var soldOut = !c.bookable;
+          var remUnits = c.minRemainingUnits;
+          var soldOutDatesLabel = '18/12';
+
+          var liveSnap = isLiveApi && window.HGBLiveApi.getCachedLiveCatalog ? window.HGBLiveApi.getCachedLiveCatalog(state) : null;
+          if (liveSnap && liveSnap.ok && liveSnap.payload && Array.isArray(liveSnap.payload.stays)) {
+            var hgLive = liveSnap.payload.stays.find(function (s) { return s.room_type_code === 'RM-HG01-DLX'; });
+            if (hgLive && hgLive.availability) {
+              remUnits = Number(hgLive.availability.remaining_units || 0);
+              if (!hgLive.availability.available && hgLive.availability.reason_code === 'INVENTORY_UNAVAILABLE') {
+                soldOut = true;
+                if (Array.isArray(hgLive.availability.unavailable_dates) && hgLive.availability.unavailable_dates.length > 0) {
+                  soldOutDatesLabel = hgLive.availability.unavailable_dates.map(window.HGBStore.formatDmy).join(', ');
+                }
+              }
+            }
+          }
+
+          html +=
+            '<article class="surface-card stack-sm">' +
+              '<div class="row-between">' +
+                '<span class="badge ' + (soldOut ? 'badge-danger' : 'badge-instant') + '">' +
+                  (soldOut
+                    ? (isVi ? 'Hết phòng phân bổ đêm ' + soldOutDatesLabel : 'Sold out on ' + soldOutDatesLabel)
+                    : (isVi ? 'Xác nhận ngay · Còn ' + remUnits + ' căn phân bổ' : 'Instant confirm · ' + remUnits + ' room(s) left')) +
+                '</span>' +
+                '<span class="mono text-xs muted">MOCK-HG-01</span>' +
+              '</div>' +
+              '<div><h2 class="text-base font-bold">' + title + '</h2><p class="text-xs muted" style="margin-top:3px;">' + (isVi ? p.areaSummary_vi : p.areaSummary_en) + '</p></div>' +
+              '<div class="surface-muted text-xs stack-xs">' +
+                '<div>' + (isVi ? p.verifiedNote_vi : p.verifiedNote_en) + '</div>' +
+                '<div>' + (isVi ? p.lateNote_vi : p.lateNote_en) + '</div>' +
+              '</div>' +
+              '<div class="font-bold text-sm">' + roomTitle + '</div>' +
+
+              '<div role="radiogroup" aria-label="Rate plans" class="stack-xs">' +
+                '<button type="button" role="radio" class="rate-option" aria-checked="' + (sel === 'RO') + '" ' + (soldOut ? 'disabled' : '') + ' onclick="chooseHgRate(\'RO\')">' +
+                  '<div class="row-between"><span class="font-bold text-sm">' + (isVi ? 'Chỉ phòng (RO)' : 'Room Only (RO)') + '</span><span class="mono font-bold primary-text">' + fmt(ro.mandatoryTotalVnd) + '</span></div>' +
+                  '<div class="mono text-xs muted" style="margin-top:3px;">' +
+                    ro.nightly.map(function (n) { return window.HGBStore.formatDmy(n.date).slice(0, 5) + ' ' + fmt(n.vnd); }).join(' + ') +
+                    (c.childFeeVnd > 0 ? ' + ' + fmt(c.childFeeVnd) : '') +
+                  '</div>' +
+                '</button>' +
+
+                '<button type="button" role="radio" class="rate-option" aria-checked="' + (sel === 'BB') + '" ' + (soldOut ? 'disabled' : '') + ' onclick="chooseHgRate(\'BB\')">' +
+                  '<div class="row-between"><span class="font-bold text-sm">' + (isVi ? 'Gồm ăn sáng (BB · 2 NL)' : 'With Breakfast (BB · 2A)') + '</span><span class="mono font-bold primary-text">' + fmt(bb.mandatoryTotalVnd) + '</span></div>' +
+                  '<div class="mono text-xs muted" style="margin-top:3px;">' +
+                    bb.nightly.map(function (n) { return window.HGBStore.formatDmy(n.date).slice(0, 5) + ' ' + fmt(n.vnd); }).join(' + ') +
+                    (c.childFeeVnd > 0 ? ' + ' + fmt(c.childFeeVnd) : '') +
+                  '</div>' +
+                '</button>' +
+              '</div>' +
+
+              '<p class="text-xs muted">' + (isVi
+                ? 'Hủy miễn phí trước 14:00 ' + c.freeCancelDateDmy + ' (Giờ VN) · Trả 100% tại khách sạn.'
+                : 'Free cancel before 14:00 ' + c.freeCancelDateDmy + ' (ICT) · Pay 100% at front desk.') + '</p>' +
+
+              (soldOut
+                ? '<div class="stack-xs">' +
+                    (isLiveApi
+                      ? '<button id="btn-verify-soldout-409" type="button" class="btn btn-outline btn-full text-xs" onclick="confirmInstantHotel()">' +
+                          (isVi ? 'Thử đặt căn cuối đã bán đêm ' + soldOutDatesLabel + ' (Kiểm chứng chặn 409 API)' : 'Try booking sold-out night ' + soldOutDatesLabel + ' (Verify API 409)') +
+                        '</button>'
+                      : '') +
+                    '<button type="button" class="btn btn-secondary btn-full text-xs" onclick="switchToAvailableDates1921()">' + t.btnSwitchDates1921 + '</button>' +
+                  '</div>'
+                : '<button id="btn-hg-instant-confirm" type="button" class="btn btn-primary btn-full mono" onclick="confirmInstantHotel()">' + t.btnInstantConfirm + ' · ' + fmt(chosen.mandatoryTotalVnd) + '</button>') +
+            '</article>';
+        } else {
+          var std = c.rates.STD;
+          var allowed = c.bookable;
+          html +=
+            '<article class="surface-card stack-sm">' +
+              '<div class="row-between">' +
+                '<span class="badge ' + (allowed ? 'badge-manual' : 'badge-danger') + '">' +
+                  (isVi ? c.sla.badge_vi : c.sla.badge_en) +
+                '</span>' +
+                '<span class="mono text-xs muted">MOCK-DV-02</span>' +
+              '</div>' +
+              '<div><h2 class="text-base font-bold">' + title + '</h2><p class="text-xs font-semibold" style="margin-top:3px;">' + (isVi ? p.areaSummary_vi : p.areaSummary_en) + '</p></div>' +
+              '<div class="surface-muted text-xs stack-xs">' +
+                '<div>' + (isVi ? p.verifiedNote_vi : p.verifiedNote_en) + '</div>' +
+                '<div>' + (isVi ? p.accessNote_vi : p.accessNote_en) + '</div>' +
+                '<div>' + (isVi ? p.lateNote_vi : p.lateNote_en) + '</div>' +
+              '</div>' +
+              '<div class="surface-card stack-xs" style="padding:10px;">' +
+                '<div class="row-between"><span class="font-bold text-sm">' + roomTitle + '</span><span class="mono font-bold primary-text">' + fmt(std.mandatoryTotalVnd) + '</span></div>' +
+                '<div class="mono text-xs muted">' +
+                  std.nightly.map(function (n) { return window.HGBStore.formatDmy(n.date).slice(0, 5) + ' ' + fmt(n.vnd); }).join(' + ') +
+                  (c.childFeeVnd > 0 ? ' + ' + fmt(c.childFeeVnd) : '') +
+                '</div>' +
+                '<div class="text-xs font-semibold ' + (allowed ? 'primary-text' : '') + '">' +
+                  (allowed
+                    ? ((isVi ? 'Hẹn phản hồi báo giá: ' : 'Quote reply promised: ') + (isVi ? c.sla.deadline_vi : c.sla.deadline_en))
+                    : (isVi ? c.sla.reason_vi : c.sla.reason_en)) +
+                '</div>' +
+              '</div>' +
+              '<button type="button" id="btn-dv-request" class="btn btn-outline btn-full" ' + (!allowed ? 'disabled aria-disabled="true"' : '') + ' onclick="submitManualHomestayRequest()">' +
+                (allowed ? (t.btnRequestHold + ' · ' + fmt(std.mandatoryTotalVnd)) : t.btnLockedCutoff) +
+              '</button>' +
+            '</article>';
+        }
+      });
+
+      return html;
+    }
+
+    function renderScreen2(t, isVi) {
+      var tx = state.activeTransaction;
+      var fmt = function (n) { return window.HGBStore.formatVnd(n, state.lang); };
+
+      if (!tx) {
+        return (
+          '<section class="surface-card stack-sm">' +
+            '<div class="font-bold text-base">' + t.noTxTitle + '</div>' +
+            '<p class="text-xs muted">' + t.noTxDesc + '</p>' +
+            '<button type="button" class="btn btn-primary btn-full text-xs" onclick="switchScreen(1)">' + t.goScreen1 + '</button>' +
+          '</section>'
+        );
+      }
+
+      var prop = window.HGBStore.PROPERTIES[tx.propertyCode];
+
+      // STRICT RULE U01 & U04: Pending Request (REQ-*) NEVER displays an Arrival Pass, pay balance, or gate access!
+      if (tx.status === 'AWAITING_HOST') {
+        return (
+          '<section class="stack-md">' +
+            '<div role="status" class="alert-box alert-warning stack-sm">' +
+              '<div class="font-bold text-xs">' + t.pendingBadge + '</div>' +
+              '<div class="mono text-lg font-bold">' + tx.requestCode + '</div>' +
+              '<p>' + t.pendingWarn + '</p>' +
+            '</div>' +
+
+            '<div class="surface-card stack-xs text-xs">' +
+              '<div class="font-bold text-sm">' + (isVi ? prop.name_vi : prop.name_en) + '</div>' +
+              '<div class="mono muted">' + window.HGBStore.formatDmy(tx.checkIn) + ' → ' + window.HGBStore.formatDmy(tx.checkOut) + ' (' + tx.nights + (isVi ? ' đêm' : ' nights') + ')</div>' +
+              '<div><strong>' + (isVi ? 'Mốc hẹn cập nhật từ ca trực:' : 'Promised desk update:') + '</strong> ' + (isVi ? tx.slaDeadline_vi : tx.slaDeadline_en) + '</div>' +
+              '<div class="muted">' + (isVi ? 'Giá tham chiếu tạm tính (chưa khóa phòng): ' : 'Reference estimate (room not held): ') + '<span class="mono">' + fmt(tx.estimatedMandatoryVnd) + '</span></div>' +
+            '</div>' +
+
+            '<button id="btn-sync-host-quotes" type="button" class="btn btn-primary btn-full text-xs" onclick="simulateHostIssuesQ2FromPending()">' +
+              ((window.HGBLiveApi && window.HGBLiveApi.isActive())
+                ? (isVi ? 'Đồng bộ Báo giá Chủ nhà vừa phát hành từ PostgreSQL 16' : 'Sync Host Quote issued in PostgreSQL 16')
+                : t.simIssueQ2Btn) +
+            '</button>' +
+            ((window.HGBLiveApi && window.HGBLiveApi.isActive())
+              ? '<a href="./host_demo_portal.html" target="_blank" rel="noopener" class="btn btn-outline btn-full text-xs">' +
+                  (isVi ? 'Mở Phiên Chủ Nhà Đồng Văn (Tab riêng) để phát hành v1 & v2 ↗' : 'Open Dong Van Host Session (New Tab) to issue v1 & v2 ↗') +
+                '</a>'
+              : '') +
+            '<button type="button" class="btn btn-secondary btn-full text-xs" onclick="removeDeviceSavedPass()">' +
+              (isVi ? 'Rút yêu cầu / Xóa khỏi phiên thử' : 'Withdraw request / Clear session') +
+            '</button>' +
+          '</section>'
+        );
+      }
+
+      // CONFIRMED BOOKING -> Full Arrival Pass matching exact transaction record!
+      var trulyOffline = navigator.onLine === false;
+      var ratePlanText = tx.ratePlanCode === 'BB'
+        ? (isVi ? 'Gói Gồm ăn sáng nóng (BB · 2 người lớn)' : 'With Hot Breakfast (BB · 2 adults)')
+        : (tx.ratePlanCode === 'QUOTE_V2'
+          ? (isVi ? 'Báo giá Quote v2 (Đã gồm trẻ 7 tuổi + Nhận sớm 11:00)' : 'Quote v2 (Includes child age 7 + 11:00 early check-in)')
+          : (isVi ? 'Gói Chỉ phòng / Tiêu chuẩn (RO)' : 'Room Only / Standard (RO)'));
+
+      var offlineStatusHtml = trulyOffline
+        ? '<div role="status" class="alert-box alert-success text-xs font-bold">' +
+            (isVi
+              ? 'ĐANG MỞ KHI MẤT MẠNG THẬT (navigator.onLine = false) · Đọc trực tiếp từ bộ nhớ trình duyệt (Lưu lúc ' + tx.savedAtIct + ')'
+              : 'LOADED WITH REAL NETWORK OFF (navigator.onLine = false) · Served from local storage/SW cache (Saved ' + tx.savedAtIct + ')') +
+          '</div>'
+        : (uiState.simOfflineBanner
+          ? '<div role="status" class="alert-box alert-warning text-xs">' +
+              (isVi
+                ? '[ĐANG BẬT MÔ PHỎNG GIAO DIỆN MẤT SÓNG — Chưa ngắt mạng thật] ' + (swReady ? 'Service Worker đã lưu bộ đệm thật: bạn có thể ngắt mạng trình duyệt rồi bấm Reload để kiểm chứng.' : 'Đang mở qua file:// không có Service Worker: hãy bấm nút Tải tệp .html độc lập bên dưới để dùng khi tắt mạng thật.')
+                : '[UI SIMULATION ONLY — Network is still connected] ' + (swReady ? 'Service Worker cache is ACTIVE: disconnect network and reload to verify real offline behavior.' : 'Opened via file:// without Service Worker: click Download standalone .html below for true offline access.')) +
+            '</div>'
+          : '<div class="surface-muted text-xs">' +
+              (swReady
+                ? (isVi ? 'Trạng thái lưu ngoại tuyến thật: ĐÃ LƯU VÀO SERVICE WORKER + LOCALSTORAGE (' + tx.savedAtIct + '). Có thể tắt mạng rồi tải lại trang.' : 'True offline cache: SAVED IN SERVICE WORKER + LOCALSTORAGE (' + tx.savedAtIct + '). Ready for offline reload.')
+                : (isVi ? 'Chưa kích hoạt Service Worker trên giao thức hiện tại — Bấm “Tải tệp Phiếu độc lập (.html)” để mở khi tắt sạch dữ liệu & sóng thoại.' : 'Service Worker inactive on current protocol — Download standalone .html pass below for full offline access.')) +
+            '</div>');
+
+      var staleAlertHtml = uiState.staleRevisionSimulated
+        ? '<div role="alert" class="alert-box alert-danger text-xs font-bold">' +
+            (isVi
+              ? 'CẢNH BÁO PHIẾU CŨ: Đơn này đã có bản sửa đổi mới (Rev 1). Vui lòng kết nối mạng đồng bộ lại bản mới trước khi xuất trình.'
+              : 'STALE PASS WARNING: Booking was amended to Rev 1. Sync the latest revision when online.') +
+          '</div>'
+        : '';
+
+      return (
+        '<section class="stack-sm">' +
+          offlineStatusHtml +
+          staleAlertHtml +
+
+          '<div id="arrival-pass-card" data-api-backed="' + String(Boolean(tx.apiBacked)) + '" data-correlation-id="' + (tx.correlationId || '') + '" class="surface-card stack-xs" style="border:2px solid var(--color-primary);">' +
+            '<span class="badge badge-instant">' + t.confirmedBadge + '</span>' +
+            '<div class="row-between divider-y" style="margin-top:6px;">' +
+              '<div>' +
+                '<div class="text-xs muted">' + (isVi ? 'Mã xác nhận' : 'Confirmation Code') + '</div>' +
+                '<div id="pass-booking-code" class="mono text-lg font-bold">' + tx.bookingCode + '</div>' +
+              '</div>' +
+              '<div style="text-align:right;">' +
+                '<div class="text-xs muted">' + (isVi ? 'Phiên bản' : 'Version') + '</div>' +
+                '<div id="pass-version" class="mono text-xs font-bold">Quote v' + tx.quoteVersion + ' · Rev ' + tx.amendmentRevision + '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="stack-xs text-xs" style="padding-top:4px;">' +
+              '<div id="pass-prop-name" class="font-bold text-sm">' + prop.name_vi + '</div>' +
+              '<div class="muted">' + prop.name_en + '</div>' +
+              '<div><strong>' + (isVi ? 'ĐVHC:' : 'Legal Address:') + '</strong> ' + (isVi ? prop.adminAddress_vi : prop.adminAddress_en) + '</div>' +
+              '<div><strong>' + (isVi ? 'Hạng & Gói:' : 'Room & Plan:') + '</strong> ' + ratePlanText + '</div>' +
+              '<div class="mono"><strong>' + (isVi ? 'Kỳ ở:' : 'Dates:') + '</strong> ' + window.HGBStore.formatDmy(tx.checkIn) + ' → ' + window.HGBStore.formatDmy(tx.checkOut) + ' (' + tx.nights + (isVi ? ' đêm' : ' nights') + ')</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="surface-card stack-xs text-xs mono">' +
+            '<div class="font-bold muted">' + (isVi ? 'BẢNG CHỐT TIỀN TỆ VND' : 'LOCKED VND PAYMENT SNAPSHOT') + '</div>' +
+            '<div class="row-between"><span>' + (isVi ? 'Tổng bắt buộc trọn kỳ:' : 'Mandatory stay total:') + '</span><span id="pass-total-vnd" class="font-bold">' + fmt(tx.mandatoryTotalVnd) + '</span></div>' +
+            '<div class="row-between muted"><span>' + (isVi ? 'Đã trả trước:' : 'Paid upfront:') + '</span><span>0 ₫</span></div>' +
+            '<div class="row-between divider-top text-sm font-bold"><span>' + (isVi ? 'Còn trả tại cơ sở:' : 'Due at property:') + '</span><span class="primary-text">' + fmt(tx.mandatoryTotalVnd) + '</span></div>' +
+            '<p style="font-family:var(--font-sans);" class="muted">' + (isVi ? prop.legalPayee_vi + ' · ' + prop.paymentMethods_vi : prop.legalPayee_en + ' · ' + prop.paymentMethods_en) + '</p>' +
+          '</div>' +
+
+          '<div class="surface-card stack-sm text-xs">' +
+            '<div class="font-bold text-sm">' + (isVi ? 'Chỉ dẫn chặng cuối & Khi mất cả 4G lẫn sóng thoại' : 'Last-Mile Access & Full Data+Voice Outage Guide') + '</div>' +
+            '<div class="surface-muted" style="padding:8px;">' + renderAccessSvg(tx.propertyCode, isVi) + '</div>' +
+            '<div class="surface-muted stack-xs">' +
+              '<div><strong>[VI — Đưa tài xế / người đón đọc]:</strong> ' + prop.pickupLabel_vi + ' → ' + prop.gateLabel_vi + '</div>' +
+              '<div class="divider-top"><strong>[EN — Driver & Gate Note]:</strong> ' + prop.pickupLabel_en + ' → ' + prop.gateLabel_en + '</div>' +
+              '<div class="divider-top"><strong>' + (isVi ? 'Khi mất sạch cả dữ liệu 4G và sóng thoại:' : 'Zero-signal fallback (no 4G & no voice):') + '</strong> ' + (isVi ? prop.zeroSignalFallback_vi : prop.zeroSignalFallback_en) + '</div>' +
+            '</div>' +
+
+            '<div class="stack-xs mono">' +
+              '<div class="surface-muted row-between"><span>' + prop.primaryContactName + '</span><strong>' + prop.primaryContactPhone + '</strong></div>' +
+              '<div class="surface-muted row-between"><span>' + prop.backupContactName + '</span><strong>' + prop.backupContactPhone + '</strong></div>' +
+              '<div class="surface-muted row-between"><span>Ca trực (07:00–22:00 ICT)</span><strong>0219-000-8899</strong></div>' +
+            '</div>' +
+
+            '<div class="muted">' + (isVi
+              ? 'Hiệu lực bản lưu đến: ' + tx.validUntilIct + '. Xóa bản lưu sau chuyến đi nếu mượn điện thoại người khác.'
+              : 'Cached pass valid until: ' + tx.validUntilIct + '. Clear saved pass after your trip on shared devices.') +
+            '</div>' +
+
+            '<button id="btn-download-pass" type="button" class="btn btn-primary btn-full text-xs" onclick="downloadStandalonePass()">' + t.downloadPassBtn + '</button>' +
+            '<button type="button" class="btn btn-secondary btn-full text-xs" onclick="uiState.staleRevisionSimulated=!uiState.staleRevisionSimulated;renderAll();">' + t.simAmendRevBtn + '</button>' +
+            '<button id="btn-clear-saved-pass" type="button" class="btn btn-secondary btn-full text-xs" onclick="removeDeviceSavedPass()">' + t.clearPassBtn + '</button>' +
+            '<div class="surface-muted text-xs muted">' +
+              (isVi
+                ? 'Lưu ý xóa hai nơi: (1) Bấm nút “Xóa phiếu đã lưu trên thiết bị này” để xóa sạch bản lưu trên trình duyệt web (localStorage/sessionStorage); (2) Nếu bạn đã bấm tải tệp .html độc lập về máy, hãy mở thư mục Tệp đã tải xuống (Downloads / Tệp) trên điện thoại hoặc máy tính để xóa thủ công tệp *-offline-pass.html.'
+                : 'Two-step cleanup note: (1) Tap “Remove saved pass from this device” to wipe web browser storage (localStorage/sessionStorage); (2) If you downloaded the standalone .html pass file, manually delete *-offline-pass.html from your device’s Downloads / Files app.') +
+            '</div>' +
+          '</div>' +
+        '</section>'
+      );
+    }
+
+    function renderAll() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.setAttribute('data-theme', state.theme || 'light');
+      var isVi = state.lang === 'vi';
+      var t = M_COPY[state.lang];
+
+      document.getElementById('skip-link').textContent = t.skip;
+      document.getElementById('harness-kicker').textContent = t.harnessKicker;
+      document.getElementById('harness-title').textContent = t.harnessTitle;
+
+      var backEl = document.getElementById('back-to-landing');
+      backEl.textContent = t.backLanding;
+      backEl.href = './landing_page_ha_giang_booking.html?lang=' + state.lang + '&cluster=' + state.cluster + '&checkIn=' + state.checkIn + '&checkOut=' + state.checkOut + '&party=' + state.partyKey;
+      var hostLnk = document.getElementById('open-host-portal');
+      if (hostLnk) {
+        hostLnk.textContent = isVi ? 'Cổng Chủ nhà ↗' : 'Host Portal ↗';
+      }
+
+      document.getElementById('btn-lang-vi').setAttribute('aria-pressed', String(isVi));
+      document.getElementById('btn-lang-en').setAttribute('aria-pressed', String(!isVi));
+      document.getElementById('btn-theme').textContent = state.theme === 'dark' ? t.themeLight : t.themeDark;
+
+      document.getElementById('sandbox-summary').textContent = t.sandboxSummary;
+      document.getElementById('lbl-sim-clock').textContent = t.lblSimClock;
+      var clkSel = document.getElementById('sim-clock');
+      clkSel.innerHTML = t.clockOpts.map(function (o) {
+        return '<option value="' + o.v + '">' + o.t + '</option>';
+      }).join('');
+      clkSel.value = state.simClock;
+
+      document.getElementById('lbl-sim-scenario').textContent = t.lblSimScenario;
+      var scSel = document.getElementById('sim-scenario');
+      var curSc = state.hg18SoldOut ? 'race_409' : (state.dvQuoteStage === 'v2_issued' ? 'quote_v2' : 'normal');
+      scSel.innerHTML = t.scenarioOpts.map(function (o) {
+        return '<option value="' + o.v + '">' + o.t + '</option>';
+      }).join('');
+      scSel.value = curSc;
+
+      document.getElementById('chk-shift-active').checked = !!state.shiftActive;
+      document.getElementById('lbl-shift-active').textContent = t.lblShiftActive;
+      document.getElementById('chk-ui-offline').checked = !!uiState.simOfflineBanner;
+      document.getElementById('lbl-ui-offline').textContent = t.lblUiOffline;
+
+      // Device Header
+      var clkParts = state.simClock.split('T');
+      document.getElementById('device-clock').textContent = window.HGBStore.formatDmy(clkParts[0]).slice(0, 5) + ' ' + clkParts[1] + ' ICT';
+      var netPill = document.getElementById('device-net-pill');
+      if (navigator.onLine === false) {
+        netPill.className = 'badge badge-danger';
+        netPill.textContent = 'REAL OFFLINE';
+      } else if (uiState.simOfflineBanner) {
+        netPill.className = 'badge badge-manual';
+        netPill.textContent = 'SIM OFFLINE';
+      } else {
+        netPill.className = 'badge badge-info';
+        netPill.textContent = swReady ? 'ONLINE · SW READY' : 'ONLINE';
+      }
+
+      document.getElementById('app-sub').textContent = t.appSub;
+      document.getElementById('quick-lang-pill').textContent = state.lang.toUpperCase() + ' · VND';
+
+      // Tabs
+      var tab1 = document.getElementById('tab-1');
+      var tab2 = document.getElementById('tab-2');
+      var txTag = state.activeTransaction
+        ? (' (' + (state.activeTransaction.bookingCode || state.activeTransaction.requestCode) + ')')
+        : '';
+      document.getElementById('tab-1-label').textContent = t.tab1;
+      document.getElementById('tab-2-label').textContent = t.tab2 + txTag;
+
+      if (uiState.screen === 1) {
+        tab1.className = 'btn btn-primary text-xs';
+        tab1.setAttribute('aria-selected', 'true');
+        tab2.className = 'btn btn-secondary text-xs';
+        tab2.setAttribute('aria-selected', 'false');
+        document.getElementById('panel-mount').setAttribute('aria-labelledby', 'tab-1');
+        document.getElementById('panel-mount').innerHTML = renderScreen1(t, isVi);
+      } else {
+        tab2.className = 'btn btn-primary text-xs';
+        tab2.setAttribute('aria-selected', 'true');
+        tab1.className = 'btn btn-secondary text-xs';
+        tab1.setAttribute('aria-selected', 'false');
+        document.getElementById('panel-mount').setAttribute('aria-labelledby', 'tab-2');
+        document.getElementById('panel-mount').innerHTML = renderScreen2(t, isVi);
+      }
+      if ((location.protocol === 'http:' || location.protocol === 'https:') && window.history && window.history.replaceState) {
+        try {
+          var curUrl = new URL(location.href);
+          if (curUrl.searchParams.get('screen') !== String(uiState.screen)) {
+            curUrl.searchParams.set('screen', String(uiState.screen));
+            window.history.replaceState(null, '', curUrl.pathname + curUrl.search);
+          }
+        } catch (_) {}
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+{
+  "executedAt": "2026-12-07T14:45:50.678Z",
+  "browser": "Google Chrome Headless (CDP)",
+  "viewportsTested": [
+    "360x800",
+    "360x820",
+    "390x844"
+  ],
+  "externalNetworkRequests": [],
+  "postgresqlBackendTests": "EXECUTED_AND_VERIFIED — See ../evidence/02a_backend_results.json",
+  "totalChecks": 21,
+  "passedChecks": 21,
+  "checks": [
+    {
+      "id": "U06-TOKEN-PRIMARY",
+      "pass": true,
+      "detail": "--color-primary=#0f766e"
+    },
+    {
+      "id": "U06-TOUCH-44PX",
+      "pass": true,
+      "detail": "VI=44x44, EN=44x44"
+    },
+    {
+      "id": "U02-PRICE-2A",
+      "pass": true,
+      "detail": "2 adults on 18-20/12 yields RO=1.800.000 & BB=2.040.000"
+    },
+    {
+      "id": "U06-LANDING-360-NO-OVERFLOW",
+      "pass": true,
+      "detail": "scrollWidth VI=360, EN=360, clientWidth=360"
+    },
+    {
+      "id": "U02-PRICE-2A1C-AND-EN",
+      "pass": true,
+      "detail": "Added child age 7 -> +100k (1.9M / 2.14M) preserved across VI->EN; label=Check-in date"
+    },
+    {
+      "id": "FIX31-CAPACITY-1A2C",
+      "pass": true,
+      "detail": "1 adult + 2 children (1a2c) blocked with 422 CAPACITY_EXCEEDED on 2+1 room"
+    },
+    {
+      "id": "U02-CAPACITY-2A2C",
+      "pass": true,
+      "detail": "2+2 blocked with CAPACITY_EXCEEDED"
+    },
+    {
+      "id": "U02-MISSING-PRICE-26DEC",
+      "pass": true,
+      "detail": "25-27/12 blocked naming 26/12/2026"
+    },
+    {
+      "id": "U02-INVALID-DATES",
+      "pass": true,
+      "detail": "Both reversed and past check-in dates unified to 422 INVALID_DATE_RANGE"
+    },
+    {
+      "id": "U02-PAVI-SEPARATED",
+      "pass": true,
+      "detail": "Pả Vi displays OUTSIDE_PILOT_CLUSTER without mixing Đồng Văn cards"
+    },
+    {
+      "id": "U06-EN-FORM-ERRORS",
+      "pass": true,
+      "detail": "EN form errors fully English: Please fix the highlighted fields before continuing: | Please enter a contact name (at least 2 characters). | Please enter a valid phone number containing 8 to 15 digits (e.g. +84912000101). | You must grant the required inquiry-processing consent to submit."
+    },
+    {
+      "id": "U05-U01-HG-BB-PASS",
+      "pass": true,
+      "detail": "HG BB Pass matched code=HGB-261218-HG01, total=2.140.000 ₫, prop=[GIẢ LẬP] Khách sạn Sông Lô Gate Hà Giang, 390px width=390/390"
+    },
+    {
+      "id": "U06-MOBILE-PASS-360-NO-OVERFLOW",
+      "pass": true,
+      "detail": "Mobile Pass at 360px: scrollWidth=360, clientWidth=360"
+    },
+    {
+      "id": "U01-U04-REQ-HIDES-PASS",
+      "pass": true,
+      "detail": "Pending REQ-261218-DV04 hides confirmed Arrival Pass, balance due, and gate pin"
+    },
+    {
+      "id": "B05-U01-DV-QUOTE-V2",
+      "pass": true,
+      "detail": "Stale v1 blocked (409 QUOTE_SUPERSEDED); Quote v2 confirmed=HGB-261218-DV12 (2.050.000 ₫)"
+    },
+    {
+      "id": "M4-CLOCK-0659-TODAY",
+      "pass": true,
+      "detail": "06:59 ICT promises 08:30 today (18/12/2026), never tomorrow"
+    },
+    {
+      "id": "U03-AFTER-HOURS-SAME-NIGHT-LOCK",
+      "pass": true,
+      "detail": "At 22:20 ICT on 18/12, same-night request button is disabled AND handler rejects with OUTSIDE_OPERATING_HOURS"
+    },
+    {
+      "id": "U05-RACE-DATE-SWITCH-AND-FUTURE-SLA",
+      "pass": true,
+      "detail": "Race 409 switch updates dates to 19-21/12 (RO=1.800.000 ₫) and future date at 22:20 promises 08:30 on 19/12/2026"
+    },
+    {
+      "id": "U04-REAL-OFFLINE-RELOAD",
+      "pass": true,
+      "detail": "Real offline reload succeeded: onLine=false, code=HGB-261218-DV12, total=2.050.000 ₫, fallback=Nhà số 02, width=360/360"
+    },
+    {
+      "id": "AT09-CLEAR-PASS-ON-DEVICE",
+      "pass": true,
+      "detail": "Device pass cleared cleanly from localStorage and DOM"
+    },
+    {
+      "id": "U06-ZERO-EXTERNAL-CDN",
+      "pass": true,
+      "detail": "External requests count=0"
+    }
+  ]
+}

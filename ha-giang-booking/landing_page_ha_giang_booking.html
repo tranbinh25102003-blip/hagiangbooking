@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hà Giang Booking (RC2) — Đặt Phòng Kiểm Chứng Tại Hà Giang & Đồng Văn</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <script src="./shared/hgb-rc2-store.js"></script>
+  <script src="./shared/hgb-live-api-bridge.js"></script>
+</head>
+<body>
+  <a href="#main-content" id="skip-link" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <header class="sticky-topbar">
+    <div class="container-wide" style="padding-top:10px;padding-bottom:10px;">
+      <div class="row-between">
+        <a href="#top" class="row-wrap" style="text-decoration:none;color:inherit;min-height:44px;">
+          <span style="width:38px;height:38px;border-radius:10px;background:var(--color-primary);color:var(--color-on-primary);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:0.875rem;">HG</span>
+          <span>
+            <strong style="display:block;font-size:1rem;line-height:1.2;">Hà Giang Booking</strong>
+            <span id="nav-sub" class="text-xs muted">Hà Giang · Đồng Văn (Tuyên Quang)</span>
+          </span>
+        </a>
+
+        <nav id="primary-nav" aria-label="Primary" class="row-wrap">
+          <a href="#clusters" id="nav-clusters" class="btn btn-secondary text-xs">Hai điểm ngủ</a>
+          <a href="#stays" id="nav-stays" class="btn btn-secondary text-xs">Phòng & Giá</a>
+          <a href="#offline-pass" id="nav-pass" class="btn btn-secondary text-xs">Phiếu ngoại tuyến</a>
+          <a href="#partners" id="nav-partners" class="btn btn-secondary text-xs">Chủ cơ sở</a>
+          <a href="./mobile_screens_vi_en.html" id="nav-open-mobile" onclick="syncLinkToMobile(event, null)" class="btn btn-outline text-xs">Mở Cổng Mobile →</a>
+          <a href="./host_demo_portal.html" target="_blank" rel="noopener" id="nav-open-host" class="btn btn-secondary text-xs">Phiên Chủ nhà ↗</a>
+        </nav>
+
+        <div class="row-wrap">
+          <div role="group" aria-label="Language switcher" class="seg-group">
+            <button id="btn-vi" type="button" class="seg-btn" aria-pressed="true" onclick="setLang('vi')">VI</button>
+            <button id="btn-en" type="button" class="seg-btn" aria-pressed="false" onclick="setLang('en')">EN</button>
+          </div>
+          <button id="btn-theme" type="button" class="btn btn-secondary text-xs" onclick="toggleTheme()" aria-label="Toggle dark/light theme">
+            <span id="theme-label">Tối</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container-wide stack-xl" style="padding-top:24px;padding-bottom:48px;">
+
+    <!-- Sandbox Transparency Strip -->
+    <div id="sandbox-strip" role="note" class="alert-box alert-info text-xs"></div>
+
+    <!-- HERO + LIVE SEARCH -->
+    <section id="top" class="grid-hero">
+      <div class="stack-md">
+        <div>
+          <span id="hero-badge" class="badge badge-instant"></span>
+        </div>
+        <h1 id="hero-title" class="text-2xl font-bold"></h1>
+        <p id="hero-desc" class="text-base muted"></p>
+
+        <div class="grid-3">
+          <div class="surface-card stack-xs">
+            <div id="p1-title" class="font-bold text-sm"></div>
+            <p id="p1-desc" class="text-xs muted"></p>
+          </div>
+          <div class="surface-card stack-xs">
+            <div id="p2-title" class="font-bold text-sm"></div>
+            <p id="p2-desc" class="text-xs muted"></p>
+          </div>
+          <div class="surface-card stack-xs">
+            <div id="p3-title" class="font-bold text-sm"></div>
+            <p id="p3-desc" class="text-xs muted"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Panel -->
+      <div class="surface-card stack-md" style="border-width:2px;">
+        <div class="row-between" style="border-bottom:1px solid var(--color-border);padding-bottom:10px;">
+          <h2 id="search-title" class="text-lg font-bold"></h2>
+          <span class="mono text-xs muted">VND · UTC+7</span>
+        </div>
+
+        <form id="search-form" onsubmit="onSearchSubmit(event)" class="stack-sm" novalidate>
+          <div>
+            <label for="f-cluster" id="lbl-cluster" class="field-label"></label>
+            <select id="f-cluster" class="field-select" onchange="onSearchInputChange()"></select>
+          </div>
+
+          <div class="grid-dates">
+            <div>
+              <label for="f-checkin" id="lbl-checkin" class="field-label"></label>
+              <input id="f-checkin" type="date" class="field-input mono" onchange="onSearchInputChange()" />
+            </div>
+            <div>
+              <label for="f-checkout" id="lbl-checkout" class="field-label"></label>
+              <input id="f-checkout" type="date" class="field-input mono" onchange="onSearchInputChange()" />
+            </div>
+          </div>
+
+          <div>
+            <label for="f-party" id="lbl-party" class="field-label"></label>
+            <select id="f-party" class="field-select" onchange="onSearchInputChange()"></select>
+          </div>
+
+          <div class="grid-dates">
+            <label class="check-row" for="f-instant">
+              <input id="f-instant" type="checkbox" onchange="onSearchInputChange()" />
+              <span id="lbl-instant-only"></span>
+            </label>
+            <label class="check-row" for="f-car">
+              <input id="f-car" type="checkbox" checked onchange="onSearchInputChange()" />
+              <span id="lbl-car-only"></span>
+            </label>
+          </div>
+
+          <!-- Quick Test Presets for Reviewer -->
+          <div class="surface-muted stack-xs">
+            <div id="preset-heading" class="text-xs font-bold muted"></div>
+            <div class="row-wrap">
+              <button type="button" class="btn btn-secondary text-xs" onclick="applyPreset('std_2a1c')">18–20/12 · 2NL+1TE(7t)</button>
+              <button type="button" class="btn btn-secondary text-xs" onclick="applyPreset('std_2a')">18–20/12 · 2NL (0 TE)</button>
+              <button type="button" class="btn btn-secondary text-xs" onclick="applyPreset('missing_sat')">25–27/12 (Thiếu giá 26/12)</button>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-search" class="btn btn-primary btn-full"></button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TWO CLUSTERS -->
+    <section id="clusters" class="stack-md">
+      <div class="stack-xs">
+        <div id="sec2-kicker" class="text-xs font-bold primary-text"></div>
+        <h2 id="sec2-title" class="text-xl font-bold"></h2>
+        <p id="sec2-desc" class="text-sm muted"></p>
+      </div>
+      <div class="grid-2" id="clusters-mount"></div>
+    </section>
+
+    <!-- SECTION 3: LIVE FILTERED STAYS & CALCULATED TOTALS -->
+    <section id="stays" class="stack-md">
+      <div class="row-between">
+        <div class="stack-xs">
+          <div id="sec3-kicker" class="text-xs font-bold primary-text"></div>
+          <h2 id="sec3-title" class="text-xl font-bold"></h2>
+        </div>
+        <details class="surface-card" style="padding:10px 14px;max-width:440px;">
+          <summary id="sort-summary" class="text-xs font-bold" style="cursor:pointer;min-height:28px;"></summary>
+          <p id="sort-body" class="text-xs muted" style="margin-top:8px;"></p>
+        </details>
+      </div>
+
+      <div id="stays-mount" class="stack-md"></div>
+    </section>
+
+    <!-- SECTION 4: OFFLINE ARRIVAL PASS & ZERO-SIGNAL PROTOCOL -->
+    <section id="offline-pass" class="surface-card grid-2" style="align-items:center;">
+      <div class="stack-md">
+        <div id="sec4-kicker" class="text-xs font-bold primary-text"></div>
+        <h2 id="sec4-title" class="text-xl font-bold"></h2>
+        <ul id="sec4-list" class="stack-sm text-sm" style="padding-left:18px;"></ul>
+        <div>
+          <a id="sec4-cta" href="./mobile_screens_vi_en.html?screen=2" onclick="syncLinkToMobile(event, null, 2)" class="btn btn-outline"></a>
+        </div>
+      </div>
+
+      <div id="pass-preview-card" class="surface-muted stack-sm"></div>
+    </section>
+
+    <!-- SECTION 5: PARTNER ONBOARDING & VALIDATED REHEARSAL FORM -->
+    <section id="partners" class="grid-2">
+      <div class="stack-md">
+        <div id="sec5-kicker" class="text-xs font-bold primary-text"></div>
+        <h2 id="sec5-title" class="text-xl font-bold"></h2>
+        <p id="sec5-desc" class="text-sm muted"></p>
+        <div id="sec5-cards" class="stack-sm"></div>
+      </div>
+
+      <div class="surface-card stack-md">
+        <div class="stack-xs">
+          <span id="form-sim-badge" class="badge badge-manual"></span>
+          <h3 id="form-title" class="text-lg font-bold"></h3>
+          <p id="form-subtitle" class="text-xs muted"></p>
+        </div>
+
+        <div id="lead-error-summary" tabindex="-1" role="alert" class="alert-box alert-danger hidden"></div>
+        <div id="lead-success-box" role="status" class="alert-box alert-success hidden"></div>
+
+        <form id="lead-form" onsubmit="submitRehearsalForm(event)" class="stack-sm" novalidate>
+          <div>
+            <label for="lead-role" id="lbl-lead-role" class="field-label"></label>
+            <select id="lead-role" class="field-select"></select>
+          </div>
+
+          <div>
+            <label for="lead-name" id="lbl-lead-name" class="field-label"></label>
+            <input id="lead-name" type="text" class="field-input" oninput="clearFieldError('name')" aria-describedby="err-lead-name" placeholder="Ví dụ / e.g.: Nguyễn Văn Mẫu" />
+            <div id="err-lead-name" class="field-error hidden"></div>
+          </div>
+
+          <div>
+            <label for="lead-phone" id="lbl-lead-phone" class="field-label"></label>
+            <input id="lead-phone" type="tel" class="field-input mono" oninput="clearFieldError('phone')" aria-describedby="err-lead-phone" placeholder="+84 912 000 101" />
+            <div id="err-lead-phone" class="field-error hidden"></div>
+          </div>
+
+          <div class="divider-top stack-xs">
+            <label class="check-row" for="lead-consent-exec">
+              <input id="lead-consent-exec" type="checkbox" onchange="clearFieldError('consent')" aria-describedby="err-lead-consent" />
+              <span id="lbl-consent-exec"></span>
+            </label>
+            <div id="err-lead-consent" class="field-error hidden"></div>
+
+            <label class="check-row" for="lead-consent-mkt">
+              <input id="lead-consent-mkt" type="checkbox" />
+              <span id="lbl-consent-mkt" class="muted"></span>
+            </label>
+          </div>
+
+          <button type="submit" id="btn-lead-submit" class="btn btn-primary btn-full"></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background:var(--color-card);border-top:1px solid var(--color-border);padding:32px 0;">
+    <div id="footer-mount" class="container-wide grid-3 text-xs muted"></div>
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    }
+
+    var state = window.HGBStore.loadState();
+
+    if (window.HGBLiveApi && window.HGBLiveApi.readyPromise) {
+      window.HGBLiveApi.readyPromise.then(function (isLive) {
+        if (isLive) {
+          window.HGBLiveApi.refreshLiveCatalog(state, function () {
+            renderPage();
+          });
+        }
+      });
+    }
+
+    var COPY = {
+      vi: {
+        skip: 'Chuyển đến nội dung chính',
+        navSub: 'Hà Giang · Đồng Văn (Tuyên Quang)',
+        navClusters: 'Hai điểm ngủ',
+        navStays: 'Phòng & Giá',
+        navPass: 'Phiếu ngoại tuyến',
+        navPartners: 'Chủ cơ sở',
+        navMobile: 'Mở Cổng Mobile →',
+        themeDark: 'Giao diện Tối',
+        themeLight: 'Giao diện Sáng',
+        sandboxStrip: '[CHẾ ĐỘ DUYỆT ĐẶC TẢ RC2 · DỮ LIỆU GIẢ LẬP] Mọi cơ sở, mức giá và giao dịch trên trang này là dữ liệu mẫu kỹ thuật dùng chung với Cổng Mobile (shared/hgb-rc2-store.js). Giờ trực mẫu: 07:00–22:00 Giờ VN (chờ Chủ dự án duyệt vận hành thật).',
+        heroBadge: 'Sàn lưu trú 2 cụm · Đối chiếu cam kết với quyền giữ phòng thực tế',
+        heroTitle: 'Đặt đúng điểm ngủ tại Hà Giang & Đồng Văn — biết rõ xe vào cổng nào, ai đón muộn và tổng VND trọn kỳ.',
+        heroDesc: 'Trước khi đồng ý, bạn thấy tổng Việt Nam Đồng đã tính đủ phụ thu theo độ tuổi trẻ em, phân biệt rõ khách sạn có quỹ phòng phân bổ xác nhận ngay với homestay giữ sổ theo ca trực.',
+        p1t: 'Ghim bãi đỗ & Cổng vào riêng',
+        p1d: 'Ghi rõ loại xe vào được, số mét đi bộ, bậc đá và mốc nhận diện khi mất sóng.',
+        p2t: 'Tính đúng giá từng đêm & Sức chứa',
+        p2d: 'Tự tính lại khi đổi số khách/trẻ em; chặn báo giá nếu thiếu giá đêm cuối tuần hoặc quá số người.',
+        p3t: 'Phiếu đến nơi ngoại tuyến thật',
+        p3d: 'Mở lại khi ngắt mạng qua bộ nhớ trình duyệt hoặc tải tệp .html độc lập về điện thoại.',
+        searchTitle: 'Tìm phòng & Tính tổng trọn kỳ',
+        lblCluster: 'Cụm điểm ngủ hoặc địa danh (có/không dấu)',
+        clusterOpts: [
+          { v: 'all', t: 'Tất cả 2 cụm Pilot (Đô thị Hà Giang & Đồng Văn)' },
+          { v: 'ha-giang', t: 'Cụm 1: Khu đô thị Hà Giang (Đêm đầu / Đêm về)' },
+          { v: 'dong-van', t: 'Cụm 2: Đồng Văn — Trung tâm & Bản làng lân cận' },
+          { v: 'alias-pavi', t: 'Tra thử địa danh ngoài Pilot: “Pả Vi / Mèo Vạc”' }
+        ],
+        lblCheckin: 'Ngày nhận phòng',
+        lblCheckout: 'Ngày trả phòng',
+        lblParty: 'Thành phần đoàn khách & Tuổi trẻ em',
+        lblInstantOnly: 'Chỉ xem Xác nhận ngay',
+        lblCarOnly: 'Có bãi đỗ ô tô',
+        presetHeading: 'Bộ thử nhanh 5 phút dành cho Chủ dự án:',
+        btnSearch: 'Tính tổng VND & Xem phòng phù hợp',
+
+        sec2Kicker: 'HAI CỤM ĐIỂM NGỦ ĐỢT ĐẦU',
+        sec2Title: 'Tách bạch đêm đón xe muộn tại Hà Giang và đêm nghỉ tại Cao nguyên đá Đồng Văn',
+        sec2Desc: 'Mỗi chặng có báo giá, mã đơn và Phiếu đến nơi độc lập để du khách không nhầm lẫn trạng thái giữa hai cơ sở.',
+        c1Tag: 'Cụm 1 · Phường Hà Giang 1 & 2, Tỉnh Tuyên Quang',
+        c1Title: 'Khu đô thị Hà Giang — Nhận phòng trễ an toàn',
+        c1Desc: 'Phục vụ đêm đến từ xe giường nằm hoặc đêm về. Ưu tiên khách sạn có quỹ phòng phân bổ riêng xác nhận ngay, thang máy, sảnh ô tô rộng và bảo vệ trực đêm.',
+        c1Btn: 'Lọc xem Cụm Hà Giang',
+        c2Tag: 'Cụm 2 · Xã Đồng Văn, Tỉnh Tuyên Quang',
+        c2Title: 'Đồng Văn — Phân biệt Lõi Phố cổ và Bản làng phụ cận',
+        c2Desc: 'Thuộc vùng Công viên địa chất toàn cầu UNESCO Cao nguyên đá Đồng Văn. Ghi rõ khoảng cách từ Chợ cổ, đường đi bộ từ bãi đỗ, không gian riêng/chung và giờ nhận báo muộn.',
+        c2Btn: 'Lọc xem Cụm Đồng Văn',
+
+        sec3Kicker: 'KẾT QUẢ ĐỐI CHIẾU THEO LỰA CHỌN ĐANG NHẬP',
+        sec3Title: 'So sánh minh bạch chế độ giữ phòng & Tổng tiền bắt buộc',
+        sortSummary: 'Tiêu chí sắp xếp minh bạch (Không xếp hạng ẩn theo hoa hồng)',
+        sortBody: 'Thứ tự hiển thị: (1) Đủ tồn/quyền nhận yêu cầu và đủ giá cho mọi đêm → (2) Đúng cụm điểm ngủ → (3) Khớp sức chứa & bộ lọc thực địa → (4) Tổng tiền VND trọn kỳ.',
+
+        sec4Kicker: 'CHUẨN BỊ CHO ĐÈO TỐI MẤT SÓNG',
+        sec4Title: 'Phiếu Đến Nơi Song Ngữ (VI + EN) & Quy trình mất cả 4G lẫn sóng thoại',
+        sec4Bullets: [
+          'Chỉ phát hành Phiếu đến nơi khi đơn đã ĐƯỢC XÁC NHẬN (HGB-*); yêu cầu đang chờ (REQ-*) chỉ hiện biên nhận chờ chủ nhà.',
+          'Lưu ngoại tuyến bằng cả Service Worker Cache và nút tải tệp .html độc lập kèm số phiên bản (Quote v1/v2) và hạn tự dọn dữ liệu.',
+          'Không giả định mất 4G thì vẫn gọi được điện thoại: trên phiếu luôn có mốc nhận diện vật lý (bãi đỗ, biển hiệu, đèn cổng phụ) và điểm hẹn có điện thoại cố định/Wi-Fi gần nhất.'
+        ],
+        sec4Cta: 'Mở màn hình Phiếu ngoại tuyến trên Cổng Mobile →',
+
+        sec5Kicker: 'HỢP TÁC NGUỒN PHÒNG ĐỊA PHƯƠNG',
+        sec5Title: 'Lịch bán 3 thao tác trên điện thoại — Tách quyền Lễ tân và Kế toán',
+        sec5Desc: 'Giai đoạn Pilot áp dụng thu tiền trực tiếp tại cơ sở (PROPERTY_COLLECT) và đối soát hoa hồng hằng tuần trên các lượt ở thực tế.',
+        pCards: [
+          { t: '1. Nhãn chẩn đoán ô lịch rõ ràng', d: 'Báo cụ thể “Thiếu giá đêm Thứ Bảy 26/12”, “Đã bán hết” hoặc “Chủ nhà đóng bán” để lễ tân sửa ngay.' },
+          { t: '2. Không âm tồn cho homestay giữ sổ tay', d: 'Quản lý cam kết theo từng căn vật lý và đêm ngủ, nhắc chủ nhà nhả sổ ngay khi báo giá hết hạn.' }
+        ],
+        formSimBadge: '[MÔ PHỎNG SANDBOX — KHÔNG GỬI DỮ LIỆU RA MẠNG]',
+        formTitle: 'Biểu mẫu diễn tập Đăng ký Đối tác / Tư vấn Lịch trình',
+        formSub: 'Dùng thông tin giả lập để kiểm tra thông báo lỗi từng trường và cơ chế tách đồng ý dữ liệu cá nhân (Luật 91/2025/QH15).',
+        lblLeadRole: 'Vai trò đăng ký *',
+        roleOpts: [
+          { v: 'hotel', t: 'Khách sạn có quỹ phòng phân bổ riêng (Cụm Hà Giang / Đồng Văn)' },
+          { v: 'homestay', t: 'Homestay quản lý sổ & điện thoại (Xác nhận theo ca)' },
+          { v: 'guest', t: 'Du khách thử gửi yêu cầu tư vấn 2 cụm' }
+        ],
+        lblLeadName: 'Họ tên người liên hệ (dùng tên mẫu) *',
+        lblLeadPhone: 'Số điện thoại liên hệ (8–15 chữ số) *',
+        lblConsentExec: '[Bắt buộc] Đồng ý xử lý họ tên và số điện thoại để phản hồi yêu cầu này.',
+        lblConsentMkt: '[Tùy chọn — Tách riêng] Đồng ý nhận thông tin mở cụm mới và ưu đãi mùa vụ.',
+        btnLeadSubmit: 'Kiểm tra hợp lệ biểu mẫu (Chỉ lưu cục bộ trình duyệt)',
+        errSummaryTitle: 'Vui lòng sửa các trường chưa hợp lệ trước khi tiếp tục:',
+        errName: 'Vui lòng nhập họ tên liên hệ (tối thiểu 2 ký tự).',
+        errPhone: 'Vui lòng nhập số điện thoại hợp lệ gồm 8–15 chữ số (ví dụ: 0912000101 hoặc +84912000101).',
+        errConsent: 'Bạn cần tích đồng ý xử lý dữ liệu bắt buộc để tiếp nhận yêu cầu.',
+        okLeadMsg: '[MÔ PHỎNG CỤC BỘ] Biểu mẫu hợp lệ cho "{name}" ({phone}) · Đồng ý xử lý yêu cầu: CÓ · Đồng ý tiếp thị tách riêng: {mkt}. Không có dữ liệu nào được gửi đi.',
+
+        foot1Title: 'Hà Giang Booking (Gói Đặc Tả RC2)',
+        foot1Body: 'Bên cung cấp dịch vụ lưu trú là từng cơ sở đối tác ghi tên trên báo giá. Các tham số giờ trực, hạn mức đổi chỗ và thủ tục pháp lý đang ở trạng thái chờ Chủ dự án phê duyệt trước khi vận hành thật.',
+        foot2Title: 'Địa bàn & Đơn vị hành chính 2025–2026',
+        foot2Body: 'Địa chỉ pháp lý ghi theo đơn vị hành chính hiện hành thuộc Tỉnh Tuyên Quang (Phường Hà Giang 1, Phường Hà Giang 2, Xã Đồng Văn, Xã Mèo Vạc) theo NQ 202/2025/QH15 & NQ 1684/NQ-UBTVQH15.',
+        foot3Title: 'Tài liệu đóng gói đi kèm',
+        foot3Body: 'Xem đặc tả kỹ thuật đầy đủ tại ha_giang_booking_v3_spec.md, hệ thống thiết kế tại MASTER.md, bảng token tại tokens.css và biên bản kiểm thử tại qa_rc2_report.md.'
+      },
+      en: {
+        skip: 'Skip to main content',
+        navSub: 'Ha Giang · Dong Van (Tuyen Quang Province)',
+        navClusters: 'Two Stay Clusters',
+        navStays: 'Rooms & Live Totals',
+        navPass: 'Offline Arrival Pass',
+        navPartners: 'For Property Hosts',
+        navMobile: 'Open Mobile Portal →',
+        themeDark: 'Dark Theme',
+        themeLight: 'Light Theme',
+        sandboxStrip: '[RC2 SPEC REVIEW · MOCK SANDBOX DATA] All properties, rates, and bookings on this page use shared mock fixtures synced with the Mobile Portal (shared/hgb-rc2-store.js). Sample desk parameter: 07:00–22:00 ICT (pending Project Owner operational sign-off).',
+        heroBadge: 'Two-Cluster Stay Marketplace · Commitments Matched to Real Room Holds',
+        heroTitle: 'Book verified stays in Ha Giang & Dong Van — know exact gate access, late-arrival reception, and your full VND total.',
+        heroDesc: 'See your exact Vietnam Dong stay total recalculated for guest & child ages before committing, with transparent separation between allocated Instant-Confirm hotels and host-ledger homestays.',
+        p1t: 'Separate Drop-off & Gate Pins',
+        p1d: 'Verified vehicle size limits, walking distance in meters, stone steps, and zero-signal landmarks.',
+        p2t: 'Exact Nightly & Child-Age Pricing',
+        p2d: 'Recalculates live when dates or children change; blocks quotes on missing weekend rates or over-capacity groups.',
+        p3t: 'True Offline Arrival Pass',
+        p3d: 'Reloads without network via Service Worker cache or downloads as a standalone .html pass file.',
+        searchTitle: 'Search & Calculate Full VND Stay Total',
+        lblCluster: 'Stay cluster or place name (supports aliases)',
+        clusterOpts: [
+          { v: 'all', t: 'All 2 Pilot Clusters (Ha Giang Urban & Dong Van)' },
+          { v: 'ha-giang', t: 'Cluster 1: Ha Giang Urban Gate (First / Last Night)' },
+          { v: 'dong-van', t: 'Cluster 2: Dong Van — Old Quarter & Nearby Villages' },
+          { v: 'alias-pavi', t: 'Test Out-of-Pilot Alias: “Pa Vi / Meo Vac”' }
+        ],
+        lblCheckin: 'Check-in date',
+        lblCheckout: 'Check-out date',
+        lblParty: 'Guest party & Child age policy',
+        lblInstantOnly: 'Instant confirm only',
+        lblCarOnly: 'Car parking verified',
+        presetHeading: 'Project Owner 5-minute quick test presets:',
+        btnSearch: 'Recalculate VND Total & View Matching Stays',
+
+        sec2Kicker: 'INITIAL TWO SLEEP CLUSTERS',
+        sec2Title: 'Separate late-bus arrival nights in Ha Giang from highland nights in Dong Van',
+        sec2Desc: 'Each leg carries its own quote, confirmation code, and Offline Arrival Pass so travelers never confuse booking status across stays.',
+        c1Tag: 'Cluster 1 · Ha Giang 1 & 2 Wards, Tuyen Quang Province',
+        c1Title: 'Ha Giang Urban Gate — Safe Late-Night Check-in',
+        c1Desc: 'Built for sleeper-bus arrivals or departure nights. Prioritizes hotels with dedicated room allocations, elevators, bus-ready lobbies, and 24/7 night guards.',
+        c1Btn: 'Filter Ha Giang Cluster',
+        c2Tag: 'Cluster 2 · Dong Van Commune, Tuyen Quang Province',
+        c2Title: 'Dong Van — Clear Distinction Between Old Quarter & Villages',
+        c2Desc: 'Located within Dong Van Karst Plateau UNESCO Global Geopark. States exact distance from Old Quarter Market, walk from car lot, private vs shared spaces, and late-arrival notice cutoff.',
+        c2Btn: 'Filter Dong Van Cluster',
+
+        sec3Kicker: 'LIVE RESULTS FOR YOUR SELECTED DATES & PARTY',
+        sec3Title: 'Transparent Booking Modes & Complete Mandatory VND Totals',
+        sortSummary: 'Transparent ranking rules (Zero hidden commission boost)',
+        sortBody: 'Results are ordered by: (1) Complete availability/desk eligibility and nightly pricing across all selected nights → (2) Matching cluster → (3) Capacity & access filters → (4) Mandatory VND total.',
+
+        sec4Kicker: 'BUILT FOR ZERO-SIGNAL MOUNTAIN PASSES',
+        sec4Title: 'Bilingual Arrival Pass (VI + EN) & Full Data+Voice Outage Protocol',
+        sec4Bullets: [
+          'Arrival Passes are issued ONLY after a booking is CONFIRMED (HGB-*); pending requests (REQ-*) display only an inquiry receipt.',
+          'Persists offline via both Service Worker Cache and a downloadable standalone .html file stamped with Quote version and auto-expiry.',
+          'Never assumes voice calls work when 4G fails: every pass includes physical landmarks (parking lot, signboard, side-gate lamp) and the nearest landline/Wi-Fi fallback point.'
+        ],
+        sec4Cta: 'Inspect Offline Arrival Pass on Mobile Portal →',
+
+        sec5Kicker: 'LOCAL PARTNER ONBOARDING',
+        sec5Title: '3-Tap Mobile Calendar — Strict Separation of Front-Desk & Finance Roles',
+        sec5Desc: 'Pilot phase uses direct payment at property (PROPERTY_COLLECT) with transparent weekly commission statements after completed stays.',
+        pCards: [
+          { t: '1. Actionable calendar cell diagnostics', d: 'Shows “Missing Saturday 26 Dec price”, “Sold out”, or “Host stop-sell” so receptionists know exactly what to fix.' },
+          { t: '2. Zero negative-stock bugs on manual homestays', d: 'Tracks commitments per physical room unit and night, reminding hosts to release paper ledgers on expiry.' }
+        ],
+        formSimBadge: '[SANDBOX SIMULATION — NO NETWORK TRANSMISSION]',
+        formTitle: 'Partner Onboarding / Route Inquiry Rehearsal Form',
+        formSub: 'Use dummy details to test accessible inline validation and separated personal-data consents (Vietnam PDPL 91/2025/QH15).',
+        lblLeadRole: 'Your role *',
+        roleOpts: [
+          { v: 'hotel', t: 'Hotel with dedicated room allocation (Ha Giang / Dong Van)' },
+          { v: 'homestay', t: 'Homestay using ledger & phone confirmation' },
+          { v: 'guest', t: 'Traveler testing two-cluster stay inquiry' }
+        ],
+        lblLeadName: 'Contact full name (use dummy name) *',
+        lblLeadPhone: 'Contact phone number (8–15 digits) *',
+        lblConsentExec: '[Required] I consent to processing my name and phone number solely to respond to this inquiry.',
+        lblConsentMkt: '[Optional — Separate] I consent to receive notifications on new verified clusters and seasonal offers.',
+        btnLeadSubmit: 'Validate rehearsal form (Local browser check only)',
+        errSummaryTitle: 'Please fix the highlighted fields before continuing:',
+        errName: 'Please enter a contact name (at least 2 characters).',
+        errPhone: 'Please enter a valid phone number containing 8 to 15 digits (e.g. +84912000101).',
+        errConsent: 'You must grant the required inquiry-processing consent to submit.',
+        okLeadMsg: '[LOCAL SIMULATION ONLY] Validated rehearsal entry for "{name}" ({phone}) · Inquiry consent: YES · Separate marketing consent: {mkt}. No real data was transmitted.',
+
+        foot1Title: 'Ha Giang Booking (RC2 Specification Bundle)',
+        foot1Body: 'Accommodation services are provided directly by each named partner property. Shift hours, relocation caps, and legal filings are pending Project Owner sign-off prior to live operation.',
+        foot2Title: '2025–2026 Administrative Addressing',
+        foot2Body: 'Legal partner addresses use current administrative units under Tuyen Quang Province (Ha Giang 1 Ward, Ha Giang 2 Ward, Dong Van Commune, Meo Vac Commune) per Resolutions 202/2025/QH15 & 1684/NQ-UBTVQH15.',
+        foot3Title: 'Bundled Portable Artifacts',
+        foot3Body: 'Review full engineering contracts in ha_giang_booking_v3_spec.md, design system in MASTER.md, CSS tokens in tokens.css, and browser QA evidence in qa_rc2_report.md.'
+      }
+    };
+
+    function mobileHref(rateOverride, screenNum) {
+      var q = new URLSearchParams();
+      q.set('lang', state.lang);
+      q.set('cluster', state.cluster);
+      q.set('checkIn', state.checkIn);
+      q.set('checkOut', state.checkOut);
+      q.set('party', state.partyKey);
+      q.set('rate', rateOverride || state.selectedHgRate || 'RO');
+      q.set('instant', state.instantOnly ? '1' : '0');
+      if (screenNum) q.set('screen', String(screenNum));
+      return './mobile_screens_vi_en.html?' + q.toString();
+    }
+
+    function syncLinkToMobile(ev, rateOverride, screenNum) {
+      if (rateOverride) state.selectedHgRate = rateOverride;
+      window.HGBStore.saveState(state);
+      if (ev && ev.currentTarget) {
+        ev.currentTarget.href = mobileHref(rateOverride, screenNum);
+      }
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      window.HGBStore.saveState(state);
+      renderPage();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      window.HGBStore.saveState(state);
+      renderPage();
+    }
+
+    function onSearchInputChange() {
+      state.cluster = document.getElementById('f-cluster').value;
+      state.checkIn = document.getElementById('f-checkin').value;
+      state.checkOut = document.getElementById('f-checkout').value;
+      state.partyKey = document.getElementById('f-party').value;
+      state.instantOnly = document.getElementById('f-instant').checked;
+      state.carOnly = document.getElementById('f-car').checked;
+      window.HGBStore.saveState(state);
+      if (window.HGBLiveApi && window.HGBLiveApi.isActive()) {
+        window.HGBLiveApi.refreshLiveCatalog(state, function () { renderStaysSection(); });
+      }
+      renderStaysSection();
+    }
+
+    function onSearchSubmit(ev) {
+      ev.preventDefault();
+      onSearchInputChange();
+      document.getElementById('stays').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function applyPreset(kind) {
+      if (kind === 'std_2a1c') {
+        state.cluster = 'all';
+        state.checkIn = '2026-12-18';
+        state.checkOut = '2026-12-20';
+        state.partyKey = '2a1c7';
+        state.instantOnly = false;
+      } else if (kind === 'std_2a') {
+        state.cluster = 'all';
+        state.checkIn = '2026-12-18';
+        state.checkOut = '2026-12-20';
+        state.partyKey = '2a';
+        state.instantOnly = false;
+      } else if (kind === 'missing_sat') {
+        state.cluster = 'all';
+        state.checkIn = '2026-12-25';
+        state.checkOut = '2026-12-27';
+        state.partyKey = '2a1c7';
+        state.instantOnly = false;
+      }
+      window.HGBStore.saveState(state);
+      if (window.HGBLiveApi && window.HGBLiveApi.isActive()) {
+        window.HGBLiveApi.refreshLiveCatalog(state, function () { renderStaysSection(); });
+      }
+      renderPage();
+      document.getElementById('stays').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterToCluster(c) {
+      state.cluster = c;
+      window.HGBStore.saveState(state);
+      if (window.HGBLiveApi && window.HGBLiveApi.isActive()) {
+        window.HGBLiveApi.refreshLiveCatalog(state, function () { renderStaysSection(); });
+      }
+      renderPage();
+      document.getElementById('stays').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectHgRateOnLanding(rate) {
+      state.selectedHgRate = rate;
+      window.HGBStore.saveState(state);
+      renderStaysSection();
+    }
+
+    function renderStaysSection() {
+      var mount = document.getElementById('stays-mount');
+      var isVi = state.lang === 'vi';
+      var evalRes = window.HGBStore.evaluateAllStays(state);
+      var fmt = function (n) { return window.HGBStore.formatVnd(n, state.lang); };
+      var dmyIn = window.HGBStore.formatDmy(state.checkIn);
+      var dmyOut = window.HGBStore.formatDmy(state.checkOut);
+
+      // 1. Out-of-Pilot Destination (Pả Vi / Mèo Vạc) — NEVER mixed with Đồng Văn!
+      if (!evalRes.searchOk && evalRes.searchErrorCode === 'OUTSIDE_PILOT_CLUSTER') {
+        mount.innerHTML =
+          '<div role="alert" class="alert-box alert-warning stack-sm">' +
+            '<div class="font-bold mono">OUTSIDE_PILOT_CLUSTER · ' + (isVi ? 'Địa bàn chưa mở bán trong đợt Pilot 2 cụm' : 'Destination outside initial 2-cluster Pilot') + '</div>' +
+            '<p>' + (isVi
+              ? 'Theo Nghị quyết 1684/NQ-UBTVQH15, khu vực “Pả Vi” và “Thị trấn Mèo Vạc” cũ nay thuộc Xã Mèo Vạc, Tỉnh Tuyên Quang. Đợt Pilot đầu tiên chỉ mở các cơ sở đã kiểm tra thực địa tại Cụm Đô thị Hà Giang và Xã Đồng Văn — hệ thống KHÔNG tự động trộn cơ sở Đồng Văn vào kết quả Pả Vi.'
+              : 'Under Resolution 1684/NQ-UBTVQH15, “Pa Vi” and former Meo Vac Town now belong to Meo Vac Commune, Tuyen Quang Province. Pilot Phase 1 covers only field-verified stays in Ha Giang Urban Gate and Dong Van Commune — Dong Van stays are NEVER silently mixed into Pa Vi results.') + '</p>' +
+            '<div class="row-wrap">' +
+              '<button type="button" class="btn btn-primary text-xs" onclick="filterToCluster(\'dong-van\')">' +
+                (isVi ? 'Chuyển sang tìm cơ sở tại Xã Đồng Văn (cách ~22 km)' : 'Switch search to Dong Van Commune (~22 km away)') +
+              '</button>' +
+              '<button type="button" class="btn btn-secondary text-xs" onclick="filterToCluster(\'all\')">' +
+                (isVi ? 'Xem tất cả 2 cụm Pilot' : 'Show both Pilot clusters') +
+              '</button>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      // 2. Invalid Date Range (check_out <= check_in or past date)
+      if (!evalRes.searchOk && evalRes.searchErrorCode === 'INVALID_DATE_RANGE') {
+        mount.innerHTML =
+          '<div role="alert" class="alert-box alert-danger stack-sm">' +
+            '<div class="font-bold mono">422 INVALID_DATE_RANGE · ' + (isVi ? 'Kỳ lưu trú chưa hợp lệ' : 'Invalid stay date range') + '</div>' +
+            '<p>' + (evalRes.isPastDate
+              ? (isVi ? 'Ngày nhận phòng (' + dmyIn + ') đã qua so với ngày hệ thống hiện hành (' + window.HGBStore.formatDmy(evalRes.todayYmd) + '). Vui lòng chọn ngày nhận từ hôm nay trở đi.' : 'Check-in date (' + dmyIn + ') is earlier than the current date (' + window.HGBStore.formatDmy(evalRes.todayYmd) + '). Please select today or a future date.')
+              : (isVi ? 'Ngày trả phòng (' + dmyOut + ') phải sau ngày nhận phòng (' + dmyIn + ') ít nhất 1 đêm. Hệ thống đã chặn báo giá để tránh đặt nhầm ngày.' : 'Check-out date (' + dmyOut + ') must be at least 1 night after check-in (' + dmyIn + '). Quotes are blocked until dates are corrected.')) + '</p>' +
+            '<div><button type="button" class="btn btn-secondary text-xs" onclick="applyPreset(\'std_2a1c\')">' +
+              (isVi ? 'Đặt lại kỳ mẫu hợp lệ (18/12 → 20/12/2026)' : 'Reset to valid sample dates (18 Dec → 20 Dec 2026)') +
+            '</button></div>' +
+          '</div>';
+        return;
+      }
+
+      if (!evalRes.searchOk) {
+        mount.innerHTML =
+          '<div role="alert" class="alert-box alert-danger">' +
+            (isVi ? 'Kỳ lưu trú vượt quá giới hạn 14 đêm của giai đoạn Pilot.' : 'Stay exceeds the 14-night Pilot maximum.') +
+          '</div>';
+        return;
+      }
+
+      if (evalRes.cards.length === 0) {
+        mount.innerHTML =
+          '<div class="surface-card stack-sm">' +
+            '<div class="font-bold">' + (isVi ? 'Không có cơ sở khớp bộ lọc hiện tại' : 'No stays match the active filter combination') + '</div>' +
+            '<p class="text-xs muted">' + (isVi ? 'Tại Cụm Đồng Văn, cơ sở mẫu đang vận hành theo chế độ Chủ nhà xác nhận giữ sổ. Hãy tắt bộ lọc “Chỉ xem Xác nhận ngay” để xem.' : 'In Dong Van cluster, the pilot homestay uses Host Ledger Confirmation. Uncheck “Instant confirm only” to view.') + '</p>' +
+            '<div><button type="button" class="btn btn-primary text-xs" onclick="document.getElementById(\'f-instant\').checked=false;onSearchInputChange();">' +
+              (isVi ? 'Bỏ lọc Chỉ xem Xác nhận ngay' : 'Clear Instant-only filter') +
+            '</button></div>' +
+          '</div>';
+        return;
+      }
+
+      var summaryBanner =
+        '<div class="surface-muted row-between text-xs">' +
+          '<span><strong>' + (isVi ? 'Đang tính cho kỳ:' : 'Calculated for stay:') + '</strong> <span class="mono">' + dmyIn + ' → ' + dmyOut + ' (' + evalRes.nights + (isVi ? ' đêm' : ' nights') + ')</span> · ' + (isVi ? evalRes.party.label_vi : evalRes.party.label_en) + '</span>' +
+          '<span class="mono font-bold">' + (evalRes.childFeeVnd > 0
+            ? (isVi ? 'Đã gồm phụ thu trẻ 6–11 tuổi: +' + fmt(evalRes.childFeeVnd) : 'Includes child 6–11 fee: +' + fmt(evalRes.childFeeVnd))
+            : (isVi ? 'Phụ thu trẻ em: 0 ₫' : 'Child extra fee: 0 ₫')) + '</span>' +
+        '</div>';
+
+      var cardsHtml = evalRes.cards.map(function (c) {
+        var p = c.property;
+        var title = isVi ? p.name_vi : p.name_en;
+        var area = isVi ? p.areaSummary_vi : p.areaSummary_en;
+        var roomName = isVi ? p.room_vi : p.room_en;
+
+        if (c.blockCode === 'CAPACITY_EXCEEDED') {
+          return (
+            '<article class="surface-card stack-sm">' +
+              '<div class="row-between"><span class="badge badge-danger">422 CAPACITY_EXCEEDED · ' + (isVi ? 'Vượt sức chứa phòng' : 'Exceeds room capacity') + '</span><span class="mono text-xs muted">' + p.code + '</span></div>' +
+              '<h3 class="text-lg font-bold">' + title + '</h3>' +
+              '<p class="text-xs muted">' + roomName + '</p>' +
+              '<div class="alert-box alert-danger">' +
+                (isVi
+                  ? 'Nhóm khách đang chọn (' + evalRes.party.adults + ' người lớn, ' + evalRes.party.childrenAges.length + ' trẻ em) vượt giới hạn đã xác minh của hạng phòng này (Tối đa 2 người lớn + 1 trẻ dưới 12 tuổi). Đã khóa đặt phòng để tránh từ chối lúc nhận phòng.'
+                  : 'Selected party (' + evalRes.party.adults + ' adults, ' + evalRes.party.childrenAges.length + ' children) exceeds this room’s verified capacity (Max 2 adults + 1 child under 12). Booking is blocked.') +
+              '</div>' +
+              '<div><button type="button" class="btn btn-secondary text-xs" onclick="document.getElementById(\'f-party\').value=\'2a1c7\';onSearchInputChange();">' +
+                (isVi ? 'Chuyển về đoàn 2 người lớn + 1 trẻ 7 tuổi' : 'Switch party to 2 adults + 1 child (age 7)') +
+              '</button></div>' +
+            '</article>'
+          );
+        }
+
+        if (c.blockCode === 'PRICE_MISSING') {
+          var missList = c.missingDates.map(window.HGBStore.formatDmy).join(', ');
+          return (
+            '<article class="surface-card stack-sm">' +
+              '<div class="row-between"><span class="badge badge-danger">422 PRICE_MISSING · ' + (isVi ? 'Thiếu giá đêm ' + missList : 'Missing rate on ' + missList) + '</span><span class="mono text-xs muted">' + p.code + '</span></div>' +
+              '<h3 class="text-lg font-bold">' + title + '</h3>' +
+              '<div class="alert-box alert-warning">' +
+                (isVi
+                  ? 'Đối tác chưa nhập giá cho đêm Thứ Bảy ' + missList + '. Hệ thống chặn xuất báo giá thiếu đêm (trên Cổng Đối tác ô lịch này hiện cảnh báo “Thiếu giá đêm Thứ Bảy”).'
+                  : 'Partner has not entered a nightly rate for Saturday ' + missList + '. Incomplete stay quotes are blocked (Partner Calendar flags “Missing Saturday price”).') +
+              '</div>' +
+              '<div><button type="button" class="btn btn-secondary text-xs" onclick="applyPreset(\'std_2a1c\')">' +
+                (isVi ? 'Chuyển về kỳ đủ giá 18/12 → 20/12/2026' : 'Switch to fully priced dates 18–20 Dec 2026') +
+              '</button></div>' +
+            '</article>'
+          );
+        }
+
+        if (p.code === 'MOCK-HG-01') {
+          var selRate = state.selectedHgRate === 'BB' ? 'BB' : 'RO';
+          var roObj = c.rates.RO;
+          var bbObj = c.rates.BB;
+          var chosenObj = selRate === 'BB' ? bbObj : roObj;
+          var roLine = roObj.nightly.map(function (x) { return window.HGBStore.formatDmy(x.date).slice(0, 5) + ': ' + fmt(x.vnd); }).join(' + ') +
+            (c.childFeeVnd > 0 ? ' + ' + (isVi ? 'trẻ 7t ' : 'child ') + fmt(c.childFeeVnd) : '');
+          var bbLine = bbObj.nightly.map(function (x) { return window.HGBStore.formatDmy(x.date).slice(0, 5) + ': ' + fmt(x.vnd); }).join(' + ') +
+            (c.childFeeVnd > 0 ? ' + ' + (isVi ? 'trẻ 7t ' : 'child ') + fmt(c.childFeeVnd) : '');
+
+          var hgBookable = c.bookable;
+          var hgRem = c.minRemainingUnits;
+          var hgSoldDates = '18/12';
+          if (window.HGBLiveApi && window.HGBLiveApi.isActive() && window.HGBLiveApi.getCachedLiveCatalog) {
+            var snap = window.HGBLiveApi.getCachedLiveCatalog(state);
+            if (snap && snap.ok && snap.payload && Array.isArray(snap.payload.stays)) {
+              var hgLive = snap.payload.stays.find(function (s) { return s.room_type_code === 'RM-HG01-DLX'; });
+              if (hgLive && hgLive.availability) {
+                hgRem = Number(hgLive.availability.remaining_units || 0);
+                if (!hgLive.availability.available && hgLive.availability.reason_code === 'INVENTORY_UNAVAILABLE') {
+                  hgBookable = false;
+                  if (Array.isArray(hgLive.availability.unavailable_dates) && hgLive.availability.unavailable_dates.length > 0) {
+                    hgSoldDates = hgLive.availability.unavailable_dates.map(window.HGBStore.formatDmy).join(', ');
+                  }
+                }
+              }
+            }
+          }
+
+          return (
+            '<article class="surface-card stack-sm">' +
+              '<div class="row-between">' +
+                '<span class="badge ' + (hgBookable ? 'badge-instant' : 'badge-danger') + '">' +
+                  (hgBookable
+                    ? (isVi ? 'Xác nhận ngay · Quỹ phân bổ riêng (Còn ' + hgRem + ' căn)' : 'Instant confirm · Dedicated pool (' + hgRem + ' left)')
+                    : (isVi ? 'Đã hết phòng phân bổ đêm ' + hgSoldDates : 'Allocated pool sold out on ' + hgSoldDates)) +
+                '</span>' +
+                '<span class="mono text-xs muted">' + p.code + ' · ' + p.roomTypeCode + '</span>' +
+              '</div>' +
+              '<div><h3 class="text-lg font-bold">' + title + '</h3><p class="text-xs muted" style="margin-top:3px;">' + area + '</p></div>' +
+              '<div class="surface-muted text-xs stack-xs">' +
+                '<div>' + (isVi ? p.verifiedNote_vi : p.verifiedNote_en) + '</div>' +
+                '<div>' + (isVi ? p.lateNote_vi : p.lateNote_en) + '</div>' +
+              '</div>' +
+              '<div class="font-bold text-sm">' + roomName + '</div>' +
+              '<div class="grid-2">' +
+                '<button type="button" class="rate-option" aria-pressed="' + (selRate === 'RO') + '" onclick="selectHgRateOnLanding(\'RO\')">' +
+                  '<div class="row-between"><span class="font-bold text-sm">' + (isVi ? 'Gói 1: Chỉ phòng (RO)' : 'Plan 1: Room Only (RO)') + '</span><span class="mono font-bold text-base primary-text">' + fmt(roObj.mandatoryTotalVnd) + '</span></div>' +
+                  '<div class="mono text-xs muted" style="margin-top:4px;">' + roLine + '</div>' +
+                '</button>' +
+                '<button type="button" class="rate-option" aria-pressed="' + (selRate === 'BB') + '" onclick="selectHgRateOnLanding(\'BB\')">' +
+                  '<div class="row-between"><span class="font-bold text-sm">' + (isVi ? 'Gói 2: Gồm ăn sáng (BB · 2 NL)' : 'Plan 2: With Breakfast (BB · 2A)') + '</span><span class="mono font-bold text-base primary-text">' + fmt(bbObj.mandatoryTotalVnd) + '</span></div>' +
+                  '<div class="mono text-xs muted" style="margin-top:4px;">' + bbLine + '</div>' +
+                '</button>' +
+              '</div>' +
+              '<p class="text-xs muted">' + (isVi
+                ? 'Hủy miễn phí trước 14:00 ngày ' + c.freeCancelDateDmy + ' (Giờ VN) · Thanh toán 100% tại khách sạn khi nhận phòng.'
+                : 'Free cancellation before 14:00 on ' + c.freeCancelDateDmy + ' (ICT) · Pay 100% at hotel front desk.') + '</p>' +
+              '<a class="btn btn-primary btn-full mono" href="' + mobileHref(selRate, 1) + '" onclick="syncLinkToMobile(event, \'' + selRate + '\', 1)">' +
+                (isVi
+                  ? 'Tiếp tục sang Cổng Mobile (' + selRate + ' · ' + fmt(chosenObj.mandatoryTotalVnd) + ') →'
+                  : 'Continue to Mobile Portal (' + selRate + ' · ' + fmt(chosenObj.mandatoryTotalVnd) + ') →') +
+              '</a>' +
+            '</article>'
+          );
+        }
+
+        // MOCK-DV-02
+        var stdObj = c.rates.STD;
+        var dvLine = stdObj.nightly.map(function (x) { return window.HGBStore.formatDmy(x.date).slice(0, 5) + ': ' + fmt(x.vnd); }).join(' + ') +
+          (c.childFeeVnd > 0 ? ' + ' + (isVi ? 'nệm phụ trẻ 7t ' : 'child bedding ') + fmt(c.childFeeVnd) : '');
+
+        return (
+          '<article class="surface-card stack-sm">' +
+            '<div class="row-between">' +
+              '<span class="badge ' + (c.bookable ? 'badge-manual' : 'badge-danger') + '">' +
+                (isVi ? c.sla.badge_vi : c.sla.badge_en) +
+              '</span>' +
+              '<span class="mono text-xs muted">' + p.code + ' · ' + p.physicalUnitCode + '</span>' +
+            '</div>' +
+            '<div><h3 class="text-lg font-bold">' + title + '</h3><p class="text-xs font-semibold" style="margin-top:3px;">' + area + '</p></div>' +
+            '<div class="surface-muted text-xs stack-xs">' +
+              '<div>' + (isVi ? p.verifiedNote_vi : p.verifiedNote_en) + '</div>' +
+              '<div>' + (isVi ? p.accessNote_vi : p.accessNote_en) + '</div>' +
+              '<div>' + (isVi ? p.lateNote_vi : p.lateNote_en) + '</div>' +
+            '</div>' +
+            '<div class="surface-card stack-xs" style="padding:12px;">' +
+              '<div class="row-between"><span class="font-bold text-sm">' + roomName + '</span><span class="mono font-bold text-base primary-text">' + fmt(stdObj.mandatoryTotalVnd) + '</span></div>' +
+              '<div class="mono text-xs muted">' + dvLine + '</div>' +
+              '<div class="text-xs font-semibold primary-text">' +
+                (c.bookable
+                  ? ((isVi ? 'Cam kết phản hồi báo giá: ' : 'Quote response SLA: ') + (isVi ? c.sla.deadline_vi : c.sla.deadline_en))
+                  : (isVi ? c.sla.reason_vi : c.sla.reason_en)) +
+              '</div>' +
+            '</div>' +
+            '<p class="text-xs muted">' + (isVi
+              ? 'Tùy chọn tách riêng (không tính vào tổng bắt buộc): Cơm tối gia đình 150.000 ₫/người lớn, 100.000 ₫/trẻ em (báo trước 17:00, trả tại nhà).'
+              : 'Optional add-on (excluded from mandatory total): Home-cooked dinner 150,000 ₫/adult, 100,000 ₫/child (order before 17:00, pay host).') + '</p>' +
+            '<a class="btn btn-outline btn-full mono" href="' + mobileHref(null, 1) + '" onclick="syncLinkToMobile(event, null, 1)">' +
+              (isVi
+                ? 'Mở trên Cổng Mobile (Gửi yêu cầu / Xem Quote v2 · ' + fmt(stdObj.mandatoryTotalVnd) + ') →'
+                : 'Open in Mobile Portal (Request Hold / Inspect Quote v2 · ' + fmt(stdObj.mandatoryTotalVnd) + ') →') +
+            '</a>' +
+          '</article>'
+        );
+      }).join('');
+
+      mount.innerHTML = summaryBanner + '<div class="grid-2">' + cardsHtml + '</div>';
+    }
+
+    function clearFieldError(field) {
+      var map = {
+        name: ['lead-name', 'err-lead-name'],
+        phone: ['lead-phone', 'err-lead-phone'],
+        consent: ['lead-consent-exec', 'err-lead-consent']
+      };
+      var pair = map[field];
+      if (!pair) return;
+      document.getElementById(pair[0]).removeAttribute('aria-invalid');
+      var errEl = document.getElementById(pair[1]);
+      errEl.classList.add('hidden');
+      errEl.textContent = '';
+    }
+
+    function submitRehearsalForm(ev) {
+      ev.preventDefault();
+      var t = COPY[state.lang];
+      var nameEl = document.getElementById('lead-name');
+      var phoneEl = document.getElementById('lead-phone');
+      var consentEl = document.getElementById('lead-consent-exec');
+      var mktEl = document.getElementById('lead-consent-mkt');
+      var summaryEl = document.getElementById('lead-error-summary');
+      var okEl = document.getElementById('lead-success-box');
+
+      var nameVal = nameEl.value.trim();
+      var phoneVal = phoneEl.value.trim();
+      var digitsOnly = phoneVal.replace(/[\s\-().+]/g, '');
+      var phoneValid = /^\+?[0-9\s\-().]{8,20}$/.test(phoneVal) && /^[0-9]{8,15}$/.test(digitsOnly);
+
+      var errs = [];
+      if (nameVal.length < 2) {
+        nameEl.setAttribute('aria-invalid', 'true');
+        var en1 = document.getElementById('err-lead-name');
+        en1.textContent = t.errName;
+        en1.classList.remove('hidden');
+        errs.push({ id: 'lead-name', msg: t.errName });
+      }
+      if (!phoneValid) {
+        phoneEl.setAttribute('aria-invalid', 'true');
+        var en2 = document.getElementById('err-lead-phone');
+        en2.textContent = t.errPhone;
+        en2.classList.remove('hidden');
+        errs.push({ id: 'lead-phone', msg: t.errPhone });
+      }
+      if (!consentEl.checked) {
+        consentEl.setAttribute('aria-invalid', 'true');
+        var en3 = document.getElementById('err-lead-consent');
+        en3.textContent = t.errConsent;
+        en3.classList.remove('hidden');
+        errs.push({ id: 'lead-consent-exec', msg: t.errConsent });
+      }
+
+      if (errs.length > 0) {
+        okEl.classList.add('hidden');
+        summaryEl.classList.remove('hidden');
+        summaryEl.innerHTML =
+          '<div class="font-bold" style="margin-bottom:6px;">' + t.errSummaryTitle + '</div>' +
+          '<ul style="padding-left:18px;">' +
+            errs.map(function (e) {
+              return '<li><a href="#' + e.id + '" style="color:inherit;font-weight:700;" onclick="event.preventDefault();document.getElementById(\'' + e.id + '\').focus();">' + e.msg + '</a></li>';
+            }).join('') +
+          '</ul>';
+        summaryEl.focus();
+        return;
+      }
+
+      summaryEl.classList.add('hidden');
+      okEl.classList.remove('hidden');
+      var mktLabel = mktEl.checked ? (state.lang === 'vi' ? 'CÓ' : 'YES') : (state.lang === 'vi' ? 'KHÔNG' : 'NO');
+      okEl.textContent = t.okLeadMsg.replace('{name}', nameVal).replace('{phone}', phoneVal).replace('{mkt}', mktLabel);
+    }
+
+    function renderPage() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.setAttribute('data-theme', state.theme || 'light');
+      var t = COPY[state.lang];
+      var isVi = state.lang === 'vi';
+
+      document.getElementById('skip-link').textContent = t.skip;
+      document.getElementById('nav-sub').textContent = t.navSub;
+      document.getElementById('nav-clusters').textContent = t.navClusters;
+      document.getElementById('nav-stays').textContent = t.navStays;
+      document.getElementById('nav-pass').textContent = t.navPass;
+      document.getElementById('nav-partners').textContent = t.navPartners;
+      document.getElementById('nav-open-mobile').textContent = t.navMobile;
+      document.getElementById('nav-open-mobile').href = mobileHref(null, 1);
+      var navHost = document.getElementById('nav-open-host');
+      if (navHost) navHost.textContent = isVi ? 'Phiên Chủ nhà ↗' : 'Host Session ↗';
+
+      document.getElementById('btn-vi').setAttribute('aria-pressed', String(isVi));
+      document.getElementById('btn-en').setAttribute('aria-pressed', String(!isVi));
+      document.getElementById('theme-label').textContent = state.theme === 'dark' ? t.themeLight : t.themeDark;
+
+      var isLiveApi = Boolean(window.HGBLiveApi && window.HGBLiveApi.isActive());
+      document.getElementById('sandbox-strip').textContent = isLiveApi
+        ? (isVi
+            ? '[DỮ LIỆU GIẢ / DEMO SANDBOX · KẾT NỐI TRỰC TIẾP POSTGRESQL 16] Đồng hồ demo: 18/12/2026 14:45 (Asia/Ho_Chi_Minh) · Tiền tệ: VND nguyên · Quyền tự chi đổi chỗ: 0 ₫ · SMTP khóa tại @sandbox.local (Thanh toán thật, email thật, PMS và OTA đang TẮT).'
+            : '[MOCK DATA / DEMO SANDBOX · LIVE POSTGRESQL 16 API] Demo clock: 18 Dec 2026 14:45 (Asia/Ho_Chi_Minh) · Integer VND · Autonomous relocation spend: 0 ₫ · SMTP locked to @sandbox.local (Real payments, real emails, PMS & OTA are OFF).')
+        : t.sandboxStrip;
+      document.getElementById('hero-badge').textContent = t.heroBadge;
+      document.getElementById('hero-title').textContent = t.heroTitle;
+      document.getElementById('hero-desc').textContent = t.heroDesc;
+      document.getElementById('p1-title').textContent = t.p1t;
+      document.getElementById('p1-desc').textContent = t.p1d;
+      document.getElementById('p2-title').textContent = t.p2t;
+      document.getElementById('p2-desc').textContent = t.p2d;
+      document.getElementById('p3-title').textContent = t.p3t;
+      document.getElementById('p3-desc').textContent = t.p3d;
+
+      document.getElementById('search-title').textContent = t.searchTitle;
+      document.getElementById('lbl-cluster').textContent = t.lblCluster;
+      var clSel = document.getElementById('f-cluster');
+      clSel.innerHTML = t.clusterOpts.map(function (o) {
+        return '<option value="' + o.v + '">' + o.t + '</option>';
+      }).join('');
+      clSel.value = state.cluster;
+
+      document.getElementById('lbl-checkin').textContent = t.lblCheckin;
+      document.getElementById('lbl-checkout').textContent = t.lblCheckout;
+      document.getElementById('f-checkin').value = state.checkIn;
+      document.getElementById('f-checkout').value = state.checkOut;
+
+      document.getElementById('lbl-party').textContent = t.lblParty;
+      var partySel = document.getElementById('f-party');
+      partySel.innerHTML = Object.keys(window.HGBStore.PARTY_PRESETS).map(function (k) {
+        var pr = window.HGBStore.PARTY_PRESETS[k];
+        return '<option value="' + k + '">' + (isVi ? pr.label_vi : pr.label_en) + '</option>';
+      }).join('');
+      partySel.value = state.partyKey;
+
+      document.getElementById('f-instant').checked = !!state.instantOnly;
+      document.getElementById('f-car').checked = !!state.carOnly;
+      document.getElementById('lbl-instant-only').textContent = t.lblInstantOnly;
+      document.getElementById('lbl-car-only').textContent = t.lblCarOnly;
+      document.getElementById('preset-heading').textContent = t.presetHeading;
+      document.getElementById('btn-search').textContent = t.btnSearch;
+
+      // Section 2
+      document.getElementById('sec2-kicker').textContent = t.sec2Kicker;
+      document.getElementById('sec2-title').textContent = t.sec2Title;
+      document.getElementById('sec2-desc').textContent = t.sec2Desc;
+      document.getElementById('clusters-mount').innerHTML =
+        '<div class="surface-card stack-sm">' +
+          '<div class="mono text-xs muted">' + t.c1Tag + '</div>' +
+          '<h3 class="text-lg font-bold">' + t.c1Title + '</h3>' +
+          '<p class="text-sm muted">' + t.c1Desc + '</p>' +
+          '<div><button type="button" class="btn btn-secondary text-xs" onclick="filterToCluster(\'ha-giang\')">' + t.c1Btn + ' →</button></div>' +
+        '</div>' +
+        '<div class="surface-card stack-sm">' +
+          '<div class="mono text-xs muted">' + t.c2Tag + '</div>' +
+          '<h3 class="text-lg font-bold">' + t.c2Title + '</h3>' +
+          '<p class="text-sm muted">' + t.c2Desc + '</p>' +
+          '<div><button type="button" class="btn btn-secondary text-xs" onclick="filterToCluster(\'dong-van\')">' + t.c2Btn + ' →</button></div>' +
+        '</div>';
+
+      // Section 3
+      document.getElementById('sec3-kicker').textContent = t.sec3Kicker;
+      document.getElementById('sec3-title').textContent = t.sec3Title;
+      document.getElementById('sort-summary').textContent = t.sortSummary;
+      document.getElementById('sort-body').textContent = t.sortBody;
+      renderStaysSection();
+
+      // Section 4
+      document.getElementById('sec4-kicker').textContent = t.sec4Kicker;
+      document.getElementById('sec4-title').textContent = t.sec4Title;
+      document.getElementById('sec4-list').innerHTML = t.sec4Bullets.map(function (b) {
+        return '<li>' + b + '</li>';
+      }).join('');
+      var sec4Cta = document.getElementById('sec4-cta');
+      sec4Cta.textContent = t.sec4Cta;
+      sec4Cta.href = mobileHref(null, 2);
+
+      var activeTx = state.activeTransaction;
+      var previewBox = document.getElementById('pass-preview-card');
+      if (activeTx && activeTx.status === 'CONFIRMED') {
+        var txProp = window.HGBStore.PROPERTIES[activeTx.propertyCode];
+        previewBox.innerHTML =
+          '<div class="row-between"><span class="badge badge-instant">CONFIRMED · Quote v' + activeTx.quoteVersion + '</span><span class="mono font-bold">' + activeTx.bookingCode + '</span></div>' +
+          '<div class="font-bold text-sm">' + (isVi ? txProp.name_vi : txProp.name_en) + '</div>' +
+          '<div class="mono text-xs muted">' + window.HGBStore.formatDmy(activeTx.checkIn) + ' → ' + window.HGBStore.formatDmy(activeTx.checkOut) + ' · ' + window.HGBStore.formatVnd(activeTx.mandatoryTotalVnd, state.lang) + '</div>' +
+          '<div class="text-xs">' + (isVi ? txProp.pickupLabel_vi : txProp.pickupLabel_en) + '</div>';
+      } else {
+        previewBox.innerHTML =
+          '<div class="badge badge-info">' + (isVi ? 'Xem trước cấu trúc Phiếu đến nơi' : 'Arrival Pass Structure Preview') + '</div>' +
+          '<div class="text-sm font-bold">' + (isVi ? 'Chưa có đơn xác nhận trong phiên này' : 'No confirmed booking in current session yet') + '</div>' +
+          '<p class="text-xs muted">' + (isVi
+            ? 'Hãy chọn một gói phòng ở trên để mở Cổng Mobile, xác nhận đặt phòng và kiểm tra Phiếu đến nơi lưu ngoại tuyến đúng theo mã đơn của bạn.'
+            : 'Choose a room plan above to open the Mobile Portal, confirm a booking, and inspect the live Offline Arrival Pass matching your exact booking code.') + '</p>';
+      }
+
+      // Section 5
+      document.getElementById('sec5-kicker').textContent = t.sec5Kicker;
+      document.getElementById('sec5-title').textContent = t.sec5Title;
+      document.getElementById('sec5-desc').textContent = t.sec5Desc;
+      document.getElementById('sec5-cards').innerHTML = t.pCards.map(function (c) {
+        return '<div class="surface-card stack-xs"><div class="font-bold text-sm">' + c.t + '</div><p class="text-xs muted">' + c.d + '</p></div>';
+      }).join('');
+
+      document.getElementById('form-sim-badge').textContent = t.formSimBadge;
+      document.getElementById('form-title').textContent = t.formTitle;
+      document.getElementById('form-subtitle').textContent = t.formSub;
+      document.getElementById('lbl-lead-role').textContent = t.lblLeadRole;
+      var rSel = document.getElementById('lead-role');
+      var prevRole = rSel.value || 'hotel';
+      rSel.innerHTML = t.roleOpts.map(function (o) {
+        return '<option value="' + o.v + '">' + o.t + '</option>';
+      }).join('');
+      rSel.value = prevRole;
+
+      document.getElementById('lbl-lead-name').textContent = t.lblLeadName;
+      document.getElementById('lbl-lead-phone').textContent = t.lblLeadPhone;
+      document.getElementById('lbl-consent-exec').textContent = t.lblConsentExec;
+      document.getElementById('lbl-consent-mkt').textContent = t.lblConsentMkt;
+      document.getElementById('btn-lead-submit').textContent = t.btnLeadSubmit;
+
+      // Re-translate visible form error messages if user switches language while errors are shown
+      if (!document.getElementById('lead-error-summary').classList.contains('hidden')) {
+        submitRehearsalForm({ preventDefault: function () {} });
+      }
+
+      // Footer
+      document.getElementById('footer-mount').innerHTML =
+        '<div class="stack-xs"><strong style="color:var(--color-foreground);font-size:0.875rem;">' + t.foot1Title + '</strong><p>' + t.foot1Body + '</p></div>' +
+        '<div class="stack-xs"><strong style="color:var(--color-foreground);font-size:0.875rem;">' + t.foot2Title + '</strong><p>' + t.foot2Body + '</p></div>' +
+        '<div class="stack-xs"><strong style="color:var(--color-foreground);font-size:0.875rem;">' + t.foot3Title + '</strong><p>' + t.foot3Body + '</p></div>';
+    }
+
+    renderPage();
+  </script>
+</body>
+</html>

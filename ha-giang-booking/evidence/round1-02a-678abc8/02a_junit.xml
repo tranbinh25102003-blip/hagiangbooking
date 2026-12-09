@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="HaGiangBooking_Package02A" tests="12" failures="0" skipped="1" time="10.309">
+    <testcase classname="HaGiangBooking.Package02A" name="AT-01 - Giá theo thành phần khách &amp; bất biến VI/EN, múi giờ máy khách (UTC+7, UTC, UTC-8)" time="0.518">
+    </testcase>
+    <testcase classname="HaGiangBooking.Package02A" name="AT-02 - Chặn vượt sức chứa (gồm cả 1+2, 2+2, 3+0), ngày sai/đã qua, ngoài cụm và tách thiếu giá (422) khỏi thiếu tồn (409)" time="0.182">
+    </testcase>
+    <testcase classname="HaGiangBooking.Package02A" name="AT-03 - Hai gói RO &amp; BB tranh căn phân bổ cuối cùng: 20 vòng trên 2 kết nối PostgreSQL thật + lỗi giữa giao dịch" time="5.429">
+    </testcase>
+    <testcase classname="HaGiangBooking.Package02A" name="AT-04 - Hạn thật sau khóa bằng clock_timestamp() trên 2 kết nối, đua với Worker Sweeper, biên &lt;/==/&gt; và Quote v2 bảo vệ giữ chỗ" time="1.268">
+    </testcase>
+    <testcase classname="HaGiangBooking.Package02A" name="AT-05 - Chống gửi lặp trong giao dịch (đồng thời, đổi Wi-Fi-&gt;4G, 2 khách chung IP, kiểm quyền trước replay) &amp; Outbox SMTP lỗi/dừng tiến trình" time="0.288">
+    </testcase>
+    <testcase classname="HaGiangBooking.Package02A" name="AT-06 - Giữ &amp; xác nhận căn vật lý DV02-FAM-01 ở allocated=0, tranh chấp chồng đêm 19/12 trên 2 kết nối và nhả/đặt lại" time="0.296">
+    </testcase>
+    <testcase classname="HaGiangBooking.Package02A" name="AT-07 - Xung đột sửa lịch expected_version, chặn hạ phân bổ dưới cam kết &amp; đổi lịch đơn HGB-261217-HG05 (nhánh lỗi + nhánh thành công + RBAC)" time="0.519">
+    </testcase>
+    <testcase classname="HaGiangBooking.Package02A" name="AT-10 - Sổ đối soát PROPERTY_COLLECT (FIN-FIX-01, FIN-FIX-02, 3 mức No-show, hủy đúng hạn, lệch 1 sổ, chạy lại không nhân đôi nợ &amp; tra cứu xuyên suốt Phiếu -&gt; Bảng kê)" time="0.189">
+    </testcase>
+    <testcase classname="HaGiangBooking.Package02A" name="AT-08 - Phân quyền cô lập 2 đối tác, chặn lễ tân xem tài chính, quét rò rỉ PII/Token trong log &amp; phục hồi backup sang DB thử riêng" time="1.167">
+    </testcase>
+    <testcase classname="HaGiangBooking.Package02A" name="AT-09-API - Chặn xuất Phiếu đến nơi khi đơn còn ở trạng thái REQ (409) &amp; diễn tập đổi chỗ sự cố có sự đồng ý của khách + trần Trưởng ca 0 ₫" time="0.019">
+    </testcase>
+    <testcase classname="HaGiangBooking.Package02A" name="AT-11 - Ma trận ca trực tại 06:59, 07:00, 21:14, 21:15, 22:20 ICT (cùng đêm, hôm sau, có/khuyết ca &amp; điều kiện đón đêm hạng phân bổ)" time="0.167">
+    </testcase>
+    <testcase classname="HaGiangBooking.Package02A" name="AT-12 - Pha mở rộng (Cổng thanh toán thu cọc, PMS hai chiều &amp; Channel Manager)" time="0.000">
+      <skipped message="DEFERRED theo đúng phạm vi Gói 02A — Cổng thu cọc, PMS và Channel Manager thuộc đợt nghiệm thu riêng khi Chủ dự án mở rộng sản phẩm" />
+    </testcase>
+  </testsuite>
+</testsuites>

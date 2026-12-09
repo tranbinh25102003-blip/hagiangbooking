@@ -1,0 +1,1004 @@
+{
+  "log": {
+    "version": "1.2",
+    "creator": {
+      "name": "HaGiangBooking-02A1-Sanitized-CDP-HAR",
+      "version": "3.0.0-02a1"
+    },
+    "entries": [
+      {
+        "browser_session": "SESSION_A_HA_GIANG",
+        "startedDateTime": "2026-12-07T15:52:24.783Z",
+        "request": {
+          "method": "GET",
+          "url": "/api/v1/health",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?api=1&corr=corr-02a1-hg-session-a&lang=vi&cluster=ha-giang&checkIn=2026-12-18&checkOut=2026-12-20&party=2a1c7&rate=BB&screen=1",
+            "X-Correlation-Id": "corr-02a1-hg-session-a",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "Accept": "application/json",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "sec-ch-ua-mobile": "?0"
+          },
+          "postData": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "Transfer-Encoding": "chunked",
+            "Cache-Control": "no-store",
+            "X-Correlation-Id": "corr-02a1-hg-session-a",
+            "Keep-Alive": "timeout=5",
+            "Date": "Mon, 07 Dec 2026 15:52:24 GMT",
+            "Content-Type": "application/json; charset=utf-8",
+            "Connection": "keep-alive"
+          },
+          "content": {
+            "ok": true,
+            "pg_version": "PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit",
+            "timezone": "Asia/Ho_Chi_Minh"
+          }
+        }
+      },
+      {
+        "browser_session": "SESSION_A_HA_GIANG",
+        "startedDateTime": "2026-12-07T15:52:25.270Z",
+        "request": {
+          "method": "GET",
+          "url": "/api/v1/stays?destination=ha-giang-city&room_type_code=RM-HG01-DLX&check_in=2026-12-18&check_out=2026-12-20&adults=2&children_ages=7&locale=vi",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?api=1&corr=corr-02a1-hg-session-a&lang=vi&cluster=ha-giang&checkIn=2026-12-18&checkOut=2026-12-20&party=2a1c7&rate=BB&screen=1",
+            "X-Correlation-Id": "corr-02a1-hg-session-a",
+            "Accept-Language": "vi",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "X-Test-Clock-Ict": "2026-12-18T14:45",
+            "sec-ch-ua-mobile": "?0",
+            "X-Guest-Session-Id": "e381cc9d-5871-431d-aebd-93ebaba114ff",
+            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "postData": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "Transfer-Encoding": "chunked",
+            "Cache-Control": "no-store",
+            "X-Correlation-Id": "corr-02a1-hg-session-a",
+            "Keep-Alive": "timeout=5",
+            "Date": "Mon, 07 Dec 2026 15:52:25 GMT",
+            "Content-Type": "application/json; charset=utf-8",
+            "Connection": "keep-alive"
+          },
+          "content": {
+            "currency": "VND",
+            "timezone": "Asia/Ho_Chi_Minh",
+            "business_clock_ict": "2026-12-18T14:45:00+07:00",
+            "check_in_date": "2026-12-18",
+            "check_out_date": "2026-12-20",
+            "nights": 2,
+            "party": {
+              "adults": 2,
+              "children_ages": [
+                7
+              ]
+            },
+            "stays": [
+              {
+                "property_code": "MOCK-HG-01",
+                "property_name": "[GIẢ LẬP] Khách sạn Sông Lô Gate Hà Giang",
+                "property_name_vi": "[GIẢ LẬP] Khách sạn Sông Lô Gate Hà Giang",
+                "property_name_en": "[MOCK] Song Lo Gate Hotel Ha Giang",
+                "admin_address": "Phường Hà Giang 1, Tỉnh Tuyên Quang",
+                "room_type_code": "RM-HG01-DLX",
+                "room_name": "Deluxe Twin Nhìn Sông (2 Giường Đơn)",
+                "room_name_vi": "Deluxe Twin Nhìn Sông (2 Giường Đơn)",
+                "room_name_en": "Deluxe Twin River View",
+                "selling_mode": "INSTANT_CONFIRM",
+                "capacity": {
+                  "max_adults": 2,
+                  "max_children": 1,
+                  "max_total_guests": 3
+                },
+                "access_summary": {
+                  "walking_from_pickup_m": 0,
+                  "stone_steps_count": 0,
+                  "vehicle_max_class": "BUS_29_PLUS"
+                },
+                "availability": {
+                  "available": true,
+                  "selling_mode": "INSTANT_CONFIRM",
+                  "remaining_units": 1
+                },
+                "rate_plans": [
+                  {
+                    "rate_plan_code": "BB",
+                    "name": "Gồm ăn sáng nóng (BB · 2 người lớn)",
+                    "name_vi": "Gồm ăn sáng nóng (BB · 2 người lớn)",
+                    "name_en": "With Hot Breakfast (BB · 2 adults)",
+                    "meal_inclusion": "BREAKFAST_2_ADULTS",
+                    "mandatory_total_vnd": 2140000,
+                    "pay_at_property_vnd": 2140000,
+                    "prepay_vnd": 0,
+                    "pricing_fingerprint": "sha256:c60fdf920460182d5a79d915d06e78d0f9b7ba2ce5703be03020139fa6277dac",
+                    "free_cancel_until_ict": "2026-12-17T14:00:00+07:00",
+                    "nightly_items": [
+                      {
+                        "stay_date": "2026-12-18",
+                        "amount_vnd": 920000,
+                        "rate_version": 1
+                      },
+                      {
+                        "stay_date": "2026-12-19",
+                        "amount_vnd": 1120000,
+                        "rate_version": 1
+                      }
+                    ],
+                    "mandatory_fees": [
+                      {
+                        "code": "CHILD_EXTRA_BEDDING",
+                        "label_vi": "Phụ thu chăn/gối trẻ 6–11 tuổi (1 lần/kỳ)",
+                        "label_en": "Extra child bedding age 6–11 (once/stay)",
+                        "amount_vnd": 100000,
+                        "is_commissionable": true
+                      }
+                    ]
+                  },
+                  {
+                    "rate_plan_code": "RO",
+                    "name": "Chỉ phòng (RO)",
+                    "name_vi": "Chỉ phòng (RO)",
+                    "name_en": "Room Only (RO)",
+                    "meal_inclusion": "NONE",
+                    "mandatory_total_vnd": 1900000,
+                    "pay_at_property_vnd": 1900000,
+                    "prepay_vnd": 0,
+                    "pricing_fingerprint": "sha256:f8d575025152a9af263d4a6d33b93608475fa4c6782a9c84526e9a8553698a44",
+                    "free_cancel_until_ict": "2026-12-17T14:00:00+07:00",
+                    "nightly_items": [
+                      {
+                        "stay_date": "2026-12-18",
+                        "amount_vnd": 800000,
+                        "rate_version": 1
+                      },
+                      {
+                        "stay_date": "2026-12-19",
+                        "amount_vnd": 1000000,
+                        "rate_version": 1
+                      }
+                    ],
+                    "mandatory_fees": [
+                      {
+                        "code": "CHILD_EXTRA_BEDDING",
+                        "label_vi": "Phụ thu chăn/gối trẻ 6–11 tuổi (1 lần/kỳ)",
+                        "label_en": "Extra child bedding age 6–11 (once/stay)",
+                        "amount_vnd": 100000,
+                        "is_commissionable": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "browser_session": "SESSION_A_HA_GIANG",
+        "startedDateTime": "2026-12-07T15:52:25.281Z",
+        "request": {
+          "method": "POST",
+          "url": "/api/v1/bookings/instant",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "X-Test-Fault-Before-Commit": "1",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?api=1&corr=corr-02a1-hg-session-a&lang=vi&cluster=ha-giang&checkIn=2026-12-18&checkOut=2026-12-20&party=2a1c7&rate=BB&screen=1",
+            "X-Correlation-Id": "corr-02a1-hg-session-a",
+            "Accept-Language": "vi",
+            "Idempotency-Key": "733448bc-6f89-4137-a907-e1711908b1e7",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "X-Test-Clock-Ict": "2026-12-18T14:45",
+            "sec-ch-ua-mobile": "?0",
+            "X-Guest-Session-Id": "e381cc9d-5871-431d-aebd-93ebaba114ff",
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "postData": {
+            "room_type_code": "RM-HG01-DLX",
+            "rate_plan_code": "BB",
+            "check_in_date": "2026-12-18",
+            "check_out_date": "2026-12-20",
+            "adults": 2,
+            "children_ages": [
+              7
+            ],
+            "expected_pricing_fingerprint": "sha256:c60fdf920460182d5a79d915d06e78d0f9b7ba2ce5703be03020139fa6277dac",
+            "guest_name": "Khach Trinh Duyet Sandbox",
+            "guest_email": "[REDACTED]",
+            "guest_phone": "[REDACTED]",
+            "locale": "vi"
+          }
+        },
+        "response": {
+          "status": 503,
+          "statusText": "Service Unavailable",
+          "headers": {
+            "Transfer-Encoding": "chunked",
+            "Cache-Control": "no-store",
+            "X-Correlation-Id": "corr-02a1-hg-session-a",
+            "Keep-Alive": "timeout=5",
+            "Date": "Mon, 07 Dec 2026 15:52:25 GMT",
+            "Content-Type": "application/json; charset=utf-8",
+            "Connection": "keep-alive"
+          },
+          "content": {
+            "error": {
+              "code": "SERVICE_INTERRUPTED_BEFORE_COMMIT",
+              "message": "Kết nối API bị gián đoạn trước khi ghi nhận giao dịch. Đơn CHƯA được xác nhận và chưa giữ phòng.",
+              "confirmed": false,
+              "next_action": "RETRY_SAFELY_WITH_SAME_IDEMPOTENCY_KEY"
+            }
+          }
+        }
+      },
+      {
+        "browser_session": "SESSION_A_HA_GIANG",
+        "startedDateTime": "2026-12-07T15:52:25.289Z",
+        "request": {
+          "method": "POST",
+          "url": "/api/v1/bookings/instant",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?api=1&corr=corr-02a1-hg-session-a&lang=vi&cluster=ha-giang&checkIn=2026-12-18&checkOut=2026-12-20&party=2a1c7&rate=BB&screen=1",
+            "X-Correlation-Id": "corr-02a1-hg-session-a",
+            "Accept-Language": "vi",
+            "Idempotency-Key": "733448bc-6f89-4137-a907-e1711908b1e7",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "X-Test-Clock-Ict": "2026-12-18T14:45",
+            "sec-ch-ua-mobile": "?0",
+            "X-Guest-Session-Id": "e381cc9d-5871-431d-aebd-93ebaba114ff",
+            "Accept": "application/json",
+            "X-Test-Drop-Response-After-Commit": "1",
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "postData": {
+            "room_type_code": "RM-HG01-DLX",
+            "rate_plan_code": "BB",
+            "check_in_date": "2026-12-18",
+            "check_out_date": "2026-12-20",
+            "adults": 2,
+            "children_ages": [
+              7
+            ],
+            "expected_pricing_fingerprint": "sha256:c60fdf920460182d5a79d915d06e78d0f9b7ba2ce5703be03020139fa6277dac",
+            "guest_name": "Khach Trinh Duyet Sandbox",
+            "guest_email": "[REDACTED]",
+            "guest_phone": "[REDACTED]",
+            "locale": "vi"
+          }
+        },
+        "response": {
+          "status": 0,
+          "errorText": "net::ERR_EMPTY_RESPONSE",
+          "canceled": false
+        }
+      },
+      {
+        "browser_session": "SESSION_A_HA_GIANG",
+        "startedDateTime": "2026-12-07T15:52:25.644Z",
+        "request": {
+          "method": "POST",
+          "url": "/api/v1/bookings/instant",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?api=1&corr=corr-02a1-hg-session-a&lang=vi&cluster=ha-giang&checkIn=2026-12-18&checkOut=2026-12-20&party=2a1c7&rate=BB&screen=1",
+            "X-Correlation-Id": "corr-02a1-hg-session-a",
+            "Accept-Language": "vi",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "X-Test-Clock-Ict": "2026-12-18T14:45",
+            "sec-ch-ua-mobile": "?0",
+            "Idempotency-Key": "733448bc-6f89-4137-a907-e1711908b1e7",
+            "X-Guest-Session-Id": "e381cc9d-5871-431d-aebd-93ebaba114ff",
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "postData": {
+            "room_type_code": "RM-HG01-DLX",
+            "rate_plan_code": "BB",
+            "check_in_date": "2026-12-18",
+            "check_out_date": "2026-12-20",
+            "adults": 2,
+            "children_ages": [
+              7
+            ],
+            "expected_pricing_fingerprint": "sha256:c60fdf920460182d5a79d915d06e78d0f9b7ba2ce5703be03020139fa6277dac",
+            "guest_name": "Khach Trinh Duyet Sandbox",
+            "guest_email": "[REDACTED]",
+            "guest_phone": "[REDACTED]",
+            "locale": "vi"
+          }
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "Transfer-Encoding": "chunked",
+            "Cache-Control": "no-store",
+            "X-Correlation-Id": "corr-02a1-hg-session-a",
+            "Connection": "keep-alive",
+            "X-Idempotent-Replay": "true",
+            "Keep-Alive": "timeout=5",
+            "Date": "Mon, 07 Dec 2026 15:52:25 GMT",
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "content": {
+            "status": "CONFIRMED",
+            "booking_id": "1c5750d7-ba99-4f5b-8d4e-e316947670c1",
+            "prepay_vnd": 0,
+            "request_id": "15605e94-6e0e-4a15-9b23-a64a809fadc3",
+            "booking_code": "HGB-261218-HG01",
+            "request_code": "REQ-261218-HG21A9",
+            "scoped_token": "[REDACTED]",
+            "check_in_date": "2026-12-18",
+            "property_code": "MOCK-HG-01",
+            "quote_version": 1,
+            "check_out_date": "2026-12-20",
+            "rate_plan_code": "BB",
+            "room_type_code": "RM-HG01-DLX",
+            "amendment_revision": 0,
+            "arrival_pass_issued": true,
+            "mandatory_total_vnd": 2140000,
+            "pay_at_property_vnd": 2140000,
+            "pricing_fingerprint": "sha256:c60fdf920460182d5a79d915d06e78d0f9b7ba2ce5703be03020139fa6277dac",
+            "arrival_pass_endpoint": "/api/v1/bookings/HGB-261218-HG01/arrival-pass"
+          }
+        }
+      },
+      {
+        "browser_session": "SESSION_A_HA_GIANG",
+        "startedDateTime": "2026-12-07T15:52:25.647Z",
+        "request": {
+          "method": "GET",
+          "url": "/api/v1/bookings/HGB-261218-HG01/arrival-pass",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?api=1&corr=corr-02a1-hg-session-a&lang=vi&cluster=ha-giang&checkIn=2026-12-18&checkOut=2026-12-20&party=2a1c7&rate=BB&screen=1",
+            "X-Correlation-Id": "corr-02a1-hg-session-a",
+            "Accept-Language": "vi",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "sec-ch-ua-mobile": "?0",
+            "X-Guest-Token": "[REDACTED]",
+            "X-Guest-Session-Id": "e381cc9d-5871-431d-aebd-93ebaba114ff",
+            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "postData": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "Transfer-Encoding": "chunked",
+            "Cache-Control": "no-store",
+            "X-Correlation-Id": "corr-02a1-hg-session-a",
+            "Keep-Alive": "timeout=5",
+            "Date": "Mon, 07 Dec 2026 15:52:25 GMT",
+            "Content-Type": "application/json; charset=utf-8",
+            "Connection": "keep-alive"
+          },
+          "content": {
+            "booking_id": "1c5750d7-ba99-4f5b-8d4e-e316947670c1",
+            "booking_code": "HGB-261218-HG01",
+            "request_code": "REQ-261218-HG21A9",
+            "status": "CONFIRMED",
+            "quote_version": 1,
+            "amendment_revision": 0,
+            "version_badge": "Quote v1 · Rev 0",
+            "valid_until_ict": "2026-12-22T12:00:00+07:00",
+            "guest_name": "Khach Trinh Duyet Sandbox",
+            "check_in_date": "2026-12-18",
+            "check_out_date": "2026-12-20",
+            "party": {
+              "adults": 2,
+              "children_ages": [
+                7
+              ]
+            },
+            "property": {
+              "code": "MOCK-HG-01",
+              "name_vi": "[GIẢ LẬP] Khách sạn Sông Lô Gate Hà Giang",
+              "name_en": "[MOCK] Song Lo Gate Hotel Ha Giang",
+              "legal_entity_name": "Công ty TNHH Dịch vụ Lưu trú Sông Lô Gate (Mẫu)",
+              "admin_address": "Số 18 Đường Nguyễn Trãi, Phường Hà Giang 1, Tỉnh Tuyên Quang",
+              "gate_coordinates": {
+                "lat": 22.8235,
+                "lng": 104.9839
+              },
+              "pickup_coordinates": {
+                "lat": 22.8235,
+                "lng": 104.9839
+              },
+              "walking_from_pickup_m": 0,
+              "stone_steps_count": 0,
+              "vehicle_max_class": "BUS_29_PLUS",
+              "late_checkin_cutoff": "23:59",
+              "late_notice_cutoff": "23:30",
+              "has_night_guard": true,
+              "zero_signal_fallback_vi": "Đi thẳng trục Nguyễn Trãi từ Bến xe Hà Giang 1,8 km qua cầu Yên Biên 1, số 18 bên phải có biển đèn sáng và bảo vệ trực cửa 24/7 mở cổng theo mã HGB-*.",
+              "zero_signal_fallback_en": "Drive 1.8 km along Nguyen Trai St from Ha Giang Bus Station past Yen Bien 1 Bridge; No. 18 on the right has a 24/7 lit signboard and night guard admitting HGB-* pass holders.",
+              "contacts": [
+                {
+                  "label": "Lễ tân ca chính (Mẫu): Hoàng Mai",
+                  "phone": "[REDACTED]"
+                },
+                {
+                  "label": "Quản lý trực đêm (Mẫu): Trần Văn Bình",
+                  "phone": "[REDACTED]"
+                }
+              ]
+            },
+            "room_type": {
+              "code": "RM-HG01-DLX",
+              "name_vi": "Deluxe Twin Nhìn Sông (2 Giường Đơn)",
+              "name_en": "Deluxe Twin River View"
+            },
+            "rate_plan": {
+              "code": "BB",
+              "name_vi": "Gồm ăn sáng nóng (BB · 2 người lớn)",
+              "name_en": "With Hot Breakfast (BB · 2 adults)"
+            },
+            "payment_summary": {
+              "currency": "VND",
+              "collect_mode": "PROPERTY_COLLECT",
+              "prepaid_vnd": 0,
+              "mandatory_total_vnd": 2140000,
+              "optional_selected_vnd": 0,
+              "pay_at_property_vnd": 2140000,
+              "payee_display_name": "Công ty TNHH Dịch vụ Lưu trú Sông Lô Gate (Mẫu)",
+              "pricing_fingerprint": "sha256:c60fdf920460182d5a79d915d06e78d0f9b7ba2ce5703be03020139fa6277dac",
+              "pricing_snapshot": {
+                "nights": 2,
+                "currency": "VND",
+                "prepaid_vnd": 0,
+                "check_in_date": "2026-12-18",
+                "nightly_items": [
+                  {
+                    "stay_date": "2026-12-18",
+                    "amount_vnd": 920000,
+                    "rate_version": 1
+                  },
+                  {
+                    "stay_date": "2026-12-19",
+                    "amount_vnd": 1120000,
+                    "rate_version": 1
+                  }
+                ],
+                "check_out_date": "2026-12-20",
+                "mandatory_fees": [
+                  {
+                    "code": "CHILD_EXTRA_BEDDING",
+                    "label_en": "Extra child bedding age 6–11 (once/stay)",
+                    "label_vi": "Phụ thu chăn/gối trẻ 6–11 tuổi (1 lần/kỳ)",
+                    "amount_vnd": 100000,
+                    "is_commissionable": true
+                  }
+                ],
+                "optional_addons": [],
+                "mandatory_total_vnd": 2140000,
+                "pay_at_property_vnd": 2140000,
+                "optional_selected_vnd": 0
+              }
+            }
+          }
+        }
+      },
+      {
+        "browser_session": "SESSION_B_DONG_VAN",
+        "startedDateTime": "2026-12-07T15:52:25.845Z",
+        "request": {
+          "method": "GET",
+          "url": "/api/v1/health",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?api=1&corr=corr-02a1-dv-session-b&lang=vi&cluster=dong-van&checkIn=2026-12-18&checkOut=2026-12-20&party=2a&screen=1",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "Accept": "application/json",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "sec-ch-ua-mobile": "?0"
+          },
+          "postData": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "Transfer-Encoding": "chunked",
+            "Cache-Control": "no-store",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "Keep-Alive": "timeout=5",
+            "Date": "Mon, 07 Dec 2026 15:52:25 GMT",
+            "Content-Type": "application/json; charset=utf-8",
+            "Connection": "keep-alive"
+          },
+          "content": {
+            "ok": true,
+            "pg_version": "PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit",
+            "timezone": "Asia/Ho_Chi_Minh"
+          }
+        }
+      },
+      {
+        "browser_session": "SESSION_B_DONG_VAN",
+        "startedDateTime": "2026-12-07T15:52:26.347Z",
+        "request": {
+          "method": "POST",
+          "url": "/api/v1/requests",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?api=1&corr=corr-02a1-dv-session-b&lang=vi&cluster=dong-van&checkIn=2026-12-18&checkOut=2026-12-20&party=2a&screen=1",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "Accept-Language": "vi",
+            "Idempotency-Key": "8fb06784-4bdb-44ca-9063-00dc232c5f0a",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "X-Test-Clock-Ict": "",
+            "X-Test-Shift-Active": "true",
+            "sec-ch-ua-mobile": "?0",
+            "X-Guest-Session-Id": "8d76c962-54ee-48f8-b7c2-e67c56ad1a39",
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "postData": {
+            "room_type_code": "RM-DV02-FAM",
+            "rate_plan_code": "STD",
+            "check_in_date": "2026-12-18",
+            "check_out_date": "2026-12-20",
+            "adults": 2,
+            "children_ages": [],
+            "guest_name": "Khach Homestay Dong Van",
+            "guest_email": "[REDACTED]",
+            "guest_phone": "[REDACTED]",
+            "locale": "vi"
+          }
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "Transfer-Encoding": "chunked",
+            "Cache-Control": "no-store",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "Connection": "keep-alive",
+            "X-Idempotent-Replay": "false",
+            "Keep-Alive": "timeout=5",
+            "Date": "Mon, 07 Dec 2026 15:52:26 GMT",
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "content": {
+            "request_id": "80917ea0-2a8c-41f0-acb7-5d6854d9d237",
+            "request_code": "REQ-261218-DV2203",
+            "status": "AWAITING_HOST",
+            "room_held": false,
+            "arrival_pass_issued": false,
+            "property_code": "MOCK-DV-02",
+            "room_type_code": "RM-DV02-FAM",
+            "check_in_date": "2026-12-18",
+            "check_out_date": "2026-12-20",
+            "sla_respond_by": "2026-12-08T08:30:00+07:00",
+            "sla_label_vi": "Trước 08:30 ngày 2026-12-08 (Giờ VN)",
+            "sla_label_en": "Before 08:30 on 2026-12-08 (ICT)",
+            "reference_mandatory_total_vnd": 1800000,
+            "scoped_token": "[REDACTED]"
+          }
+        }
+      },
+      {
+        "browser_session": "SESSION_B_DONG_VAN",
+        "startedDateTime": "2026-12-07T15:52:26.366Z",
+        "request": {
+          "method": "GET",
+          "url": "/api/v1/bookings/REQ-261218-DV2203/arrival-pass",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?api=1&corr=corr-02a1-dv-session-b&lang=vi&cluster=dong-van&checkIn=2026-12-18&checkOut=2026-12-20&party=2a&screen=1",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "sec-ch-ua-mobile": "?0",
+            "X-Guest-Token": "[REDACTED]",
+            "X-Guest-Session-Id": "8d76c962-54ee-48f8-b7c2-e67c56ad1a39",
+            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "postData": null
+        },
+        "response": {
+          "status": 409,
+          "statusText": "Conflict",
+          "headers": {
+            "Transfer-Encoding": "chunked",
+            "Cache-Control": "no-store",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "Keep-Alive": "timeout=5",
+            "Date": "Mon, 07 Dec 2026 15:52:26 GMT",
+            "Content-Type": "application/json; charset=utf-8",
+            "Connection": "keep-alive"
+          },
+          "content": {
+            "error": {
+              "code": "PASS_NOT_AVAILABLE_UNTIL_CONFIRMED",
+              "message": "Arrival Pass is only issued after a booking is CONFIRMED; pending requests have no room hold yet.",
+              "message_vi": "Yêu cầu đang chờ chủ nhà xác nhận (chưa giữ phòng) nên chưa có Phiếu đến nơi.",
+              "message_en": "Arrival Pass is only issued after a booking is CONFIRMED; pending requests have no room hold yet.",
+              "next_action": "WAIT_FOR_HOST_QUOTE"
+            }
+          }
+        }
+      },
+      {
+        "browser_session": "SESSION_B_DONG_VAN",
+        "startedDateTime": "2026-12-07T15:52:26.391Z",
+        "request": {
+          "method": "GET",
+          "url": "/api/v1/requests/80917ea0-2a8c-41f0-acb7-5d6854d9d237",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?api=1&corr=corr-02a1-dv-session-b&lang=vi&cluster=dong-van&checkIn=2026-12-18&checkOut=2026-12-20&party=2a&screen=1",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "Accept-Language": "vi",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "sec-ch-ua-mobile": "?0",
+            "X-Guest-Token": "[REDACTED]",
+            "X-Guest-Session-Id": "8d76c962-54ee-48f8-b7c2-e67c56ad1a39",
+            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "postData": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "Transfer-Encoding": "chunked",
+            "Cache-Control": "no-store",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "Keep-Alive": "timeout=5",
+            "Date": "Mon, 07 Dec 2026 15:52:26 GMT",
+            "Content-Type": "application/json; charset=utf-8",
+            "Connection": "keep-alive"
+          },
+          "content": {
+            "request_id": "80917ea0-2a8c-41f0-acb7-5d6854d9d237",
+            "request_code": "REQ-261218-DV2203",
+            "status": "QUOTED",
+            "property_code": "MOCK-DV-02",
+            "property_name_vi": "[GIẢ LẬP] Nhà Đá Bản Cổ Đồng Văn Homestay",
+            "property_name_en": "[MOCK] Ban Co Stone House Homestay Dong Van",
+            "room_type_code": "RM-DV02-FAM",
+            "check_in_date": "2026-12-18",
+            "check_out_date": "2026-12-20",
+            "adults": 2,
+            "children_ages": [
+              7
+            ],
+            "sla_respond_by": "2026-12-08T01:30:00.000Z",
+            "active_quote_id": "42db2767-441f-4fa6-a50e-bc6b396e6658",
+            "arrival_pass_issued": false,
+            "booking_code": null,
+            "quotes": [
+              {
+                "quote_id": "d1406478-d480-4815-bc4e-fd1163ee1d37",
+                "version": 1,
+                "status": "SUPERSEDED",
+                "mandatory_total_vnd": 1800000,
+                "optional_selected_vnd": 0,
+                "pay_at_property_vnd": 1800000,
+                "expires_at": "2026-12-07T16:22:26.381Z"
+              },
+              {
+                "quote_id": "42db2767-441f-4fa6-a50e-bc6b396e6658",
+                "version": 2,
+                "status": "ISSUED",
+                "mandatory_total_vnd": 2050000,
+                "optional_selected_vnd": 0,
+                "pay_at_property_vnd": 2050000,
+                "expires_at": "2026-12-07T16:22:26.388Z"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "browser_session": "SESSION_B_DONG_VAN",
+        "startedDateTime": "2026-12-07T15:52:26.394Z",
+        "request": {
+          "method": "POST",
+          "url": "/api/v1/quotes/d1406478-d480-4815-bc4e-fd1163ee1d37/accept",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?api=1&corr=corr-02a1-dv-session-b&lang=vi&cluster=dong-van&checkIn=2026-12-18&checkOut=2026-12-20&party=2a&screen=1",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "Accept-Language": "vi",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "Idempotency-Key": "a36a9d6f-a50f-4939-89cc-874a089961b7",
+            "sec-ch-ua-mobile": "?0",
+            "X-Guest-Token": "[REDACTED]",
+            "X-Guest-Session-Id": "8d76c962-54ee-48f8-b7c2-e67c56ad1a39",
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "postData": {}
+        },
+        "response": {
+          "status": 409,
+          "statusText": "Conflict",
+          "headers": {
+            "Transfer-Encoding": "chunked",
+            "Cache-Control": "no-store",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "Keep-Alive": "timeout=5",
+            "Date": "Mon, 07 Dec 2026 15:52:26 GMT",
+            "Content-Type": "application/json; charset=utf-8",
+            "Connection": "keep-alive"
+          },
+          "content": {
+            "error": {
+              "code": "QUOTE_SUPERSEDED",
+              "message": "Báo giá cũ đã được thay thế bằng phiên bản báo giá mới hơn. Vui lòng xem chi tiết cập nhật và đồng ý trên báo giá mới nhất.",
+              "message_vi": "Báo giá cũ đã được thay thế bằng phiên bản báo giá mới hơn. Vui lòng xem chi tiết cập nhật và đồng ý trên báo giá mới nhất.",
+              "message_en": "This earlier quote has been superseded by a newer quote version. Please review and accept the latest active quote.",
+              "next_action": "REVIEW_AND_ACCEPT_LATEST_QUOTE",
+              "active_quote_version": 2
+            }
+          }
+        }
+      },
+      {
+        "browser_session": "SESSION_B_DONG_VAN",
+        "startedDateTime": "2026-12-07T15:52:26.404Z",
+        "request": {
+          "method": "POST",
+          "url": "/api/v1/quotes/42db2767-441f-4fa6-a50e-bc6b396e6658/accept",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?api=1&corr=corr-02a1-dv-session-b&lang=vi&cluster=dong-van&checkIn=2026-12-18&checkOut=2026-12-20&party=2a&screen=1",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "Accept-Language": "vi",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "Idempotency-Key": "af753f32-4e85-439b-98e4-c8b6b4d11057",
+            "sec-ch-ua-mobile": "?0",
+            "X-Guest-Token": "[REDACTED]",
+            "X-Guest-Session-Id": "8d76c962-54ee-48f8-b7c2-e67c56ad1a39",
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "postData": {}
+        },
+        "response": {
+          "status": 201,
+          "statusText": "Created",
+          "headers": {
+            "Transfer-Encoding": "chunked",
+            "Cache-Control": "no-store",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "Connection": "keep-alive",
+            "X-Idempotent-Replay": "false",
+            "Keep-Alive": "timeout=5",
+            "Date": "Mon, 07 Dec 2026 15:52:26 GMT",
+            "Content-Type": "application/json; charset=utf-8"
+          },
+          "content": {
+            "booking_id": "7e00f15f-518e-4cba-b95d-8f4a73282c8d",
+            "booking_code": "HGB-261218-DV12",
+            "request_id": "80917ea0-2a8c-41f0-acb7-5d6854d9d237",
+            "request_code": "REQ-261218-DV2203",
+            "status": "CONFIRMED",
+            "arrival_pass_issued": true,
+            "quote_id": "42db2767-441f-4fa6-a50e-bc6b396e6658",
+            "quote_version": 2,
+            "amendment_revision": 0,
+            "check_in_date": "2026-12-18",
+            "check_out_date": "2026-12-20",
+            "mandatory_total_vnd": 2050000,
+            "optional_selected_vnd": 0,
+            "pay_at_property_vnd": 2050000,
+            "arrival_pass_endpoint": "/api/v1/bookings/HGB-261218-DV12/arrival-pass"
+          }
+        }
+      },
+      {
+        "browser_session": "SESSION_B_DONG_VAN",
+        "startedDateTime": "2026-12-07T15:52:26.409Z",
+        "request": {
+          "method": "GET",
+          "url": "/api/v1/bookings/HGB-261218-DV12/arrival-pass",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?api=1&corr=corr-02a1-dv-session-b&lang=vi&cluster=dong-van&checkIn=2026-12-18&checkOut=2026-12-20&party=2a&screen=1",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "Accept-Language": "vi",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "sec-ch-ua-mobile": "?0",
+            "X-Guest-Token": "[REDACTED]",
+            "X-Guest-Session-Id": "8d76c962-54ee-48f8-b7c2-e67c56ad1a39",
+            "Accept": "application/json",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+          },
+          "postData": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "Transfer-Encoding": "chunked",
+            "Cache-Control": "no-store",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "Keep-Alive": "timeout=5",
+            "Date": "Mon, 07 Dec 2026 15:52:26 GMT",
+            "Content-Type": "application/json; charset=utf-8",
+            "Connection": "keep-alive"
+          },
+          "content": {
+            "booking_id": "7e00f15f-518e-4cba-b95d-8f4a73282c8d",
+            "booking_code": "HGB-261218-DV12",
+            "request_code": "REQ-261218-DV2203",
+            "status": "CONFIRMED",
+            "quote_version": 2,
+            "amendment_revision": 0,
+            "version_badge": "Quote v2 · Rev 0",
+            "valid_until_ict": "2026-12-22T12:00:00+07:00",
+            "guest_name": "Khach Homestay Dong Van",
+            "check_in_date": "2026-12-18",
+            "check_out_date": "2026-12-20",
+            "party": {
+              "adults": 2,
+              "children_ages": [
+                7
+              ]
+            },
+            "property": {
+              "code": "MOCK-DV-02",
+              "name_vi": "[GIẢ LẬP] Nhà Đá Bản Cổ Đồng Văn Homestay",
+              "name_en": "[MOCK] Ban Co Stone House Homestay Dong Van",
+              "legal_entity_name": "Hộ kinh doanh Vàng Mí Pó (Mẫu)",
+              "admin_address": "Thôn Bản Cổ (Ngoài lõi Phố cổ 1,4 km), Xã Đồng Văn, Tỉnh Tuyên Quang",
+              "gate_coordinates": {
+                "lat": 23.2804,
+                "lng": 105.3598
+              },
+              "pickup_coordinates": {
+                "lat": 23.2798,
+                "lng": 105.3592
+              },
+              "walking_from_pickup_m": 85,
+              "stone_steps_count": 6,
+              "vehicle_max_class": "VAN_16_SEAT",
+              "late_checkin_cutoff": "23:00",
+              "late_notice_cutoff": "20:30",
+              "has_night_guard": false,
+              "zero_signal_fallback_vi": "Từ Bãi đỗ Đầu Dốc Bản Cổ đi bộ 85m bê tông phẳng theo tường đá trái tới biển gỗ trắng “Nhà Đá Bản Cổ” (đèn vàng cổng phụ bật sẵn cho đơn đã báo trước 20:30). Điểm có điện thoại cố định/Wi-Fi dự phòng: Nhà số 02 Trạm dừng Đầu Dốc (cách bãi đỗ 30m).",
+              "zero_signal_fallback_en": "From Dau Doc Parking Lot walk 85m along the left stone wall to the white wooden sign “Nhà Đá Bản Cổ” (yellow side-gate lamp lit for arrivals notified before 20:30). Landline/Wi-Fi fallback: House No. 02 at Dau Doc Junction (30m from lot).",
+              "contacts": [
+                {
+                  "label": "Chủ cơ sở (Mẫu): Anh Vàng Mí Pó",
+                  "phone": "[REDACTED]"
+                },
+                {
+                  "label": "Người thay thế (Mẫu): Chị Sùng Thị Mỷ",
+                  "phone": "[REDACTED]"
+                }
+              ]
+            },
+            "room_type": {
+              "code": "RM-DV02-FAM",
+              "name_vi": "Phòng Gia Đình Trình Tường Khép Kín",
+              "name_en": "Private Earthen-Wall Family Room"
+            },
+            "rate_plan": {
+              "code": "STD",
+              "name_vi": "Giá tiêu chuẩn Homestay",
+              "name_en": "Standard Homestay Rate"
+            },
+            "payment_summary": {
+              "currency": "VND",
+              "collect_mode": "PROPERTY_COLLECT",
+              "prepaid_vnd": 0,
+              "mandatory_total_vnd": 2050000,
+              "optional_selected_vnd": 0,
+              "pay_at_property_vnd": 2050000,
+              "payee_display_name": "Hộ kinh doanh Vàng Mí Pó (Mẫu)",
+              "pricing_fingerprint": "sha256:1606bb6d5ab41fe882ff585fc6680421d9078708714386cc48f6028bd0c17ffa",
+              "pricing_snapshot": {
+                "nights": 2,
+                "currency": "VND",
+                "prepaid_vnd": 0,
+                "check_in_date": "2026-12-18",
+                "nightly_items": [
+                  {
+                    "stay_date": "2026-12-18",
+                    "amount_vnd": 800000,
+                    "rate_version": 1
+                  },
+                  {
+                    "stay_date": "2026-12-19",
+                    "amount_vnd": 1000000,
+                    "rate_version": 1
+                  }
+                ],
+                "check_out_date": "2026-12-20",
+                "mandatory_fees": [
+                  {
+                    "code": "CHILD_EXTRA_BEDDING",
+                    "label_en": "Extra child mattress age 6–11 (once/stay)",
+                    "label_vi": "Phụ thu chăn/nệm phụ trẻ 6–11 tuổi (1 lần/kỳ)",
+                    "amount_vnd": 100000,
+                    "is_commissionable": true
+                  },
+                  {
+                    "code": "EARLY_CHECKIN_11AM",
+                    "label_en": "Agreed 11:00 early check-in fee",
+                    "label_vi": "Phụ thu nhận phòng sớm từ 11:00 đã thỏa thuận",
+                    "amount_vnd": 150000,
+                    "is_commissionable": true
+                  }
+                ],
+                "optional_addons": [],
+                "physical_unit_code": "DV02-FAM-01",
+                "mandatory_total_vnd": 2050000,
+                "pay_at_property_vnd": 2050000,
+                "optional_selected_vnd": 0,
+                "previous_quote_version": 1,
+                "previous_mandatory_total_vnd": 1800000
+              }
+            }
+          }
+        }
+      },
+      {
+        "browser_session": "SESSION_B_DONG_VAN",
+        "startedDateTime": "2026-12-07T15:52:26.433Z",
+        "request": {
+          "method": "GET",
+          "url": "/api/v1/health",
+          "headers": {
+            "sec-ch-ua-platform": "\"Windows\"",
+            "Referer": "http://127.0.0.1:57407/mobile_screens_vi_en.html?screen=2",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+            "Accept": "application/json",
+            "sec-ch-ua": "\"Chromium\";v=\"158\", \"Not.A/Brand\";v=\"24\", \"Google Chrome\";v=\"158\"",
+            "sec-ch-ua-mobile": "?0"
+          },
+          "postData": null
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "headers": {
+            "Transfer-Encoding": "chunked",
+            "Cache-Control": "no-store",
+            "X-Correlation-Id": "corr-02a1-dv-session-b",
+            "Keep-Alive": "timeout=5",
+            "Date": "Mon, 07 Dec 2026 15:52:26 GMT",
+            "Content-Type": "application/json; charset=utf-8",
+            "Connection": "keep-alive"
+          },
+          "content": {
+            "ok": true,
+            "pg_version": "PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit",
+            "timezone": "Asia/Ho_Chi_Minh"
+          }
+        }
+      }
+    ]
+  }
+}

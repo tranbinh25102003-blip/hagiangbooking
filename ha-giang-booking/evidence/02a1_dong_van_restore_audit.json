@@ -1,0 +1,281 @@
+{
+  "target_db_name": "hgb_restore_verify",
+  "backup_sha256": "fc1bdd71d678b848c229b5a45762c7b1566c2dc82bf2ca64e46bcdda8fd87d34",
+  "applied_migrations_on_restore": [
+    "001_schema.sql",
+    "002_triggers_and_indexes.sql",
+    "003_ops_cases_cost_bearer_len.sql",
+    "004_reconciliation_period_recognition.sql"
+  ],
+  "source_snapshot": {
+    "counts": {
+      "bookings": 11,
+      "booking_requests": 14,
+      "quotes": 15,
+      "booking_events": 25,
+      "outbox_messages": 13
+    },
+    "inventory_ledger": {
+      "allocated_sum": 155,
+      "held_sum": 0,
+      "confirmed_sum": 36
+    },
+    "ha_giang_allocation_ledger": {
+      "allocated_sum": 155,
+      "held_sum": 0,
+      "confirmed_sum": 36
+    },
+    "dong_van_allocation_ledger": {
+      "allocated_sum": 0,
+      "held_sum": 0,
+      "confirmed_sum": 0
+    },
+    "manual_unit_ledger": {
+      "held_count": 3,
+      "confirmed_count": 2,
+      "released_count": 2
+    },
+    "manual_unit_commitments_rows": [
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-18",
+        "state": "CONFIRMED",
+        "hold_id": "b382887e-9a06-48ec-b3b8-63e7b09172e2",
+        "booking_id": "090932c6-42ff-4910-9b66-646f72a211a5",
+        "booking_code": "HGB-261218-DV12",
+        "hold_status": "CONSUMED",
+        "hold_expires_at_ict": "2026-12-07T23:20:01.080+07:00"
+      },
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-19",
+        "state": "CONFIRMED",
+        "hold_id": "b382887e-9a06-48ec-b3b8-63e7b09172e2",
+        "booking_id": "090932c6-42ff-4910-9b66-646f72a211a5",
+        "booking_code": "HGB-261218-DV12",
+        "hold_status": "CONSUMED",
+        "hold_expires_at_ict": "2026-12-07T23:20:01.080+07:00"
+      },
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-20",
+        "state": "RELEASED",
+        "hold_id": "39b8d956-f2dc-4ddd-a8d8-c6c8c88d8145",
+        "booking_id": null,
+        "booking_code": null,
+        "hold_status": "RELEASED_CANCELLED",
+        "hold_expires_at_ict": "2026-12-07T23:20:01.095+07:00"
+      },
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-21",
+        "state": "RELEASED",
+        "hold_id": "39b8d956-f2dc-4ddd-a8d8-c6c8c88d8145",
+        "booking_id": null,
+        "booking_code": null,
+        "hold_status": "RELEASED_CANCELLED",
+        "hold_expires_at_ict": "2026-12-07T23:20:01.095+07:00"
+      },
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-22",
+        "state": "HELD",
+        "hold_id": "a4615eae-9b49-440f-a4cf-7dc28a1fc067",
+        "booking_id": null,
+        "booking_code": null,
+        "hold_status": "ACTIVE",
+        "hold_expires_at_ict": "2026-12-07T23:20:01.109+07:00"
+      },
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-23",
+        "state": "HELD",
+        "hold_id": "a4615eae-9b49-440f-a4cf-7dc28a1fc067",
+        "booking_id": null,
+        "booking_code": null,
+        "hold_status": "ACTIVE",
+        "hold_expires_at_ict": "2026-12-07T23:20:01.109+07:00"
+      },
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-24",
+        "state": "HELD",
+        "hold_id": "2981b28e-bbfe-4c42-bd89-4883c9a04f1c",
+        "booking_id": null,
+        "booking_code": null,
+        "hold_status": "ACTIVE",
+        "hold_expires_at_ict": "2026-12-07T22:50:03.320+07:00"
+      }
+    ],
+    "reconciliation": {
+      "statements_count": 4,
+      "accrued_sum_vnd": 1204800,
+      "collected_sum_vnd": 400000,
+      "outstanding_sum_vnd": 804800
+    },
+    "receivable_ledger": {
+      "ar_invoiced_vnd": 1204800,
+      "ar_collected_vnd": 400000,
+      "ar_outstanding_vnd": 804800
+    },
+    "non_sink_outbox_rows": 0
+  },
+  "restored_snapshot": {
+    "counts": {
+      "bookings": 11,
+      "booking_requests": 14,
+      "quotes": 15,
+      "booking_events": 25,
+      "outbox_messages": 13
+    },
+    "inventory_ledger": {
+      "allocated_sum": 155,
+      "held_sum": 0,
+      "confirmed_sum": 36
+    },
+    "ha_giang_allocation_ledger": {
+      "allocated_sum": 155,
+      "held_sum": 0,
+      "confirmed_sum": 36
+    },
+    "dong_van_allocation_ledger": {
+      "allocated_sum": 0,
+      "held_sum": 0,
+      "confirmed_sum": 0
+    },
+    "manual_unit_ledger": {
+      "held_count": 3,
+      "confirmed_count": 2,
+      "released_count": 2
+    },
+    "manual_unit_commitments_rows": [
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-18",
+        "state": "CONFIRMED",
+        "hold_id": "b382887e-9a06-48ec-b3b8-63e7b09172e2",
+        "booking_id": "090932c6-42ff-4910-9b66-646f72a211a5",
+        "booking_code": "HGB-261218-DV12",
+        "hold_status": "CONSUMED",
+        "hold_expires_at_ict": "2026-12-07T23:20:01.080+07:00"
+      },
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-19",
+        "state": "CONFIRMED",
+        "hold_id": "b382887e-9a06-48ec-b3b8-63e7b09172e2",
+        "booking_id": "090932c6-42ff-4910-9b66-646f72a211a5",
+        "booking_code": "HGB-261218-DV12",
+        "hold_status": "CONSUMED",
+        "hold_expires_at_ict": "2026-12-07T23:20:01.080+07:00"
+      },
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-20",
+        "state": "RELEASED",
+        "hold_id": "39b8d956-f2dc-4ddd-a8d8-c6c8c88d8145",
+        "booking_id": null,
+        "booking_code": null,
+        "hold_status": "RELEASED_CANCELLED",
+        "hold_expires_at_ict": "2026-12-07T23:20:01.095+07:00"
+      },
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-21",
+        "state": "RELEASED",
+        "hold_id": "39b8d956-f2dc-4ddd-a8d8-c6c8c88d8145",
+        "booking_id": null,
+        "booking_code": null,
+        "hold_status": "RELEASED_CANCELLED",
+        "hold_expires_at_ict": "2026-12-07T23:20:01.095+07:00"
+      },
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-22",
+        "state": "HELD",
+        "hold_id": "a4615eae-9b49-440f-a4cf-7dc28a1fc067",
+        "booking_id": null,
+        "booking_code": null,
+        "hold_status": "ACTIVE",
+        "hold_expires_at_ict": "2026-12-07T23:20:01.109+07:00"
+      },
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-23",
+        "state": "HELD",
+        "hold_id": "a4615eae-9b49-440f-a4cf-7dc28a1fc067",
+        "booking_id": null,
+        "booking_code": null,
+        "hold_status": "ACTIVE",
+        "hold_expires_at_ict": "2026-12-07T23:20:01.109+07:00"
+      },
+      {
+        "property_code": "MOCK-DV-02",
+        "unit_code": "DV02-FAM-01",
+        "stay_date": "2026-12-24",
+        "state": "HELD",
+        "hold_id": "2981b28e-bbfe-4c42-bd89-4883c9a04f1c",
+        "booking_id": null,
+        "booking_code": null,
+        "hold_status": "ACTIVE",
+        "hold_expires_at_ict": "2026-12-07T22:50:03.320+07:00"
+      }
+    ],
+    "reconciliation": {
+      "statements_count": 4,
+      "accrued_sum_vnd": 1204800,
+      "collected_sum_vnd": 400000,
+      "outstanding_sum_vnd": 804800
+    },
+    "receivable_ledger": {
+      "ar_invoiced_vnd": 1204800,
+      "ar_collected_vnd": 400000,
+      "ar_outstanding_vnd": 804800
+    },
+    "non_sink_outbox_rows": 0
+  },
+  "manual_ledger_diff_row_count": 0,
+  "manual_ledger_diff_rows": [],
+  "sink_lock_constraint_enforced": true,
+  "booking_events_immutability_enforced": true,
+  "parity_passed": true,
+  "post_restore_behavioral_verification": {
+    "confirmed_night_overlap_blocked_409": {
+      "status": 409,
+      "error_code": "HOLD_CONFLICT"
+    },
+    "released_night_rehold_201": {
+      "status": 201,
+      "hold_id": "efe4db72-6a4a-4abb-9e44-9b9f2b227a99"
+    },
+    "active_hold_accepted_201": {
+      "status": 201,
+      "booking_code": "HGB-261222-DV736F"
+    },
+    "active_hold_expired_once_410": {
+      "status": 410,
+      "error_code": "QUOTE_EXPIRED",
+      "sweeper_followup_released": 0,
+      "single_release_event_count": 1
+    },
+    "post_actions_dong_van_allocation_counters": {
+      "allocated_sum": 0,
+      "held_sum": 0,
+      "confirmed_sum": 0
+    },
+    "post_actions_non_sink_outbox_rows": 0
+  }
+}

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hà Giang Booking — Cổng Chủ Nhà Đồng Văn & Quản Trị Demo [DỮ LIỆU GIẢ]</title>
+  <link rel="stylesheet" href="./tokens.css" />
+</head>
+<body>
+  <a href="#host-main" id="skip-link" class="skip-link">Chuyển đến bảng điều khiển chủ nhà</a>
+
+  <header class="sticky-topbar">
+    <div class="container-wide" style="padding-top:10px;padding-bottom:10px;">
+      <div class="row-between">
+        <div class="row-wrap" style="min-width:0;">
+          <span style="width:36px;height:36px;border-radius:10px;background:var(--color-accent);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:0.85rem;">DV</span>
+          <div style="min-width:0;">
+            <strong id="hdr-title" style="display:block;font-size:0.95rem;line-height:1.25;">Cổng Chủ Nhà Đồng Văn (Phiên Riêng)</strong>
+            <span id="hdr-sub" class="text-xs muted">MOCK-DV-02 · PostgreSQL 16 · Asia/Ho_Chi_Minh</span>
+          </div>
+        </div>
+
+        <div class="row-wrap">
+          <a href="./mobile_screens_vi_en.html" target="_blank" rel="noopener" id="lnk-open-guest" class="btn btn-outline text-xs">Mở Phiên Khách (Tab riêng) ↗</a>
+          <div role="group" aria-label="Language" class="seg-group">
+            <button id="btn-host-vi" type="button" class="seg-btn" aria-pressed="true" onclick="setHostLang('vi')">VI</button>
+            <button id="btn-host-en" type="button" class="seg-btn" aria-pressed="false" onclick="setHostLang('en')">EN</button>
+          </div>
+          <button id="btn-host-theme" type="button" class="btn btn-secondary text-xs" onclick="toggleHostTheme()">Tối</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="host-main" class="container-wide stack-md" style="padding-top:18px;padding-bottom:48px;">
+    <!-- Demo Sandbox Notice & Business Clock -->
+    <div role="note" class="alert-box alert-warning text-xs stack-xs">
+      <div class="row-between">
+        <strong id="demo-banner-tag">[DỮ LIỆU GIẢ / DEMO SANDBOX · TẮT THANH TOÁN & EMAIL THẬT]</strong>
+        <span id="demo-clock-badge" class="badge badge-info mono">Đồng hồ Demo: 18/12/2026 14:45 ICT</span>
+      </div>
+      <p id="demo-banner-desc">Phiên thử nghiệm dành riêng cho vai trò Chủ nhà Đồng Văn (MOCK-DV-02) phát hành Báo giá v1 / v2 trực tiếp vào PostgreSQL 16. Thông tin đăng nhập lưu cô lập trong sessionStorage của tab này để không đè lên phiên Khách.</p>
+    </div>
+
+    <div id="host-alert-mount"></div>
+
+    <!-- SECTION A: HOST LOGIN CARD (Shown when not signed in) -->
+    <section id="host-login-section" class="surface-card stack-md" style="max-width:520px;">
+      <div class="stack-xs">
+        <span class="badge badge-manual" id="login-badge">ĐĂNG NHẬP PHIÊN CHỦ NHÀ THỬ NGHIỆM</span>
+        <h1 id="login-heading" class="text-lg font-bold">Đăng nhập Sổ Giữ Phòng Homestay Đồng Văn</h1>
+        <p id="login-desc" class="text-xs muted">Dùng tài khoản chủ nhà thử được gửi qua kênh riêng (mặc định tài khoản <code>dv_owner</code>) để tiếp nhận yêu cầu <code>REQ-*</code> và phát hành báo giá.</p>
+      </div>
+
+      <form id="host-login-form" onsubmit="onHostLoginSubmit(event)" class="stack-sm">
+        <div>
+          <label for="host-username" id="lbl-host-user" class="field-label">Tài khoản Chủ nhà Demo</label>
+          <input id="host-username" type="text" class="field-input mono" value="dv_owner" autocomplete="username" required />
+        </div>
+        <div>
+          <label for="host-pin" id="lbl-host-pin" class="field-label">Mã PIN Chủ nhà Demo</label>
+          <input id="host-pin" type="password" class="field-input mono" placeholder="Nhập Mã PIN Chủ nhà..." autocomplete="current-password" required />
+        </div>
+        <button id="btn-host-login" type="submit" class="btn btn-primary btn-full">Đăng nhập Cổng Chủ nhà →</button>
+      </form>
+    </section>
+
+    <!-- SECTION B: AUTHENTICATED PARTNER WORKSPACE -->
+    <section id="host-workspace-section" class="stack-lg hidden">
+      <div class="surface-card row-between">
+        <div class="stack-xs">
+          <div class="row-wrap">
+            <span class="badge badge-instant" id="auth-role-pill">ĐÃ XÁC THỰC RBAC</span>
+            <span id="auth-prop-code" class="mono text-xs font-bold">MOCK-DV-02</span>
+          </div>
+          <div id="auth-prop-title" class="font-bold text-base"></div>
+          <div id="auth-user-label" class="text-xs muted"></div>
+        </div>
+        <div class="row-wrap">
+          <button id="btn-refresh-dashboard" type="button" class="btn btn-secondary text-xs" onclick="loadDashboard(true)">Làm mới từ PostgreSQL 16</button>
+          <button id="btn-host-logout" type="button" class="btn btn-secondary text-xs" onclick="logoutHost()">Đăng xuất phiên chủ nhà</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="align-items:start;">
+        <!-- LEFT COLUMN: INCOMING GUEST REQUESTS -->
+        <div class="surface-card stack-md">
+          <div class="row-between">
+            <h2 id="reqs-heading" class="text-base font-bold">1. Danh sách Yêu cầu từ Khách (REQ-*)</h2>
+            <span id="reqs-count-badge" class="badge badge-info mono">0</span>
+          </div>
+          <p id="reqs-hint" class="text-xs muted">Tự động cập nhật mỗi 4 giây. Bấm chọn một mã <code>REQ-*</code> đang chờ để khoanh căn vật lý và phát hành Báo giá.</p>
+          <div id="requests-list-mount" class="stack-sm"></div>
+        </div>
+
+        <!-- RIGHT COLUMN: ISSUE QUOTE v1 / v2 FORM -->
+        <div class="surface-card stack-md" style="border:2px solid var(--color-primary);">
+          <div class="stack-xs">
+            <span class="badge badge-manual" id="issue-kicker">THAO TÁC CHỦ NHÀ · KHOANH SỔ & PHÁT HÀNH BÁO GIÁ</span>
+            <h2 id="issue-heading" class="text-base font-bold">2. Chọn Căn Vật Lý & Phát Hành Quote v1 / Quote v2</h2>
+          </div>
+
+          <div id="selected-req-summary" class="surface-muted text-xs stack-xs"></div>
+
+          <div id="quote-controls-wrap" class="stack-sm">
+            <div>
+              <label for="quote-unit" id="lbl-unit" class="field-label text-xs">Căn phòng vật lý giữ sổ (allocated_units = 0)</label>
+              <select id="quote-unit" class="field-select mono text-sm"></select>
+            </div>
+
+            <div class="grid-dates">
+              <div>
+                <label for="quote-adults" id="lbl-q-adults" class="field-label text-xs">Số người lớn</label>
+                <select id="quote-adults" class="field-select text-sm">
+                  <option value="1">1 người lớn</option>
+                  <option value="2" selected>2 người lớn (Chuẩn)</option>
+                  <option value="3">3 người lớn (Thử chặn vượt trần 422)</option>
+                </select>
+              </div>
+              <div>
+                <label for="quote-children" id="lbl-q-children" class="field-label text-xs">Trẻ em đi cùng</label>
+                <select id="quote-children" class="field-select text-sm">
+                  <option value="">Không có trẻ em (0 ₫)</option>
+                  <option value="7">1 trẻ 7 tuổi (+100.000 ₫ nệm phụ)</option>
+                  <option value="4">1 trẻ 4 tuổi (Miễn phí ngủ chung)</option>
+                  <option value="7,9">2 trẻ 7t & 9t (Thử chặn vượt trần 422)</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="check-row surface-muted" for="quote-early-11" style="padding:8px 10px;border-radius:8px;">
+              <input id="quote-early-11" type="checkbox" />
+              <span id="lbl-early-11" class="text-xs font-semibold">Thỏa thuận nhận phòng sớm từ 11:00 (+150.000 ₫ · EARLY_CHECKIN_11AM)</span>
+            </label>
+
+            <div>
+              <label for="quote-ttl" id="lbl-q-ttl" class="field-label text-xs">Thời hạn giữ căn chờ khách xác nhận</label>
+              <select id="quote-ttl" class="field-select mono text-xs">
+                <option value="1800" selected>30 phút (1800 giây — Chuẩn ca trực)</option>
+                <option value="3600">60 phút (3600 giây)</option>
+              </select>
+            </div>
+
+            <!-- Fast One-Click Acceptance Scenario Buttons + Custom Button -->
+            <div class="divider-top stack-xs" style="padding-top:10px;">
+              <div id="quick-actions-label" class="text-xs font-bold muted">Thao tác chuẩn kịch bản nghiệm thu Đồng Văn (gọi API thật vào PostgreSQL 16):</div>
+              <button id="btn-issue-q1-preset" type="button" class="btn btn-outline btn-full mono text-xs" onclick="issueQuotePreset(1)">
+                Phát hành Quote v1 · 1.800.000 ₫ (2 NL · Căn DV02-FAM-01)
+              </button>
+              <button id="btn-issue-q2-preset" type="button" class="btn btn-primary btn-full mono text-xs" onclick="issueQuotePreset(2)">
+                Phát hành lại Quote v2 · 2.050.000 ₫ (+Trẻ 7t +Nhận sớm 11:00)
+              </button>
+              <button id="btn-issue-custom-quote" type="button" class="btn btn-secondary btn-full text-xs" onclick="submitQuoteFromForm()">
+                Phát hành Báo giá theo cấu hình tùy chọn ở trên
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE LEDGER & SANDBOX OUTBOX MONITOR -->
+      <div class="grid-2" style="align-items:start;">
+        <div class="surface-card stack-sm">
+          <h3 id="ledger-heading" class="text-sm font-bold">3. Sổ Cam Kết Căn Vật Lý Đồng Văn (manual_unit_commitments)</h3>
+          <div id="commitments-mount" class="stack-xs text-xs"></div>
+        </div>
+
+        <div class="surface-card stack-sm">
+          <h3 id="outbox-heading" class="text-sm font-bold">4. Tồn Khách Sạn Hà Giang & Hộp Thư Khóa @sandbox.local</h3>
+          <div id="hg-stock-mount" class="stack-xs text-xs"></div>
+          <div id="outbox-mount" class="stack-xs text-xs divider-top" style="padding-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C: DEMO ADMIN SCENARIO RESET (Strictly Separate Admin Credential) -->
+    <details id="admin-reset-drawer" class="surface-card">
+      <summary id="admin-summary" class="text-sm font-bold" style="cursor:pointer;min-height:32px;">
+        [Quản trị viên Demo] Công cụ Khôi phục / Đặt lại Kịch bản Dữ liệu Thử (MOCK-HG-01 & MOCK-DV-02)
+      </summary>
+      <div class="stack-sm" style="margin-top:12px;max-width:560px;">
+        <p id="admin-desc" class="text-xs muted">
+          Chỉ dành cho Quản trị viên Demo và chỉ tác động đến dữ liệu giả lập trong DB sandbox (đặt lại Khách sạn Hà Giang về đúng 1 căn phân bổ cuối đêm 18/12/2026 và giải phóng sổ căn DV02-FAM-01 tại Đồng Văn để lặp lại các ca thử).
+        </p>
+        <div class="grid-dates" style="align-items:end;">
+          <div>
+            <label for="admin-reset-pin" id="lbl-admin-pin" class="field-label text-xs">Mã PIN Quản trị Demo</label>
+            <input id="admin-reset-pin" type="password" class="field-input mono text-sm" placeholder="Nhập Mã PIN Quản trị..." />
+          </div>
+          <button id="btn-admin-reset" type="button" class="btn btn-secondary text-xs" onclick="runAdminDemoReset()">
+            Đặt lại dữ liệu thử về trạng thái đầu
+          </button>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    var HOST_SESS_KEY = 'hgb_demo_host_session_v1';
+    var HOST_CORR_KEY = 'hgb_demo_host_corr_v1';
+    var SIM_CLOCK_ICT = '2026-12-18T14:45';
+
+    var hostLang = 'vi';
+    var hostTheme = 'light';
+    var selectedRequestId = null;
+    var lastDashboard = null;
+    var pollTimer = null;
+
+    var H_COPY = {
+      vi: {
+        hdrTitle: 'Cổng Chủ Nhà Đồng Văn (Phiên Riêng)',
+        openGuest: 'Mở Phiên Khách (Tab riêng) ↗',
+        themeDark: 'Tối',
+        themeLight: 'Sáng',
+        bannerTag: '[DỮ LIỆU GIẢ / DEMO SANDBOX · TẮT THANH TOÁN & EMAIL THẬT]',
+        clockBadge: 'Đồng hồ Demo: 18/12/2026 14:45 ICT',
+        bannerDesc: 'Phiên thử nghiệm dành riêng cho vai trò Chủ nhà Đồng Văn (MOCK-DV-02) phát hành Báo giá v1 / v2 trực tiếp vào PostgreSQL 16. Phiên đăng nhập lưu cô lập trong sessionStorage của tab này để tách biệt hoàn toàn với phiên Khách.',
+        loginBadge: 'ĐĂNG NHẬP PHIÊN CHỦ NHÀ THỬ NGHIỆM',
+        loginHeading: 'Đăng nhập Sổ Giữ Phòng Homestay Đồng Văn',
+        loginDesc: 'Nhập tài khoản chủ nhà thử (mặc định dv_owner) và Mã PIN Chủ nhà để tiếp nhận yêu cầu REQ-* từ PostgreSQL 16.',
+        lblUser: 'Tài khoản Chủ nhà Demo',
+        lblPin: 'Mã PIN Chủ nhà Demo',
+        btnLogin: 'Đăng nhập Cổng Chủ nhà →',
+        refreshBtn: 'Làm mới từ PostgreSQL 16',
+        logoutBtn: 'Đăng xuất phiên chủ nhà',
+        reqsHeading: '1. Danh sách Yêu cầu từ Khách (REQ-*)',
+        reqsHint: 'Tự động đồng bộ mỗi 4 giây từ PostgreSQL 16. Bấm chọn mã REQ-* để khoanh căn vật lý và phát hành Báo giá.',
+        noReqs: 'Chưa có yêu cầu REQ-* nào từ khách. Hãy mở Phiên Khách, chọn Cụm Đồng Văn (18–20/12/2026) và bấm “Gửi yêu cầu đặt phòng”.',
+        issueKicker: 'THAO TÁC CHỦ NHÀ · KHOANH SỔ & PHÁT HÀNH BÁO GIÁ',
+        issueHeading: '2. Chọn Căn Vật Lý & Phát Hành Quote v1 / Quote v2',
+        noSelectedReq: 'Chưa chọn yêu cầu REQ-* nào. Khi khách gửi yêu cầu ở phiên bên kia, mã REQ-* sẽ hiện ngay ở cột trái.',
+        quickLabel: 'Thao tác chuẩn kịch bản nghiệm thu Đồng Văn (gọi API thật vào PostgreSQL 16):',
+        btnQ1: 'Phát hành Quote v1 · 1.800.000 ₫ (2 NL · Căn DV02-FAM-01)',
+        btnQ2: 'Phát hành lại Quote v2 · 2.050.000 ₫ (+Trẻ 7t +Nhận sớm 11:00)',
+        btnCustom: 'Phát hành Báo giá theo cấu hình tùy chọn ở trên',
+        ledgerHeading: '3. Sổ Cam Kết Căn Vật Lý Đồng Văn (manual_unit_commitments)',
+        outboxHeading: '4. Tồn Khách Sạn Hà Giang & Hộp Thư Khóa @sandbox.local',
+        adminSummary: '[Quản trị viên Demo] Công cụ Khôi phục / Đặt lại Kịch bản Dữ liệu Thử (MOCK-HG-01 & MOCK-DV-02)',
+        btnReset: 'Đặt lại dữ liệu thử về trạng thái đầu'
+      },
+      en: {
+        hdrTitle: 'Dong Van Host Portal (Isolated Session)',
+        openGuest: 'Open Guest Session (New Tab) ↗',
+        themeDark: 'Dark',
+        themeLight: 'Light',
+        bannerTag: '[MOCK DATA / DEMO SANDBOX · REAL PAYMENTS & EMAILS OFF]',
+        clockBadge: 'Demo Clock: 18 Dec 2026 14:45 ICT',
+        bannerDesc: 'Isolated browser session for the Dong Van Homestay Host (MOCK-DV-02) to issue Quote v1 / Quote v2 live against PostgreSQL 16. Credentials stay isolated in this tab’s sessionStorage.',
+        loginBadge: 'DEMO HOST SESSION SIGN-IN',
+        loginHeading: 'Sign in to Dong Van Homestay Room Ledger',
+        loginDesc: 'Enter the demo host username (default dv_owner) and Demo Host PIN to inspect incoming REQ-* inquiries and issue quotes.',
+        lblUser: 'Demo Host Username',
+        lblPin: 'Demo Host PIN',
+        btnLogin: 'Sign in to Host Portal →',
+        refreshBtn: 'Refresh from PostgreSQL 16',
+        logoutBtn: 'Sign out host session',
+        reqsHeading: '1. Incoming Guest Inquiries (REQ-*)',
+        reqsHint: 'Auto-refreshes every 4s from PostgreSQL 16. Select an active REQ-* inquiry to lock a physical unit and issue a Quote.',
+        noReqs: 'No REQ-* inquiries yet. In your separate Guest Session, select Dong Van (18–20 Dec 2026) and click “Request to book”.',
+        issueKicker: 'HOST ACTION · PHYSICAL UNIT HOLD & QUOTE ISSUANCE',
+        issueHeading: '2. Select Physical Unit & Issue Quote v1 / Quote v2',
+        noSelectedReq: 'No REQ-* selected yet. Incoming guest requests appear automatically in the left column.',
+        quickLabel: 'Standard Dong Van acceptance actions (live PostgreSQL 16 API calls):',
+        btnQ1: 'Issue Quote v1 · 1,800,000 ₫ (2 Adults · Unit DV02-FAM-01)',
+        btnQ2: 'Re-issue Quote v2 · 2,050,000 ₫ (+Child age 7 +11:00 Early Check-in)',
+        btnCustom: 'Issue Quote with custom form parameters above',
+        ledgerHeading: '3. Dong Van Physical Unit Commitments (manual_unit_commitments)',
+        outboxHeading: '4. Ha Giang Hotel Stock & Locked @sandbox.local Outbox',
+        adminSummary: '[Demo Administrator] Reset Sandbox Test Scenarios (MOCK-HG-01 & MOCK-DV-02)',
+        btnReset: 'Reset sandbox mock data to initial seed'
+      }
+    };
+
+    function makeUuid() {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+        var r = (Math.random() * 16) | 0;
+        var v = c === 'x' ? r : (r & 0x3) | 0x8;
+        return v.toString(16);
+      });
+    }
+
+    function getHostCorrId() {
+      try {
+        var params = new URLSearchParams(location.search || '');
+        var fromUrl = params.get('corr');
+        if (fromUrl && /^[A-Za-z0-9_.:-]{4,80}$/.test(fromUrl)) {
+          sessionStorage.setItem(HOST_CORR_KEY, fromUrl);
+          return fromUrl;
+        }
+        var c = sessionStorage.getItem(HOST_CORR_KEY);
+        if (!c) {
+          c = 'corr-host-' + makeUuid();
+          sessionStorage.setItem(HOST_CORR_KEY, c);
+        }
+        return c;
+      } catch (_) {
+        return 'corr-host-' + makeUuid();
+      }
+    }
+
+    function fmtVnd(n) {
+      var num = Number(n || 0);
+      return hostLang === 'en'
+        ? num.toLocaleString('en-US') + ' ₫'
+        : num.toLocaleString('vi-VN') + ' ₫';
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getHostSession() {
+      try {
+        var raw = sessionStorage.getItem(HOST_SESS_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveHostSession(sess) {
+      try {
+        if (!sess) sessionStorage.removeItem(HOST_SESS_KEY);
+        else sessionStorage.setItem(HOST_SESS_KEY, JSON.stringify(sess));
+      } catch (_) {}
+    }
+
+    function showHostAlert(kind, code, msg) {
+      var mount = document.getElementById('host-alert-mount');
+      if (!kind) {
+        mount.innerHTML = '';
+        return;
+      }
+      mount.innerHTML =
+        '<div id="host-live-alert" role="alert" tabindex="-1" class="alert-box alert-' + kind + ' stack-xs text-xs">' +
+          '<div class="mono font-bold">' + esc(code) + '</div>' +
+          '<div>' + esc(msg) + '</div>' +
+        '</div>';
+    }
+
+    function setHostLang(l) {
+      hostLang = l;
+      document.documentElement.lang = l;
+      document.getElementById('btn-host-vi').setAttribute('aria-pressed', String(l === 'vi'));
+      document.getElementById('btn-host-en').setAttribute('aria-pressed', String(l === 'en'));
+      applyStaticCopy();
+      renderDashboardData();
+    }
+
+    function toggleHostTheme() {
+      hostTheme = hostTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', hostTheme);
+      applyStaticCopy();
+    }
+
+    function applyStaticCopy() {
+      var t = H_COPY[hostLang];
+      document.getElementById('hdr-title').textContent = t.hdrTitle;
+      document.getElementById('lnk-open-guest').textContent = t.openGuest;
+      document.getElementById('btn-host-theme').textContent = hostTheme === 'dark' ? t.themeLight : t.themeDark;
+      document.getElementById('demo-banner-tag').textContent = t.bannerTag;
+      document.getElementById('demo-clock-badge').textContent = t.clockBadge;
+      document.getElementById('demo-banner-desc').textContent = t.bannerDesc;
+      document.getElementById('login-badge').textContent = t.loginBadge;
+      document.getElementById('login-heading').textContent = t.loginHeading;
+      document.getElementById('login-desc').textContent = t.loginDesc;
+      document.getElementById('lbl-host-user').textContent = t.lblUser;
+      document.getElementById('lbl-host-pin').textContent = t.lblPin;
+      document.getElementById('btn-host-login').textContent = t.btnLogin;
+      document.getElementById('btn-refresh-dashboard').textContent = t.refreshBtn;
+      document.getElementById('btn-host-logout').textContent = t.logoutBtn;
+      document.getElementById('reqs-heading').textContent = t.reqsHeading;
+      document.getElementById('reqs-hint').textContent = t.reqsHint;
+      document.getElementById('issue-kicker').textContent = t.issueKicker;
+      document.getElementById('issue-heading').textContent = t.issueHeading;
+      document.getElementById('quick-actions-label').textContent = t.quickLabel;
+      document.getElementById('btn-issue-q1-preset').textContent = t.btnQ1;
+      document.getElementById('btn-issue-q2-preset').textContent = t.btnQ2;
+      document.getElementById('btn-issue-custom-quote').textContent = t.btnCustom;
+      document.getElementById('ledger-heading').textContent = t.ledgerHeading;
+      document.getElementById('outbox-heading').textContent = t.outboxHeading;
+      document.getElementById('admin-summary').textContent = t.adminSummary;
+      document.getElementById('btn-admin-reset').textContent = t.btnReset;
+    }
+
+    async function hostApiFetch(method, url, opts) {
+      var sess = getHostSession();
+      var headers = Object.assign(
+        {
+          'Accept': 'application/json',
+          'Accept-Language': hostLang,
+          'X-Correlation-Id': getHostCorrId(),
+          'X-Test-Clock-Ict': SIM_CLOCK_ICT
+        },
+        (opts && opts.headers) || {}
+      );
+      if (sess && sess.staff_api_key && !headers['X-Api-Key']) {
+        headers['X-Api-Key'] = sess.staff_api_key;
+      }
+      var fOpts = { method: method, headers: headers };
+      if (opts && opts.body !== undefined) {
+        headers['Content-Type'] = 'application/json';
+        fOpts.body = JSON.stringify(opts.body);
+      }
+      var resp = await fetch(url, fOpts);
+      var json = await resp.json();
+      return { ok: resp.ok, status: resp.status, data: json };
+    }
+
+    async function onHostLoginSubmit(ev) {
+      ev.preventDefault();
+      var username = document.getElementById('host-username').value.trim();
+      var pin = document.getElementById('host-pin').value.trim();
+      try {
+        var res = await hostApiFetch('POST', '/api/v1/partner/demo-login', {
+          body: { username: username, pin: pin }
+        });
+        if (!res.ok) {
+          var err = (res.data && res.data.error) || {};
+          showHostAlert('danger', res.status + ' ' + (err.code || 'LOGIN_FAILED'), err.message || 'Đăng nhập thất bại.');
+          return;
+        }
+        saveHostSession(res.data);
+        document.getElementById('host-pin').value = '';
+        showHostAlert('success', 'HOST_SESSION_READY', (hostLang === 'en' ? 'Signed in as ' : 'Đã đăng nhập phiên chủ nhà: ') + res.data.display_name);
+        syncAuthVisibility();
+        await loadDashboard(false);
+      } catch (e) {
+        showHostAlert('danger', 'NETWORK_ERROR', String(e.message || e));
+      }
+    }
+
+    function logoutHost() {
+      saveHostSession(null);
+      lastDashboard = null;
+      selectedRequestId = null;
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+      syncAuthVisibility();
+      showHostAlert(null);
+    }
+
+    function syncAuthVisibility() {
+      var sess = getHostSession();
+      var loginSec = document.getElementById('host-login-section');
+      var workSec = document.getElementById('host-workspace-section');
+      if (sess && sess.staff_api_key) {
+        loginSec.classList.add('hidden');
+        workSec.classList.remove('hidden');
+        if (!pollTimer) {
+          pollTimer = setInterval(function () { loadDashboard(false); }, 4000);
+        }
+      } else {
+        loginSec.classList.remove('hidden');
+        workSec.classList.add('hidden');
+      }
+    }
+
+    async function loadDashboard(showFeedback) {
+      var sess = getHostSession();
+      if (!sess || !sess.staff_api_key) return;
+      try {
+        var res = await hostApiFetch('GET', '/api/v1/partner/dashboard?property_code=' + encodeURIComponent(sess.property_code || 'MOCK-DV-02'));
+        if (!res.ok) {
+          if (res.status === 401) {
+            logoutHost();
+          }
+          return;
+        }
+        lastDashboard = res.data;
+        renderDashboardData();
+        if (showFeedback) {
+          showHostAlert('info', 'SYNCED_POSTGRESQL_16', hostLang === 'en'
+            ? 'Refreshed live inquiries and room commitments from PostgreSQL 16.'
+            : 'Đã đồng bộ danh sách yêu cầu và sổ căn vật lý mới nhất từ PostgreSQL 16.');
+        }
+      } catch (_) {}
+    }
+
+    function selectRequestCard(reqId) {
+      selectedRequestId = reqId;
+      renderDashboardData();
+    }
+
+    function renderDashboardData() {
+      if (!lastDashboard) return;
+      var d = lastDashboard;
+      var isVi = hostLang === 'vi';
+      var t = H_COPY[hostLang];
+
+      document.getElementById('auth-prop-code').textContent = d.property.code;
+      document.getElementById('auth-prop-title').textContent = isVi ? d.property.name_vi : d.property.name_en;
+      document.getElementById('auth-user-label').textContent =
+        d.authenticated_user.display_name + ' · ' + d.property.admin_commune_ward + ', ' + d.property.admin_province;
+
+      // Populate physical unit dropdown
+      var unitSel = document.getElementById('quote-unit');
+      var curUnit = unitSel.value;
+      unitSel.innerHTML = (d.physical_rooms || []).map(function (u) {
+        return '<option value="' + esc(u.unit_code) + '">' +
+          esc(u.unit_code) + ' — ' + esc(isVi ? u.room_name_vi : u.room_name_en) +
+          ' (Max ' + u.max_adults + '+' + u.max_children + ')' +
+        '</option>';
+      }).join('');
+      if (curUnit) unitSel.value = curUnit;
+
+      var reqs = d.requests || [];
+      document.getElementById('reqs-count-badge').textContent = String(reqs.length);
+
+      // Auto-select latest non-accepted request, or first request
+      if (!selectedRequestId || !reqs.some(function (r) { return r.request_id === selectedRequestId; })) {
+        var openReq = reqs.find(function (r) { return r.status !== 'ACCEPTED'; }) || reqs[0] || null;
+        selectedRequestId = openReq ? openReq.request_id : null;
+      }
+
+      var listMount = document.getElementById('requests-list-mount');
+      if (reqs.length === 0) {
+        listMount.innerHTML = '<div class="surface-muted text-xs">' + esc(t.noReqs) + '</div>';
+      } else {
+        listMount.innerHTML = reqs.map(function (r) {
+          var isSelected = r.request_id === selectedRequestId;
+          var badgeCls = r.status === 'ACCEPTED' ? 'badge-instant' : (r.status === 'QUOTED' ? 'badge-info' : 'badge-manual');
+          var quotesHtml = (r.quotes || []).map(function (q) {
+            return '<div class="row-between mono text-xs">' +
+              '<span>Quote v' + q.version + ' (' + esc(q.status) + ')</span>' +
+              '<strong>' + esc(fmtVnd(q.mandatory_total_vnd)) + '</strong>' +
+            '</div>';
+          }).join('');
+          return (
+            '<div class="surface-card stack-xs" style="padding:12px;cursor:pointer;border:' + (isSelected ? '2px solid var(--color-primary)' : '1px solid var(--color-border)') + ';" onclick="selectRequestCard(\'' + esc(r.request_id) + '\')">' +
+              '<div class="row-between">' +
+                '<strong class="mono text-sm">' + esc(r.request_code) + '</strong>' +
+                '<span class="badge ' + badgeCls + '">' + esc(r.status) + '</span>' +
+              '</div>' +
+              '<div class="text-xs mono">' + esc(r.check_in_date) + ' → ' + esc(r.check_out_date) + ' · ' + r.adults + (isVi ? ' NL' : 'A') + (r.children_ages.length ? ' + ' + r.children_ages.length + (isVi ? ' TE(' + r.children_ages.join(',') + 't)' : 'C(' + r.children_ages.join(',') + ')') : '') + '</div>' +
+              (r.booking_code ? '<div class="text-xs font-bold primary-text mono">Confirmed Booking: ' + esc(r.booking_code) + '</div>' : '') +
+              (quotesHtml ? '<div class="surface-muted stack-xs" style="padding:6px 8px;">' + quotesHtml + '</div>' : '') +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      var activeReq = reqs.find(function (r) { return r.request_id === selectedRequestId; }) || null;
+      var sumMount = document.getElementById('selected-req-summary');
+      var controlsWrap = document.getElementById('quote-controls-wrap');
+      if (!activeReq) {
+        sumMount.innerHTML = '<div>' + esc(t.noSelectedReq) + '</div>';
+        controlsWrap.style.opacity = '0.55';
+      } else {
+        controlsWrap.style.opacity = '1';
+        sumMount.innerHTML =
+          '<div class="row-between"><strong>' + (isVi ? 'Đang thao tác trên yêu cầu:' : 'Selected Inquiry:') + '</strong><span class="mono font-bold text-sm">' + esc(activeReq.request_code) + '</span></div>' +
+          '<div class="mono">' + (isVi ? 'Kỳ lưu trú:' : 'Stay:') + ' ' + esc(activeReq.check_in_date) + ' → ' + esc(activeReq.check_out_date) + ' · ' + (isVi ? 'Trạng thái:' : 'Status:') + ' <strong>' + esc(activeReq.status) + '</strong></div>' +
+          (activeReq.booking_code ? '<div class="font-bold primary-text mono">' + (isVi ? 'Khách đã chấp nhận → Mã đơn: ' : 'Guest accepted → Booking: ') + esc(activeReq.booking_code) + '</div>' : '');
+      }
+
+      // Render physical commitments
+      var commMount = document.getElementById('commitments-mount');
+      var comms = d.manual_commitments || [];
+      if (comms.length === 0) {
+        commMount.innerHTML = '<div class="surface-muted">' + (isVi ? 'Căn DV02-FAM-01 hiện trống sổ (0 đêm đang giữ).' : 'Unit DV02-FAM-01 currently has 0 held/confirmed nights.') + '</div>';
+      } else {
+        commMount.innerHTML = comms.map(function (c) {
+          var cls = c.state === 'CONFIRMED' ? 'badge-instant' : (c.state === 'HELD' ? 'badge-manual' : 'badge-info');
+          return '<div class="surface-muted row-between mono" style="padding:6px 8px;">' +
+            '<span>' + esc(c.unit_code) + ' · ' + esc(c.stay_date) + ' (' + esc(c.booking_code || c.request_code) + ')</span>' +
+            '<span class="badge ' + cls + '">' + esc(c.state) + '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      // Render HG allocation snapshot & Sandbox Outbox
+      var hgMount = document.getElementById('hg-stock-mount');
+      hgMount.innerHTML = (d.hg_allocation_snapshot || []).map(function (row) {
+        return '<div class="surface-muted row-between mono" style="padding:6px 8px;">' +
+          '<span>MOCK-HG-01 · ' + esc(row.stay_date) + '</span>' +
+          '<strong>' + (isVi ? 'Còn ' : 'Remaining: ') + row.remaining_units + '/' + row.allocated_units + '</strong>' +
+        '</div>';
+      }).join('');
+
+      var obMount = document.getElementById('outbox-mount');
+      var obs = d.recent_outbox || [];
+      obMount.innerHTML = obs.length === 0
+        ? '<div class="muted">' + (isVi ? 'Chưa có bản ghi outbox mới.' : 'No outbox messages yet.') + '</div>'
+        : obs.slice(0, 5).map(function (m) {
+            return '<div class="row-between mono" style="font-size:11px;">' +
+              '<span>' + esc(m.template_code) + ' → ' + esc(m.recipient_sink_mailbox) + '</span>' +
+              '<span class="badge badge-info">SINK_LOCKED=' + String(m.sandbox_sink_locked) + '</span>' +
+            '</div>';
+          }).join('');
+    }
+
+    async function issueQuotePreset(presetNum) {
+      if (presetNum === 1) {
+        document.getElementById('quote-adults').value = '2';
+        document.getElementById('quote-children').value = '';
+        document.getElementById('quote-early-11').checked = false;
+      } else if (presetNum === 2) {
+        document.getElementById('quote-adults').value = '2';
+        document.getElementById('quote-children').value = '7';
+        document.getElementById('quote-early-11').checked = true;
+      }
+      await submitQuoteFromForm();
+    }
+
+    async function submitQuoteFromForm() {
+      if (!lastDashboard || !selectedRequestId) {
+        showHostAlert('warning', 'NO_REQUEST_SELECTED', hostLang === 'en'
+          ? 'Please wait for or select a guest REQ-* inquiry first.'
+          : 'Vui lòng chọn một mã yêu cầu REQ-* từ khách trước khi phát hành báo giá.');
+        return;
+      }
+      var reqObj = (lastDashboard.requests || []).find(function (r) { return r.request_id === selectedRequestId; });
+      if (!reqObj) return;
+
+      var unitCode = document.getElementById('quote-unit').value || 'DV02-FAM-01';
+      var adults = Number(document.getElementById('quote-adults').value || 2);
+      var childRaw = document.getElementById('quote-children').value;
+      var childrenAges = childRaw ? childRaw.split(',').map(Number) : [];
+      var optInFees = document.getElementById('quote-early-11').checked ? ['EARLY_CHECKIN_11AM'] : [];
+      var ttlSec = Number(document.getElementById('quote-ttl').value || 1800);
+
+      var idemKey = makeUuid();
+      try {
+        var res = await hostApiFetch('POST', '/api/v1/requests/' + encodeURIComponent(reqObj.request_code) + '/quotes', {
+          headers: { 'Idempotency-Key': idemKey },
+          body: {
+            physical_unit_code: unitCode,
+            adults: adults,
+            children_ages: childrenAges,
+            opt_in_fee_codes: optInFees,
+            hold_ttl_seconds: ttlSec,
+            commitment_channel: 'PARTNER_PORTAL'
+          }
+        });
+
+        if (!res.ok) {
+          var err = (res.data && res.data.error) || {};
+          showHostAlert('danger', res.status + ' ' + (err.code || 'QUOTE_REJECTED'), err.message || 'Không thể phát hành báo giá.');
+          return;
+        }
+
+        var qData = res.data;
+        var qVer = qData.version || qData.quote_version || 1;
+        var qUnit = qData.physical_unit_code || unitCode;
+        showHostAlert(
+          'success',
+          '201 QUOTE_V' + qVer + '_ISSUED · ' + reqObj.request_code,
+          (hostLang === 'en'
+            ? 'Issued Quote v' + qVer + ' (' + fmtVnd(qData.mandatory_total_vnd) + ') holding physical unit ' + qUnit + '. Switch to Guest Session to review/accept.'
+            : 'Đã phát hành Báo giá Quote v' + qVer + ' (' + fmtVnd(qData.mandatory_total_vnd) + ') và khoanh giữ căn ' + qUnit + ' trong PostgreSQL 16. Hãy quay sang Phiên Khách để kiểm tra & bấm đồng ý.')
+        );
+        await loadDashboard(false);
+      } catch (e) {
+        showHostAlert('danger', 'NETWORK_ERROR', String(e.message || e));
+      }
+    }
+
+    async function runAdminDemoReset() {
+      var pin = document.getElementById('admin-reset-pin').value.trim();
+      if (!pin) {
+        showHostAlert('warning', 'ADMIN_PIN_REQUIRED', hostLang === 'en'
+          ? 'Please enter the Demo Admin PIN to reset sandbox data.'
+          : 'Vui lòng nhập Mã PIN Quản trị Demo để đặt lại dữ liệu thử.');
+        return;
+      }
+      try {
+        var res = await hostApiFetch('POST', '/api/v1/demo/reset', {
+          headers: { 'X-Demo-Admin-Pin': pin },
+          body: { admin_pin: pin }
+        });
+        if (!res.ok) {
+          var err = (res.data && res.data.error) || {};
+          showHostAlert('danger', res.status + ' ' + (err.code || 'RESET_FORBIDDEN'), err.message || 'Không thể đặt lại dữ liệu.');
+          return;
+        }
+        document.getElementById('admin-reset-pin').value = '';
+        selectedRequestId = null;
+        showHostAlert(
+          'success',
+          'DEMO_SANDBOX_RESET_OK',
+          hostLang === 'en'
+            ? 'Sandbox mock data reset: Ha Giang 18 Dec restored to 1 last room; Dong Van DV02-FAM-01 restored to 0 active holds.'
+            : 'Đã khôi phục dữ liệu thử về trạng thái đầu: Khách sạn Hà Giang đêm 18/12 còn đúng 1 căn cuối; Homestay Đồng Văn DV02-FAM-01 trống sổ (0 giữ chỗ).'
+        );
+        await loadDashboard(false);
+      } catch (e) {
+        showHostAlert('danger', 'NETWORK_ERROR', String(e.message || e));
+      }
+    }
+
+    applyStaticCopy();
+    syncAuthVisibility();
+    if (getHostSession()) {
+      loadDashboard(false);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+{
+  "package": "Hà Giang Booking v3.0 — Package 02A Backend & Two-Connection PostgreSQL 16 Acceptance",
+  "executed_at": "2026-12-07T15:50:05.219Z",
+  "postgresql_version": "PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "total_cases": 12,
+  "passed_cases": 11,
+  "deferred_cases": 1,
+  "failed_cases": 0,
+  "duration_seconds": 12.99,
+  "cases": [
+    {
+      "id": "AT-01",
+      "title": "Giá theo thành phần khách & bất biến VI/EN, múi giờ máy khách (UTC+7, UTC, UTC-8)",
+      "status": "PASS",
+      "duration_ms": 493,
+      "expected_summary": "18-20/12: 2A -> RO 1.800.000 / BB 2.040.000; 2A+1C(7) -> RO 1.900.000 / BB 2.140.000 across VI/EN & 3 TZs",
+      "observed_summary": "2A = 1.80M/2.04M VND; 2A+1C(7) = 1.90M/2.14M VND invariant across VI/EN and UTC+7, UTC, UTC-8",
+      "evidence": {
+        "ro_2a": 1800000,
+        "bb_2a": 2040000,
+        "tz_locale_matrix": [
+          {
+            "tz": "Asia/Ho_Chi_Minh",
+            "lang": "vi",
+            "nights": 2,
+            "ro": 1900000,
+            "bb": 2140000
+          },
+          {
+            "tz": "Asia/Ho_Chi_Minh",
+            "lang": "en",
+            "nights": 2,
+            "ro": 1900000,
+            "bb": 2140000
+          },
+          {
+            "tz": "UTC",
+            "lang": "vi",
+            "nights": 2,
+            "ro": 1900000,
+            "bb": 2140000
+          },
+          {
+            "tz": "UTC",
+            "lang": "en",
+            "nights": 2,
+            "ro": 1900000,
+            "bb": 2140000
+          },
+          {
+            "tz": "America/Los_Angeles",
+            "lang": "vi",
+            "nights": 2,
+            "ro": 1900000,
+            "bb": 2140000
+          },
+          {
+            "tz": "America/Los_Angeles",
+            "lang": "en",
+            "nights": 2,
+            "ro": 1900000,
+            "bb": 2140000
+          }
+        ]
+      }
+    },
+    {
+      "id": "AT-02",
+      "title": "Chặn vượt sức chứa (gồm cả 1+2, 2+2, 3+0), ngày sai/đã qua, ngoài cụm và tách thiếu giá (422) khỏi thiếu tồn (409)",
+      "status": "PASS",
+      "duration_ms": 178,
+      "expected_summary": "Rejects 1+2/2+2/3+0 (422 CAPACITY_EXCEEDED), reversed/past dates (422 INVALID_DATE_RANGE), Pả Vi (422 OUTSIDE_PILOT_CLUSTER), 26/12 (422 PRICE_MISSING), 10/01 (409 INVENTORY_UNAVAILABLE); 0 new bookings",
+      "observed_summary": "All invalid capacities (1+2, 2+2, 3+0), reversed/past dates, Pả Vi, missing-price 26/12 (422), missing-stock 10/01 (409), and stale fingerprint (409) rejected with 0 new bookings",
+      "evidence": {
+        "missing_price_dates": [
+          "2026-12-26"
+        ],
+        "missing_inventory_dates": [
+          "2027-01-10"
+        ],
+        "new_bookings_created": 0
+      }
+    },
+    {
+      "id": "AT-03",
+      "title": "Hai gói RO & BB tranh căn phân bổ cuối cùng: 20 vòng trên 2 kết nối PostgreSQL thật + lỗi giữa giao dịch",
+      "status": "PASS",
+      "duration_ms": 5282,
+      "expected_summary": "20 rounds alternating RO & BB lock winner (10 BB wins, 10 RO wins): 1 CONFIRMED + 1 409 INVENTORY_UNAVAILABLE per round; dates 17/20 & other rooms untouched; mid-tx fault leaves 0 artifacts",
+      "observed_summary": "20/20 two-connection PG16 race rounds passed (10 BB wins, 10 RO wins) with verified pg_stat_activity row-lock waits, adjacent-day isolation, and 100% mid-tx rollback atomicity",
+      "evidence": {
+        "rounds": 20,
+        "bb_wins": 10,
+        "ro_wins": 10,
+        "mid_tx_rollback_verified": true
+      }
+    },
+    {
+      "id": "AT-04",
+      "title": "Hạn thật sau khóa bằng clock_timestamp() trên 2 kết nối, đua với Worker Sweeper, biên </==/> và Quote v2 bảo vệ giữ chỗ",
+      "status": "PASS",
+      "duration_ms": 1273,
+      "expected_summary": "Lock-wait across expiry returns 410 QUOTE_EXPIRED & durably releases once; worker race releases once; < passes, == & > return 410; Quote v1 returns 409 QUOTE_SUPERSEDED while Sweeper protects v2; v2 mints HGB-261218-DV12 (2.050.000 VND)",
+      "observed_summary": "Two-session lock-wait expiry (410), worker race single-release, < / == / > microsecond boundary, Sweeper Quote v2 guard, 409 QUOTE_SUPERSEDED, and HGB-261218-DV12 (2,050,000 VND) verified",
+      "evidence": {
+        "confirmed_dv_code": "HGB-261218-DV12",
+        "confirmed_dv_total_vnd": 2050000,
+        "sweeper_protected_v2": 1
+      }
+    },
+    {
+      "id": "AT-05",
+      "title": "Chống gửi lặp trong giao dịch (đồng thời, đổi Wi-Fi->4G, 2 khách chung IP, kiểm quyền trước replay) & Outbox SMTP lỗi/dừng tiến trình",
+      "status": "PASS",
+      "duration_ms": 287,
+      "expected_summary": "Concurrent duplicate click replays identical booking & decrypted token; Wi-Fi->4G stable; same-IP guests isolated; payload/URL mismatch -> 422; 2nd key -> 409; unauthorized blocked before replay; SMTP crash/retry keeps 1 logical booking/event",
+      "observed_summary": "Concurrent replay, Wi-Fi->4G switch, same-IP guest isolation, pre-replay 401/403 guard, 422 payload mismatch, 409 2nd-key guard, and SMTP outage + crash-before-ack recovery verified",
+      "evidence": {
+        "smtp_sink_stats": {
+          "total_physical_deliveries": 2,
+          "unique_logical_messages": 1,
+          "redelivered_after_unacked_crash_count": 1
+        },
+        "logical_booking_events": 1
+      }
+    },
+    {
+      "id": "AT-06",
+      "title": "Giữ & xác nhận căn vật lý DV02-FAM-01 ở allocated=0, tranh chấp chồng đêm 19/12 trên 2 kết nối và nhả/đặt lại",
+      "status": "PASS",
+      "duration_ms": 391,
+      "expected_summary": "inventory_days remains 0/0/0; 18-20 vs 19-21 overlap race yields 1 winner + 1 409 HOLD_CONFLICT with 0 dangling nights; release replayable & unit re-bookable",
+      "observed_summary": "DV02-FAM-01 overlap race on night 19/12 blocked loser with 409 HOLD_CONFLICT & 0 dangling nights; release replayable; re-book & confirm succeeded with inventory_days = 0/0/0",
+      "evidence": {
+        "dv_inventory_counters": {
+          "a": 0,
+          "h": 0,
+          "c": 0
+        },
+        "rebooked_code": "HGB-261219-DV6164"
+      }
+    },
+    {
+      "id": "AT-07",
+      "title": "Xung đột sửa lịch expected_version, chặn hạ phân bổ dưới cam kết & đổi lịch đơn HGB-261217-HG05 (nhánh lỗi + nhánh thành công + RBAC)",
+      "status": "PASS",
+      "duration_ms": 596,
+      "expected_summary": "Concurrent calendar edit -> 1 200 + 1 409 PRICING_VERSION_CONFLICT; lowering below confirmed -> 409 HOLD_EXCEEDED_ALLOCATION; failed/expired amend keeps HG05 17-19/12 1.6M rev 0; valid amend swaps +19/-17 keeping 18 -> rev 1; Ops cannot accept",
+      "observed_summary": "Calendar expected_version conflict (409), allocation floor guard (409), failed/expired amendment preservation, Ops 403 guard, and atomic +19/-17 night swap to Rev 1 (1,900,000 VND) verified",
+      "evidence": {
+        "post_amendment_inventory": [
+          {
+            "stay_date": "2026-12-17",
+            "held_units": 0,
+            "confirmed_units": 0
+          },
+          {
+            "stay_date": "2026-12-18",
+            "held_units": 0,
+            "confirmed_units": 2
+          },
+          {
+            "stay_date": "2026-12-19",
+            "held_units": 0,
+            "confirmed_units": 2
+          }
+        ],
+        "final_revision": 1
+      }
+    },
+    {
+      "id": "AT-10",
+      "title": "Sổ đối soát PROPERTY_COLLECT theo tuần ISO (2026-W50 & 2026-W51 ICT), biên 23:59:59/00:00:00+07, 1 dòng phí duy nhất & tra cứu Phiếu -> Bảng kê",
+      "status": "PASS",
+      "duration_ms": 323,
+      "expected_summary": "W50 (07-13/12 ICT): No-shows 0/48k/96k, Free cancel 0, FIN-FIX-02 (DV08) 216k/16k, DV99 UNMATCHED_PARTNER_ONLY; W51 (14-20/12 ICT): FIN-FIX-01 (HG02) 228k/28k & HG01 256.8k; ICT midnight boundary splits W50 vs W51; 1 line/booking; re-run AR stable",
+      "observed_summary": "Adjacent ISO weeks 2026-W50 (07-13/12) & 2026-W51 (14-20/12) verified with ICT 23:59:59/00:00:00 boundary split, 1 unique fee line/booking, idempotent AR re-run, and Pass->Statement traces",
+      "evidence": {
+        "hg_w50_accrued_vnd": 324000,
+        "hg_w51_accrued_vnd": 664800,
+        "dv_w50_accrued_vnd": 216000,
+        "dv_w51_accrued_vnd": 0,
+        "duplicate_booking_fee_lines": 0
+      }
+    },
+    {
+      "id": "AT-08",
+      "title": "Phân quyền cô lập 2 đối tác, quét PII/Token trong log & phục hồi sổ tay Đồng Văn đủ 3 trạng thái (CONFIRMED/HELD/RELEASED) kèm gọi API sau restore",
+      "status": "PASS",
+      "duration_ms": 3609,
+      "expected_summary": "Cross-tenant/role -> 403; 0 cleartext leaks in logs; Đồng Văn manual ledger restored with 0 diff rows across CONFIRMED/HELD/RELEASED (allocation 0/0/0) + post-restore API proves conflict, re-hold, confirm & single-expiry",
+      "observed_summary": "Cross-tenant/role 403, 0 log leaks, Đồng Văn 3-state restore parity (CONFIRMED=2, RELEASED=2, HELD=3, diff_rows=0, allocation=0/0/0) & post-restore API (409 overlap, 201 re-hold, 201 confirm, 410 single-expiry) verified",
+      "evidence": {
+        "cleartext_leaks": {
+          "tokenLeaks": 0,
+          "staffKeyLeaks": 0,
+          "emailLeaks": 0,
+          "phoneLeaks": 0
+        },
+        "manual_unit_ledger_restored": {
+          "held_count": 3,
+          "confirmed_count": 2,
+          "released_count": 2
+        },
+        "manual_ledger_diff_row_count": 0,
+        "post_restore_api": {
+          "confirmed_night_overlap_blocked_409": {
+            "status": 409,
+            "error_code": "HOLD_CONFLICT"
+          },
+          "released_night_rehold_201": {
+            "status": 201,
+            "hold_id": "efe4db72-6a4a-4abb-9e44-9b9f2b227a99"
+          },
+          "active_hold_accepted_201": {
+            "status": 201,
+            "booking_code": "HGB-261222-DV736F"
+          },
+          "active_hold_expired_once_410": {
+            "status": 410,
+            "error_code": "QUOTE_EXPIRED",
+            "sweeper_followup_released": 0,
+            "single_release_event_count": 1
+          },
+          "post_actions_dong_van_allocation_counters": {
+            "allocated_sum": 0,
+            "held_sum": 0,
+            "confirmed_sum": 0
+          },
+          "post_actions_non_sink_outbox_rows": 0
+        }
+      }
+    },
+    {
+      "id": "AT-09-API",
+      "title": "Chặn xuất Phiếu đến nơi khi đơn còn ở trạng thái REQ (409) & diễn tập đổi chỗ sự cố có sự đồng ý của khách + trần Trưởng ca 0 ₫",
+      "status": "PASS",
+      "duration_ms": 26,
+      "expected_summary": "REQ-* pass fetch -> 409 PASS_NOT_AVAILABLE_UNTIL_CONFIRMED; relocation without consent -> 422 GUEST_CONSENT_REQUIRED; platform-borne diff > 0 gated to AWAITING_OWNER_CAP_APPROVAL; consented partner-fault -> RESOLVED_RELOCATED",
+      "observed_summary": "Pending REQ blocked from Arrival Pass (409); relocation enforces guest consent (422), Shift Lead 0 VND cap gate (AWAITING_OWNER_CAP_APPROVAL), and consented relocation execution",
+      "evidence": {
+        "req_pass_blocked_code": "PASS_NOT_AVAILABLE_UNTIL_CONFIRMED",
+        "cap_gated_status": "AWAITING_OWNER_CAP_APPROVAL",
+        "executed_status": "RESOLVED_RELOCATED"
+      }
+    },
+    {
+      "id": "AT-11",
+      "title": "Ma trận ca trực tại 06:59, 07:00, 21:14, 21:15, 22:20 ICT (cùng đêm, hôm sau, có/khuyết ca & điều kiện đón đêm hạng phân bổ)",
+      "status": "PASS",
+      "duration_ms": 245,
+      "expected_summary": "06:59 promises 08:30 same day; 07:00/21:14 +45m when staffed, unstaffed blocks same-night; >=21:15 blocks same-night manual (422 OUTSIDE_OPERATING_HOURS); 22:20 on 18/12 for 19/12 promises 08:30 on 19/12; night-reception room open vs non-night room closed",
+      "observed_summary": "All 5 ICT timestamps (06:59, 07:00, 21:14, 21:15, 22:20), staffed/unstaffed shifts, next-day 08:30 promise, and allocated night-reception gating verified",
+      "evidence": {
+        "clock_matrix": [
+          {
+            "clock": "06:59",
+            "check_in": "2026-12-18",
+            "status": 201,
+            "sla": "2026-12-18T08:30:00+07:00"
+          },
+          {
+            "clock": "07:00 (staffed)",
+            "check_in": "2026-12-18",
+            "status": 201,
+            "sla": "2026-12-18T07:45:00+07:00"
+          },
+          {
+            "clock": "21:14",
+            "check_in": "2026-12-18",
+            "status": 201,
+            "sla": "2026-12-18T21:59:00+07:00"
+          },
+          {
+            "clock": "21:15",
+            "check_in": "2026-12-18",
+            "status": 422,
+            "error": "OUTSIDE_OPERATING_HOURS"
+          },
+          {
+            "clock": "22:20",
+            "check_in": "2026-12-19",
+            "status": 201,
+            "sla": "2026-12-19T08:30:00+07:00"
+          }
+        ]
+      }
+    },
+    {
+      "id": "AT-12",
+      "title": "Pha mở rộng (Cổng thanh toán thu cọc, PMS hai chiều & Channel Manager)",
+      "status": "DEFERRED",
+      "duration_ms": 0,
+      "expected_summary": "Recorded as DEFERRED per approved RC2 / Package 02A pilot scope boundary",
+      "observed_summary": "DEFERRED theo đúng phạm vi Gói 02A — Cổng thu cọc, PMS và Channel Manager thuộc đợt nghiệm thu riêng khi Chủ dự án mở rộng sản phẩm",
+      "evidence": {}
+    }
+  ]
+}

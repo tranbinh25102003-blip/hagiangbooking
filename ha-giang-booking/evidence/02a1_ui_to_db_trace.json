@@ -1,0 +1,137 @@
+{
+  "executed_at": "2026-12-07T15:52:28.667Z",
+  "environment_type": "HEADLESS_CHROMIUM_EMULATED_MOBILE_CONNECTED_TO_LIVE_PG16_API (Physical iOS/Android gated separately in Section 6)",
+  "browser_contexts_isolated": true,
+  "checks_passed": 10,
+  "checks": [
+    {
+      "id": "E2E-01-LIVE-API-ATTACHED-A",
+      "pass": true,
+      "detail": "Browser Session A attached to live /api/v1/health"
+    },
+    {
+      "id": "E2E-02-FAULT-BEFORE-COMMIT-UNCONFIRMED",
+      "pass": true,
+      "detail": "Pre-commit API interruption displays CHƯA XÁC NHẬN in UI and creates 0 rows in PostgreSQL"
+    },
+    {
+      "id": "E2E-03-LOST-RESPONSE-AFTER-COMMIT-DETECTED",
+      "pass": true,
+      "detail": "Lost response after server commit leaves client unconfirmed until safe same-key retry"
+    },
+    {
+      "id": "E2E-04-HG-BB-UI-TO-DB-EXACT-MATCH",
+      "pass": true,
+      "detail": "Session A UI -> HTTP -> PG16 matched code=HGB-261218-HG01, 2,140,000 VND, 2 nights, 1x stock deduction, corr=corr-02a1-hg-session-a"
+    },
+    {
+      "id": "E2E-05-LIVE-API-ATTACHED-B",
+      "pass": true,
+      "detail": "Browser Session B (isolated context) attached to live API"
+    },
+    {
+      "id": "E2E-06-DV-REQ-NO-PASS-UI-AND-DB",
+      "pass": true,
+      "detail": "Session B recorded REQ-261218-DV2203 (AWAITING_HOST, 0 bookings, pass hidden in DOM & 409 on API, corr=corr-02a1-dv-session-b)"
+    },
+    {
+      "id": "E2E-07-DV-V1-409-AND-V2-UI-TO-DB-MATCH",
+      "pass": true,
+      "detail": "Session B rejected stale v1 (409) & confirmed v2 -> HGB-261218-DV12 (2,050,000 VND, 2 CONFIRMED physical nights, 0/0/0 allocation, corr=corr-02a1-dv-session-b)"
+    },
+    {
+      "id": "E2E-08-DV-API-PASS-OFFLINE-RELOAD",
+      "pass": true,
+      "detail": "Offline reload served API-created pass HGB-261218-DV12 (2,050,000 VND, corr=corr-02a1-dv-session-b) with zero network"
+    },
+    {
+      "id": "E2E-09-CLEAR-PASS-ON-DEVICE",
+      "pass": true,
+      "detail": "API-backed Arrival Pass cleared cleanly from localStorage, sessionStorage and DOM"
+    },
+    {
+      "id": "E2E-10-ZERO-EXTERNAL-NETWORK",
+      "pass": true,
+      "detail": "External requests=0"
+    }
+  ],
+  "journey_a_ha_giang": {
+    "correlation_id": "corr-02a1-hg-session-a",
+    "returned_booking_code": "HGB-261218-HG01",
+    "db_verified_row": {
+      "id": "1c5750d7-ba99-4f5b-8d4e-e316947670c1",
+      "booking_code": "HGB-261218-HG01",
+      "status": "CONFIRMED",
+      "amendment_revision": 0,
+      "request_code": "REQ-261218-HG21A9",
+      "check_in_date": "2026-12-18",
+      "check_out_date": "2026-12-20",
+      "adults": 2,
+      "children_ages": [
+        7
+      ],
+      "rate_plan_code": "BB",
+      "quote_version": 1,
+      "mandatory_total_vnd": 2140000,
+      "event_correlation_id": "corr-02a1-hg-session-a"
+    },
+    "inventory_before": [
+      {
+        "stay_date": "2026-12-18",
+        "allocated_units": 3,
+        "held_units": 0,
+        "confirmed_units": 2,
+        "version": 8
+      },
+      {
+        "stay_date": "2026-12-19",
+        "allocated_units": 3,
+        "held_units": 0,
+        "confirmed_units": 1,
+        "version": 5
+      }
+    ],
+    "inventory_after": [
+      {
+        "stay_date": "2026-12-18",
+        "allocated_units": 3,
+        "held_units": 0,
+        "confirmed_units": 3,
+        "version": 9
+      },
+      {
+        "stay_date": "2026-12-19",
+        "allocated_units": 3,
+        "held_units": 0,
+        "confirmed_units": 2,
+        "version": 6
+      }
+    ],
+    "fault_before_commit_verified": true,
+    "lost_response_after_commit_replayed": true
+  },
+  "journey_b_dong_van": {
+    "correlation_id": "corr-02a1-dv-session-b",
+    "returned_request_code": "REQ-261218-DV2203",
+    "returned_booking_code": "HGB-261218-DV12",
+    "db_verified_request": {
+      "id": "80917ea0-2a8c-41f0-acb7-5d6854d9d237",
+      "request_code": "REQ-261218-DV2203",
+      "status": "AWAITING_HOST",
+      "booking_cnt": 0,
+      "corr": "corr-02a1-dv-session-b"
+    },
+    "db_verified_booking": {
+      "id": "7e00f15f-518e-4cba-b95d-8f4a73282c8d",
+      "booking_code": "HGB-261218-DV12",
+      "status": "CONFIRMED",
+      "quote_version": 2,
+      "mandatory_total_vnd": 2050000,
+      "confirmed_unit_nights": 2,
+      "alloc_counter_sum": 0,
+      "event_corr": "corr-02a1-dv-session-b"
+    },
+    "offline_reload_verified": true,
+    "device_pass_clear_verified": true
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "ha_giang_statement": {
+    "statement_id": "fb4b3942-3713-45e7-8c8d-5bdedfa31f06",
+    "statement_code": "STMT-MOCK-HG-01-2026-W50",
+    "property_code": "MOCK-HG-01",
+    "period_code": "2026-W50",
+    "version": 3,
+    "status": "PARTIALLY_COLLECTED",
+    "assigned_finance_user": "finance_admin_1",
+    "totals": {
+      "total_gross_vnd": 5240000,
+      "total_excluded_optional_vnd": 0,
+      "total_commissionable_base_vnd": 5240000,
+      "total_commission_accrued_vnd": 628800,
+      "total_collected_vnd": 200000,
+      "total_outstanding_vnd": 428800,
+      "unmatched_count": 0
+    },
+    "lines": [
+      {
+        "line_key": "BKG:HGB-261211-HG03",
+        "booking_id": "3eb6312f-fc74-4b0e-883f-cfdb980d6a8a",
+        "booking_code": "HGB-261211-HG03",
+        "fixture_tag": "FIN-FIX-03A",
+        "match_status": "MATCHED_BOTH_LEDGERS",
+        "stay_outcome": "NO_SHOW_VERIFIED",
+        "gross_stay_vnd": 0,
+        "excluded_optional_vnd": 0,
+        "commissionable_base_vnd": 0,
+        "commission_rate_bps": 1200,
+        "commission_accrued_vnd": 0,
+        "commission_collected_vnd": 0,
+        "commission_outstanding_vnd": 0,
+        "assignee_user_id": "aad78f61-32c3-480c-838d-408460cb33ca",
+        "audit_note": "No-show đã xác minh: kỳ vọng 800000 VND, thực thu 0 VND"
+      },
+      {
+        "line_key": "BKG:HGB-261211-HG04",
+        "booking_id": "dee73234-1f4c-476a-8db3-b775097be5bd",
+        "booking_code": "HGB-261211-HG04",
+        "fixture_tag": "FIN-FIX-03B",
+        "match_status": "MATCHED_BOTH_LEDGERS",
+        "stay_outcome": "NO_SHOW_VERIFIED",
+        "gross_stay_vnd": 400000,
+        "excluded_optional_vnd": 0,
+        "commissionable_base_vnd": 400000,
+        "commission_rate_bps": 1200,
+        "commission_accrued_vnd": 48000,
+        "commission_collected_vnd": 0,
+        "commission_outstanding_vnd": 48000,
+        "assignee_user_id": "aad78f61-32c3-480c-838d-408460cb33ca",
+        "audit_note": "No-show đã xác minh: kỳ vọng 800000 VND, thực thu 400000 VND"
+      },
+      {
+        "line_key": "BKG:HGB-261211-HG06",
+        "booking_id": "b949cd4b-5f9f-457d-8c21-8059fcc8a9de",
+        "booking_code": "HGB-261211-HG06",
+        "fixture_tag": "FIN-FIX-03C",
+        "match_status": "MATCHED_BOTH_LEDGERS",
+        "stay_outcome": "NO_SHOW_VERIFIED",
+        "gross_stay_vnd": 800000,
+        "excluded_optional_vnd": 0,
+        "commissionable_base_vnd": 800000,
+        "commission_rate_bps": 1200,
+        "commission_accrued_vnd": 96000,
+        "commission_collected_vnd": 0,
+        "commission_outstanding_vnd": 96000,
+        "assignee_user_id": "aad78f61-32c3-480c-838d-408460cb33ca",
+        "audit_note": "No-show đã xác minh: kỳ vọng 800000 VND, thực thu 800000 VND"
+      },
+      {
+        "line_key": "BKG:HGB-261212-HG07",
+        "booking_id": "837481ec-34be-4297-88da-3fa41e8488a4",
+        "booking_code": "HGB-261212-HG07",
+        "fixture_tag": "FIN-FIX-04",
+        "match_status": "MATCHED_BOTH_LEDGERS",
+        "stay_outcome": "CANCELLED_BY_GUEST",
+        "gross_stay_vnd": 0,
+        "excluded_optional_vnd": 0,
+        "commissionable_base_vnd": 0,
+        "commission_rate_bps": 1200,
+        "commission_accrued_vnd": 0,
+        "commission_collected_vnd": 0,
+        "commission_outstanding_vnd": 0,
+        "assignee_user_id": "aad78f61-32c3-480c-838d-408460cb33ca",
+        "audit_note": "Hủy đúng hạn miễn phí — hoa hồng 0 VND"
+      },
+      {
+        "line_key": "BKG:HGB-261218-HG01",
+        "booking_id": "d41082bd-2575-4a2d-aff5-a52e6ed31c82",
+        "booking_code": "HGB-261218-HG01",
+        "fixture_tag": null,
+        "match_status": "MATCHED_BOTH_LEDGERS",
+        "stay_outcome": "COMPLETED",
+        "gross_stay_vnd": 2140000,
+        "excluded_optional_vnd": 0,
+        "commissionable_base_vnd": 2140000,
+        "commission_rate_bps": 1200,
+        "commission_accrued_vnd": 256800,
+        "commission_collected_vnd": 0,
+        "commission_outstanding_vnd": 256800,
+        "assignee_user_id": "aad78f61-32c3-480c-838d-408460cb33ca",
+        "audit_note": "Khớp toàn bộ doanh thu phòng & phụ thu bắt buộc"
+      },
+      {
+        "line_key": "BKG:HGB-261218-HG02",
+        "booking_id": "c7b9faa4-a9f3-4b6b-8ab6-ea06450fdd84",
+        "booking_code": "HGB-261218-HG02",
+        "fixture_tag": "FIN-FIX-01",
+        "match_status": "MATCHED_BOTH_LEDGERS",
+        "stay_outcome": "COMPLETED",
+        "gross_stay_vnd": 1900000,
+        "excluded_optional_vnd": 0,
+        "commissionable_base_vnd": 1900000,
+        "commission_rate_bps": 1200,
+        "commission_accrued_vnd": 228000,
+        "commission_collected_vnd": 200000,
+        "commission_outstanding_vnd": 28000,
+        "assignee_user_id": "aad78f61-32c3-480c-838d-408460cb33ca",
+        "audit_note": "Khớp toàn bộ doanh thu phòng & phụ thu bắt buộc"
+      }
+    ]
+  },
+  "dong_van_statement": {
+    "statement_id": "562658d1-3427-47da-ae71-bc7070fba279",
+    "statement_code": "STMT-MOCK-DV-02-2026-W50",
+    "property_code": "MOCK-DV-02",
+    "period_code": "2026-W50",
+    "version": 1,
+    "status": "PARTIALLY_COLLECTED",
+    "assigned_finance_user": "finance_admin_1",
+    "totals": {
+      "total_gross_vnd": 3400000,
+      "total_excluded_optional_vnd": 100000,
+      "total_commissionable_base_vnd": 1800000,
+      "total_commission_accrued_vnd": 216000,
+      "total_collected_vnd": 200000,
+      "total_outstanding_vnd": 16000,
+      "unmatched_count": 1
+    },
+    "lines": [
+      {
+        "line_key": "BKG:HGB-261218-DV08",
+        "booking_id": "3beafd30-0fbc-41ef-81c6-91f07a86d3f4",
+        "booking_code": "HGB-261218-DV08",
+        "fixture_tag": "FIN-FIX-02",
+        "match_status": "MATCHED_BOTH_LEDGERS",
+        "stay_outcome": "COMPLETED",
+        "gross_stay_vnd": 1900000,
+        "excluded_optional_vnd": 100000,
+        "commissionable_base_vnd": 1800000,
+        "commission_rate_bps": 1200,
+        "commission_accrued_vnd": 216000,
+        "commission_collected_vnd": 200000,
+        "commission_outstanding_vnd": 16000,
+        "assignee_user_id": "aad78f61-32c3-480c-838d-408460cb33ca",
+        "audit_note": "Đã loại trừ 100000 VND dịch vụ tùy chọn không tính hoa hồng"
+      },
+      {
+        "line_key": "EXT:PARTNER-ONLY-DV99",
+        "booking_id": null,
+        "booking_code": "PARTNER-ONLY-DV99",
+        "fixture_tag": "FIN-FIX-05",
+        "match_status": "UNMATCHED_PARTNER_ONLY",
+        "stay_outcome": "COMPLETED",
+        "gross_stay_vnd": 1500000,
+        "excluded_optional_vnd": 0,
+        "commissionable_base_vnd": 0,
+        "commission_rate_bps": 1200,
+        "commission_accrued_vnd": 0,
+        "commission_collected_vnd": 0,
+        "commission_outstanding_vnd": 0,
+        "assignee_user_id": "aad78f61-32c3-480c-838d-408460cb33ca",
+        "audit_note": "Chỉ có trên sổ đối tác (PARTNER-ONLY-DV99): treo chờ xác minh nguồn khách"
+      }
+    ]
+  },
+  "single_code_traces": {
+    "HGB_261218_HG01": {
+      "booking_code": "HGB-261218-HG01",
+      "fixture_tag": null,
+      "property_code": "MOCK-HG-01",
+      "room_type_code": "RM-HG01-DLX",
+      "rate_plan_code": "BB",
+      "status": "COMPLETED",
+      "quote_version": 1,
+      "mandatory_total_vnd": 2140000,
+      "pay_at_property_vnd": 2140000,
+      "pricing_fingerprint": "sha256:c60fdf920460182d5a79d915d06e78d0f9b7ba2ce5703be03020139fa6277dac",
+      "pricing_snapshot": {
+        "nights": 2,
+        "currency": "VND",
+        "prepaid_vnd": 0,
+        "check_in_date": "2026-12-18",
+        "nightly_items": [
+          {
+            "stay_date": "2026-12-18",
+            "amount_vnd": 920000,
+            "rate_version": 1
+          },
+          {
+            "stay_date": "2026-12-19",
+            "amount_vnd": 1120000,
+            "rate_version": 1
+          }
+        ],
+        "check_out_date": "2026-12-20",
+        "mandatory_fees": [
+          {
+            "code": "CHILD_EXTRA_BEDDING",
+            "label_en": "Extra child bedding age 6–11 (once/stay)",
+            "label_vi": "Phụ thu chăn/gối trẻ 6–11 tuổi (1 lần/kỳ)",
+            "amount_vnd": 100000,
+            "is_commissionable": true
+          }
+        ],
+        "optional_addons": [],
+        "mandatory_total_vnd": 2140000,
+        "pay_at_property_vnd": 2140000,
+        "optional_selected_vnd": 0
+      },
+      "statement_line": {
+        "id": "03783da0-c8df-4951-93e0-13cbaab4db1e",
+        "statement_id": "fb4b3942-3713-45e7-8c8d-5bdedfa31f06",
+        "line_key": "BKG:HGB-261218-HG01",
+        "booking_id": "d41082bd-2575-4a2d-aff5-a52e6ed31c82",
+        "booking_code": "HGB-261218-HG01",
+        "fixture_tag": null,
+        "match_status": "MATCHED_BOTH_LEDGERS",
+        "stay_outcome": "COMPLETED",
+        "gross_stay_vnd": 2140000,
+        "excluded_optional_vnd": 0,
+        "commissionable_base_vnd": 2140000,
+        "commission_rate_bps": 1200,
+        "commission_accrued_vnd": 256800,
+        "commission_collected_vnd": 0,
+        "commission_outstanding_vnd": 256800,
+        "assignee_user_id": "aad78f61-32c3-480c-838d-408460cb33ca",
+        "audit_note": "Khớp toàn bộ doanh thu phòng & phụ thu bắt buộc",
+        "statement_code": "STMT-MOCK-HG-01-2026-W50",
+        "period_code": "2026-W50"
+      },
+      "pass_to_statement_consistent": true
+    },
+    "HGB_261218_HG02": {
+      "booking_code": "HGB-261218-HG02",
+      "fixture_tag": "FIN-FIX-01",
+      "property_code": "MOCK-HG-01",
+      "room_type_code": "RM-HG01-DLX",
+      "rate_plan_code": "RO",
+      "status": "COMPLETED",
+      "quote_version": 1,
+      "mandatory_total_vnd": 1900000,
+      "pay_at_property_vnd": 1900000,
+      "pricing_fingerprint": "sha256:b3ec48e2e2cafe340cd3cd09d3fc345f7d2191cce34e68708f4bc64feb84cfe5",
+      "pricing_snapshot": {
+        "nightly": [
+          {
+            "stay_date": "2026-12-18",
+            "amount_vnd": 800000
+          },
+          {
+            "stay_date": "2026-12-19",
+            "amount_vnd": 1000000
+          }
+        ],
+        "booking_code": "HGB-261218-HG02",
+        "check_in_date": "2026-12-18",
+        "check_out_date": "2026-12-20",
+        "mandatory_fees": [
+          {
+            "code": "CHILD_EXTRA_BEDDING",
+            "label_en": "Child 7 bedding",
+            "label_vi": "Phụ thu trẻ 7 tuổi",
+            "line_type": "MANDATORY_FEE",
+            "amount_vnd": 100000,
+            "is_commissionable": true
+          }
+        ],
+        "mandatory_total_vnd": 1900000
+      },
+      "statement_line": {
+        "id": "ad99dda8-cd1f-4bac-86dd-f7c10dd71529",
+        "statement_id": "fb4b3942-3713-45e7-8c8d-5bdedfa31f06",
+        "line_key": "BKG:HGB-261218-HG02",
+        "booking_id": "c7b9faa4-a9f3-4b6b-8ab6-ea06450fdd84",
+        "booking_code": "HGB-261218-HG02",
+        "fixture_tag": "FIN-FIX-01",
+        "match_status": "MATCHED_BOTH_LEDGERS",
+        "stay_outcome": "COMPLETED",
+        "gross_stay_vnd": 1900000,
+        "excluded_optional_vnd": 0,
+        "commissionable_base_vnd": 1900000,
+        "commission_rate_bps": 1200,
+        "commission_accrued_vnd": 228000,
+        "commission_collected_vnd": 200000,
+        "commission_outstanding_vnd": 28000,
+        "assignee_user_id": "aad78f61-32c3-480c-838d-408460cb33ca",
+        "audit_note": "Khớp toàn bộ doanh thu phòng & phụ thu bắt buộc",
+        "statement_code": "STMT-MOCK-HG-01-2026-W50",
+        "period_code": "2026-W50"
+      },
+      "pass_to_statement_consistent": true
+    }
+  }
+}

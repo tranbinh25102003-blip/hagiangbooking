@@ -1,0 +1,766 @@
+{
+  "postgresql_version": "PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit",
+  "server_version": "16.16",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "executed_at": "2026-12-07T15:49:52.228Z",
+  "at03_rounds": [
+    {
+      "round": 1,
+      "winner_plan": "BB",
+      "winner_booking_code": "HGB-261218-HG01",
+      "loser_plan": "RO",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:53.099Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "BB",
+        "pg_backend_pid": 12924,
+        "begin_at": "2026-12-07T15:49:53.066Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:53.074Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:53.076Z",
+        "commit_at": "2026-12-07T15:49:53.108Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "RO",
+        "pg_backend_pid": 9508,
+        "begin_at": "2026-12-07T15:49:53.076Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:53.083Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:53.108Z",
+        "rollback_at": "2026-12-07T15:49:53.108Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 2,
+      "winner_plan": "RO",
+      "winner_booking_code": "HGB-261218-HG23A2",
+      "loser_plan": "BB",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:53.348Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "RO",
+        "pg_backend_pid": 24708,
+        "begin_at": "2026-12-07T15:49:53.315Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:53.322Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:53.323Z",
+        "commit_at": "2026-12-07T15:49:53.356Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "BB",
+        "pg_backend_pid": 24348,
+        "begin_at": "2026-12-07T15:49:53.323Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:53.329Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:53.357Z",
+        "rollback_at": "2026-12-07T15:49:53.357Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 3,
+      "winner_plan": "BB",
+      "winner_booking_code": "HGB-261218-HG01",
+      "loser_plan": "RO",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:53.599Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "BB",
+        "pg_backend_pid": 21736,
+        "begin_at": "2026-12-07T15:49:53.563Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:53.569Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:53.570Z",
+        "commit_at": "2026-12-07T15:49:53.607Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "RO",
+        "pg_backend_pid": 13612,
+        "begin_at": "2026-12-07T15:49:53.571Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:53.576Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:53.607Z",
+        "rollback_at": "2026-12-07T15:49:53.607Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 4,
+      "winner_plan": "RO",
+      "winner_booking_code": "HGB-261218-HG26FA",
+      "loser_plan": "BB",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:53.833Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "RO",
+        "pg_backend_pid": 36108,
+        "begin_at": "2026-12-07T15:49:53.810Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:53.816Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:53.817Z",
+        "commit_at": "2026-12-07T15:49:53.843Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "BB",
+        "pg_backend_pid": 31836,
+        "begin_at": "2026-12-07T15:49:53.817Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:53.823Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:53.843Z",
+        "rollback_at": "2026-12-07T15:49:53.844Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 5,
+      "winner_plan": "BB",
+      "winner_booking_code": "HGB-261218-HG01",
+      "loser_plan": "RO",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:54.083Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "BB",
+        "pg_backend_pid": 22656,
+        "begin_at": "2026-12-07T15:49:54.051Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:54.057Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:54.058Z",
+        "commit_at": "2026-12-07T15:49:54.092Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "RO",
+        "pg_backend_pid": 24604,
+        "begin_at": "2026-12-07T15:49:54.058Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:54.064Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:54.092Z",
+        "rollback_at": "2026-12-07T15:49:54.092Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 6,
+      "winner_plan": "RO",
+      "winner_booking_code": "HGB-261218-HG2946",
+      "loser_plan": "BB",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:54.332Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "RO",
+        "pg_backend_pid": 37220,
+        "begin_at": "2026-12-07T15:49:54.296Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:54.302Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:54.303Z",
+        "commit_at": "2026-12-07T15:49:54.340Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "BB",
+        "pg_backend_pid": 22940,
+        "begin_at": "2026-12-07T15:49:54.303Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:54.309Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:54.341Z",
+        "rollback_at": "2026-12-07T15:49:54.341Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 7,
+      "winner_plan": "BB",
+      "winner_booking_code": "HGB-261218-HG01",
+      "loser_plan": "RO",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:54.580Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "BB",
+        "pg_backend_pid": 38524,
+        "begin_at": "2026-12-07T15:49:54.544Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:54.550Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:54.551Z",
+        "commit_at": "2026-12-07T15:49:54.587Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "RO",
+        "pg_backend_pid": 9524,
+        "begin_at": "2026-12-07T15:49:54.551Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:54.556Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:54.588Z",
+        "rollback_at": "2026-12-07T15:49:54.588Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 8,
+      "winner_plan": "RO",
+      "winner_booking_code": "HGB-261218-HG326E",
+      "loser_plan": "BB",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:54.813Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "RO",
+        "pg_backend_pid": 29512,
+        "begin_at": "2026-12-07T15:49:54.790Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:54.795Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:54.796Z",
+        "commit_at": "2026-12-07T15:49:54.820Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "BB",
+        "pg_backend_pid": 11140,
+        "begin_at": "2026-12-07T15:49:54.796Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:54.802Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:54.820Z",
+        "rollback_at": "2026-12-07T15:49:54.821Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 9,
+      "winner_plan": "BB",
+      "winner_booking_code": "HGB-261218-HG01",
+      "loser_plan": "RO",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:55.174Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "BB",
+        "pg_backend_pid": 9588,
+        "begin_at": "2026-12-07T15:49:55.146Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:55.151Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:55.152Z",
+        "commit_at": "2026-12-07T15:49:55.181Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "RO",
+        "pg_backend_pid": 21584,
+        "begin_at": "2026-12-07T15:49:55.152Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:55.157Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:55.182Z",
+        "rollback_at": "2026-12-07T15:49:55.182Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 10,
+      "winner_plan": "RO",
+      "winner_booking_code": "HGB-261218-HG355E",
+      "loser_plan": "BB",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:55.410Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "RO",
+        "pg_backend_pid": 24200,
+        "begin_at": "2026-12-07T15:49:55.382Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:55.387Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:55.388Z",
+        "commit_at": "2026-12-07T15:49:55.417Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "BB",
+        "pg_backend_pid": 10372,
+        "begin_at": "2026-12-07T15:49:55.388Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:55.394Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:55.418Z",
+        "rollback_at": "2026-12-07T15:49:55.418Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 11,
+      "winner_plan": "BB",
+      "winner_booking_code": "HGB-261218-HG01",
+      "loser_plan": "RO",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:55.645Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "BB",
+        "pg_backend_pid": 17360,
+        "begin_at": "2026-12-07T15:49:55.615Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:55.621Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:55.621Z",
+        "commit_at": "2026-12-07T15:49:55.653Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "RO",
+        "pg_backend_pid": 5404,
+        "begin_at": "2026-12-07T15:49:55.621Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:55.626Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:55.654Z",
+        "rollback_at": "2026-12-07T15:49:55.654Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 12,
+      "winner_plan": "RO",
+      "winner_booking_code": "HGB-261218-HG3847",
+      "loser_plan": "BB",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:55.878Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "RO",
+        "pg_backend_pid": 33448,
+        "begin_at": "2026-12-07T15:49:55.854Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:55.859Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:55.860Z",
+        "commit_at": "2026-12-07T15:49:55.886Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "BB",
+        "pg_backend_pid": 34664,
+        "begin_at": "2026-12-07T15:49:55.861Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:55.866Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:55.887Z",
+        "rollback_at": "2026-12-07T15:49:55.887Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 13,
+      "winner_plan": "BB",
+      "winner_booking_code": "HGB-261218-HG01",
+      "loser_plan": "RO",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:56.221Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "BB",
+        "pg_backend_pid": 6716,
+        "begin_at": "2026-12-07T15:49:56.187Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:56.194Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:56.196Z",
+        "commit_at": "2026-12-07T15:49:56.230Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "RO",
+        "pg_backend_pid": 12408,
+        "begin_at": "2026-12-07T15:49:56.196Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:56.202Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:56.231Z",
+        "rollback_at": "2026-12-07T15:49:56.231Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 14,
+      "winner_plan": "RO",
+      "winner_booking_code": "HGB-261218-HG41B3",
+      "loser_plan": "BB",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:56.455Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "RO",
+        "pg_backend_pid": 36328,
+        "begin_at": "2026-12-07T15:49:56.429Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:56.435Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:56.435Z",
+        "commit_at": "2026-12-07T15:49:56.462Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "BB",
+        "pg_backend_pid": 37016,
+        "begin_at": "2026-12-07T15:49:56.436Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:56.441Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:56.463Z",
+        "rollback_at": "2026-12-07T15:49:56.463Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 15,
+      "winner_plan": "BB",
+      "winner_booking_code": "HGB-261218-HG01",
+      "loser_plan": "RO",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:56.673Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "BB",
+        "pg_backend_pid": 36912,
+        "begin_at": "2026-12-07T15:49:56.650Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:56.656Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:56.657Z",
+        "commit_at": "2026-12-07T15:49:56.680Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "RO",
+        "pg_backend_pid": 27320,
+        "begin_at": "2026-12-07T15:49:56.657Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:56.662Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:56.681Z",
+        "rollback_at": "2026-12-07T15:49:56.681Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 16,
+      "winner_plan": "RO",
+      "winner_booking_code": "HGB-261218-HG449D",
+      "loser_plan": "BB",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:57.030Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "RO",
+        "pg_backend_pid": 16376,
+        "begin_at": "2026-12-07T15:49:56.994Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:57.000Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:57.001Z",
+        "commit_at": "2026-12-07T15:49:57.038Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "BB",
+        "pg_backend_pid": 34956,
+        "begin_at": "2026-12-07T15:49:57.001Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:57.006Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:57.039Z",
+        "rollback_at": "2026-12-07T15:49:57.039Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 17,
+      "winner_plan": "BB",
+      "winner_booking_code": "HGB-261218-HG01",
+      "loser_plan": "RO",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:57.276Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "BB",
+        "pg_backend_pid": 29468,
+        "begin_at": "2026-12-07T15:49:57.240Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:57.245Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:57.246Z",
+        "commit_at": "2026-12-07T15:49:57.284Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "RO",
+        "pg_backend_pid": 15792,
+        "begin_at": "2026-12-07T15:49:57.246Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:57.251Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:57.284Z",
+        "rollback_at": "2026-12-07T15:49:57.285Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 18,
+      "winner_plan": "RO",
+      "winner_booking_code": "HGB-261218-HG4793",
+      "loser_plan": "BB",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:57.510Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "RO",
+        "pg_backend_pid": 1340,
+        "begin_at": "2026-12-07T15:49:57.483Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:57.489Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:57.490Z",
+        "commit_at": "2026-12-07T15:49:57.517Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "BB",
+        "pg_backend_pid": 10908,
+        "begin_at": "2026-12-07T15:49:57.490Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:57.495Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:57.518Z",
+        "rollback_at": "2026-12-07T15:49:57.518Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 19,
+      "winner_plan": "BB",
+      "winner_booking_code": "HGB-261218-HG01",
+      "loser_plan": "RO",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:57.745Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "BB",
+        "pg_backend_pid": 31292,
+        "begin_at": "2026-12-07T15:49:57.717Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:57.723Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:57.724Z",
+        "commit_at": "2026-12-07T15:49:57.754Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "RO",
+        "pg_backend_pid": 30036,
+        "begin_at": "2026-12-07T15:49:57.724Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:57.730Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:57.754Z",
+        "rollback_at": "2026-12-07T15:49:57.754Z",
+        "outcome": "ROLLBACK"
+      }
+    },
+    {
+      "round": 20,
+      "winner_plan": "RO",
+      "winner_booking_code": "HGB-261218-HG504B",
+      "loser_plan": "BB",
+      "loser_error_code": "INVENTORY_UNAVAILABLE",
+      "pg_lock_wait_verification": {
+        "observed_lock_wait": true,
+        "wait_event_type": "Lock",
+        "wait_event": "transactionid",
+        "observed_at": "2026-12-07T15:49:57.994Z"
+      },
+      "conn_a_trace": {
+        "role": "LOCK_FIRST",
+        "plan": "RO",
+        "pg_backend_pid": 15756,
+        "begin_at": "2026-12-07T15:49:57.957Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:57.963Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:57.964Z",
+        "commit_at": "2026-12-07T15:49:58.002Z",
+        "outcome": "COMMIT"
+      },
+      "conn_b_trace": {
+        "role": "LOCK_SECOND",
+        "plan": "BB",
+        "pg_backend_pid": 9584,
+        "begin_at": "2026-12-07T15:49:57.964Z",
+        "inventory_lock_wait_start_at": "2026-12-07T15:49:57.969Z",
+        "inventory_lock_acquired_at": "2026-12-07T15:49:58.003Z",
+        "rollback_at": "2026-12-07T15:49:58.003Z",
+        "outcome": "ROLLBACK"
+      }
+    }
+  ],
+  "at04_lock_wait_expiry": {
+    "conn_a_pid": 17300,
+    "conn_b_pid": 37192,
+    "conn_a_lock_acquired_at": "2026-12-07T15:49:58.364Z",
+    "conn_a_lock_released_at": "2026-12-07T15:49:58.897Z",
+    "pg_lock_wait_verification": {
+      "observed_lock_wait": true,
+      "wait_event_type": "Lock",
+      "wait_event": "transactionid",
+      "observed_at": "2026-12-07T15:49:58.384Z"
+    },
+    "conn_b_trace": {
+      "pg_backend_pid": 37192,
+      "begin_at": "2026-12-07T15:49:58.367Z",
+      "request_lock_wait_start_at": "2026-12-07T15:49:58.368Z",
+      "all_locks_acquired_at": "2026-12-07T15:49:58.900Z",
+      "tx_start_now": "2026-12-07T15:49:58.367Z",
+      "post_lock_clock_timestamp": "2026-12-07T15:49:58.901Z",
+      "effective_deadline": "2026-12-07T15:49:58.729Z",
+      "is_expired": true,
+      "commit_at": "2026-12-07T15:49:58.903Z",
+      "outcome": "COMMIT_DURABLE_EXPIRY"
+    },
+    "http_status": 410,
+    "error_code": "QUOTE_EXPIRED",
+    "sweeper_followup": {
+      "request_id": "128f6020-9d78-4bb0-99bb-089f80ea5bcb",
+      "released_holds": [],
+      "skipped_already_released": [
+        "0592d75a-db5d-4f61-af3e-b0c57746c8fd"
+      ],
+      "protected_by_active_quote": []
+    }
+  },
+  "at04_worker_vs_accept_race": {
+    "sweeper_trace": {
+      "pg_backend_pid": 9540,
+      "begin_at": "2026-12-07T15:49:59.159Z",
+      "commit_at": "2026-12-07T15:49:59.167Z"
+    },
+    "accept_trace": {
+      "pg_backend_pid": 19076,
+      "begin_at": "2026-12-07T15:49:59.161Z",
+      "request_lock_wait_start_at": "2026-12-07T15:49:59.162Z",
+      "all_locks_acquired_at": "2026-12-07T15:49:59.169Z",
+      "tx_start_now": "2026-12-07T15:49:59.161Z",
+      "post_lock_clock_timestamp": "2026-12-07T15:49:59.170Z",
+      "effective_deadline": "2026-12-07T15:49:59.065Z",
+      "is_expired": true,
+      "commit_at": "2026-12-07T15:49:59.171Z",
+      "outcome": "COMMIT_DURABLE_EXPIRY"
+    },
+    "sweeper_result": {
+      "request_id": "128f6020-9d78-4bb0-99bb-089f80ea5bcb",
+      "released_holds": [
+        "61adf422-c4c8-496e-b09d-63a6b12e0a78"
+      ],
+      "skipped_already_released": [
+        "0592d75a-db5d-4f61-af3e-b0c57746c8fd"
+      ],
+      "protected_by_active_quote": []
+    },
+    "single_release_event_count": 1
+  },
+  "at06_manual_unit_overlap": {
+    "conn_a_pid": 27284,
+    "conn_b_pid": 23436,
+    "pg_lock_wait_verification": {
+      "observed_lock_wait": true,
+      "wait_event_type": "Lock",
+      "wait_event": "transactionid",
+      "observed_at": "2026-12-07T15:50:00.063Z"
+    },
+    "conn_a_trace": {
+      "pg_backend_pid": 27284,
+      "begin_at": "2026-12-07T15:50:00.038Z",
+      "manual_unit_insert_start_at": "2026-12-07T15:50:00.045Z",
+      "manual_unit_insert_done_at": "2026-12-07T15:50:00.046Z",
+      "commit_at": "2026-12-07T15:50:00.066Z",
+      "outcome": "COMMIT"
+    },
+    "conn_b_trace": {
+      "pg_backend_pid": 23436,
+      "begin_at": "2026-12-07T15:50:00.050Z",
+      "manual_unit_insert_start_at": "2026-12-07T15:50:00.059Z",
+      "outcome": "ROLLBACK"
+    },
+    "active_committed_nights_after_race": [
+      {
+        "stay_date": "2026-12-18",
+        "state": "HELD"
+      },
+      {
+        "stay_date": "2026-12-19",
+        "state": "HELD"
+      }
+    ]
+  }
+}

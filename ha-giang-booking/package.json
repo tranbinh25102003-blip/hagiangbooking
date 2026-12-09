@@ -1,0 +1,30 @@
+{
+  "name": "ha-giang-booking-sandbox",
+  "version": "3.0.1-02a1",
+  "private": true,
+  "type": "module",
+  "description": "HÃ  Giang Booking v3.0 â€” Package 02A.1 Sandbox (Modular Monolith API, Worker, Dual-Ledger PostgreSQL 16, Mock SMTP Sink, Live UI-to-DB Bridge & Acceptance Suite)",
+  "scripts": {
+    "manifest:verify": "node scripts/verify-sha256sums.mjs",
+    "manifest:generate": "node scripts/generate-sha256sums.mjs",
+    "contrast": "node scripts/compute-contrast.mjs",
+    "db:migrate": "node scripts/cli.mjs migrate",
+    "db:seed": "node scripts/cli.mjs seed",
+    "db:restore-verify": "node scripts/cli.mjs restore-verify",
+    "start:api": "node src/http/start.mjs",
+    "worker:once": "node scripts/cli.mjs worker-once",
+    "test:backend": "node tests/run-acceptance-02a.mjs",
+    "test:ui": "node tests/run-ui-rc2.mjs",
+    "test:e2e": "node tests/run-e2e-ui-api-02a1.mjs",
+    "test:core": "node tests/run-partner-core-03.mjs",
+    "qa:full": "node scripts/run-all-02a.mjs",
+    "qa:repro-clean": "node scripts/run-all-02a.mjs --out-dir clean-repro-output"
+  },
+  "dependencies": {
+    "pg": "^8.13.3"
+  },
+  "devDependencies": {
+    "dugite": "3.3.3",
+    "embedded-postgres": "16.16.0-beta.19"
+  }
+}
